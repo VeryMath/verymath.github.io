@@ -440,7 +440,7 @@
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     document.querySelectorAll("[data-vm-tilt]").forEach((card) => {
       const media = card.querySelector(".vm-work-media");
-      card.addEventListener("pointermove", (event) => {
+      media.addEventListener("pointermove", (event) => {
         if (event.pointerType === "touch" || !finePointer.matches || !VM.motion.enabled()) return;
         const rect = media.getBoundingClientRect();
         const nx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
@@ -448,7 +448,7 @@
         media.style.setProperty("--vm-tilt-x", `${(-ny * config.tilt.maxDeg).toFixed(2)}deg`);
         media.style.setProperty("--vm-tilt-y", `${(nx * config.tilt.maxDeg).toFixed(2)}deg`);
       });
-      card.addEventListener("pointerleave", () => {
+      media.addEventListener("pointerleave", () => {
         media.style.removeProperty("--vm-tilt-x");
         media.style.removeProperty("--vm-tilt-y");
       });
