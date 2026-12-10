@@ -60,17 +60,19 @@ title: VeryMath
       </div>
       <a class="vm-text-link" href="https://github.com/orgs/VeryMath/repositories"><span class="lang-en">All projects</span><span class="lang-zh">浏览全部项目</span><span class="vm-arrow" aria-hidden="true">↗</span></a>
     </div>
-    <div class="vm-work-list" data-vm-reveal>
-      <article class="vm-work vm-work-skills" aria-labelledby="vm-skills-title" data-vm-tilt>
-        <span class="vm-work-media">
-          <svg viewBox="0 0 320 200" aria-hidden="true" focusable="false">
-            <g class="vm-svg-edges">
-              <path d="M60 92 104 58 150 86 104 128ZM150 86 196 50 244 74 252 124 206 150 150 86M104 128l46 44 56-22M244 74l40 30-32 20M196 50l-46 36 56 64M104 58l92-8"/>
-            </g>
-            <g class="vm-svg-node"><circle cx="60" cy="92" r="5"/><circle cx="104" cy="58" r="5"/><circle cx="150" cy="172" r="5"/><circle cx="196" cy="50" r="5"/><circle cx="244" cy="74" r="5"/><circle cx="284" cy="104" r="5"/><circle cx="252" cy="124" r="5"/></g>
-            <g class="vm-svg-node vm-svg-node-accent"><circle cx="150" cy="86" r="6"/><circle cx="104" cy="128" r="6"/><circle cx="206" cy="150" r="6"/></g>
-          </svg>
+    <figure class="vm-teaser" data-vm-reveal data-vm-tilt>
+      <div class="vm-teaser-viewport" role="region" tabindex="0" aria-label="VeryMath ecosystem overview" data-label-en="VeryMath ecosystem overview" data-label-zh="VeryMath 科研与教学全景图">
+        <span class="vm-work-media vm-teaser-media">
+          <img src="/assets/img/verymath-teaser.svg" width="1600" height="820" loading="lazy" decoding="async" alt="VeryMath: 华东师范大学数学科学学院与数学与工程应用教育部重点实验室；co-mathematician, AI4Math Skills, Textbook Copilot." data-label-en="VeryMath research ecosystem: ECNU School of Mathematical Sciences and the Key Laboratory of Mathematics and Engineering Applications, Ministry of Education; co-mathematician, seven AI4Math research capabilities, and Textbook Copilot." data-label-zh="VeryMath 科研与教学全景：华东师范大学数学科学学院、数学与工程应用教育部重点实验室、co-mathematician 研究工作区、七类科研能力与智慧教材。">
         </span>
+      </div>
+      <figcaption class="vm-teaser-caption">
+        <span class="vm-teaser-scroll-hint"><span class="lang-en">Scroll horizontally to explore the diagram.</span><span class="lang-zh">左右滑动查看完整图示。</span></span>
+        <a class="vm-text-link" href="/assets/img/verymath-teaser.svg" target="_blank" rel="noopener"><span class="lang-en">View full-size SVG</span><span class="lang-zh">查看完整矢量图</span><span class="vm-arrow" aria-hidden="true">↗</span></a>
+      </figcaption>
+    </figure>
+    <div class="vm-work-list" data-vm-reveal>
+      <article class="vm-work vm-work-skills" aria-labelledby="vm-skills-title">
         <div class="vm-work-body">
           <p class="vm-work-kicker"><span class="lang-en">Seven research capabilities</span><span class="lang-zh">七类科研能力</span></p>
           <h3 class="vm-work-title" id="vm-skills-title">AI4Math Skills</h3>
@@ -88,24 +90,7 @@ title: VeryMath
         </div>
       </article>
 
-      <a class="vm-work" href="https://github.com/VeryMath/co-mathematician" data-vm-tilt>
-        <span class="vm-work-media">
-          <svg viewBox="0 0 320 200" aria-hidden="true" focusable="false">
-            <text class="vm-svg-formula" x="160" y="40" text-anchor="middle"><tspan font-style="italic">x</tspan><tspan class="vm-svg-sub" dy="5">t+1</tspan><tspan dy="-5"> = </tspan><tspan font-style="italic">x</tspan><tspan class="vm-svg-sub" dy="5">t</tspan><tspan dy="-5"> − α∇</tspan><tspan font-style="italic">f</tspan><tspan>(</tspan><tspan font-style="italic">x</tspan><tspan class="vm-svg-sub" dy="5">t</tspan><tspan dy="-5">)</tspan></text>
-            <g class="vm-svg-contour">
-              <ellipse cx="236" cy="140" rx="18" ry="8"/>
-              <ellipse cx="236" cy="140" rx="46" ry="19"/>
-              <ellipse cx="236" cy="140" rx="82" ry="33"/>
-              <ellipse cx="236" cy="140" rx="128" ry="50"/>
-              <ellipse cx="236" cy="140" rx="180" ry="68"/>
-            </g>
-            <polyline class="vm-svg-path" points="70,112 118,128 164,135 204,139 236,140"/>
-            <g class="vm-svg-dot"><circle cx="70" cy="112" r="4.5"/><circle cx="164" cy="135" r="4.5"/><circle cx="236" cy="140" r="4.5"/></g>
-            <text class="vm-svg-label" x="52" y="102"><tspan font-style="italic">x</tspan><tspan class="vm-svg-sub" dy="4">0</tspan></text>
-            <text class="vm-svg-label" x="158" y="160"><tspan font-style="italic">x</tspan><tspan class="vm-svg-sub" dy="4">t</tspan></text>
-            <text class="vm-svg-label" x="246" y="132"><tspan font-style="italic">x</tspan><tspan dy="-6">*</tspan></text>
-          </svg>
-        </span>
+      <a class="vm-work" href="https://github.com/VeryMath/co-mathematician">
         <span class="vm-work-body">
           <span class="vm-work-kicker"><span class="lang-en">Research workspace</span><span class="lang-zh">研究工作区</span></span>
           <h3 class="vm-work-title">co-mathematician</h3>
@@ -114,18 +99,7 @@ title: VeryMath
         </span>
       </a>
 
-      <a class="vm-work" href="https://github.com/VeryMath/VeryMath-textbook-copilot" data-vm-tilt>
-        <span class="vm-work-media">
-          <svg viewBox="0 0 320 200" aria-hidden="true" focusable="false">
-            <path class="vm-svg-page-shadow" d="M44 170c40-8 80-6 116 6 36-12 76-14 116-6"/>
-            <path class="vm-svg-page" d="M160 46c-34-14-74-18-112-12v128c38-6 78-2 112 12Z"/>
-            <path class="vm-svg-page" d="M160 46c34-14 74-18 112-12v128c-38-6-78-2-112 12Z"/>
-            <g class="vm-svg-lines"><path d="M66 62c26-3 52-1 76 6M66 80c26-3 52-1 76 6M66 98c26-3 52-1 76 6M66 116c26-3 52-1 76 6M66 134c18-2 36-1 52 3"/></g>
-            <text class="vm-svg-formula vm-svg-formula-sm" x="216" y="72" text-anchor="middle">∫<tspan class="vm-svg-sub" dy="5">0</tspan><tspan class="vm-svg-sup" dy="-13" dx="-5">1</tspan><tspan dy="8"> </tspan><tspan font-style="italic">x</tspan><tspan class="vm-svg-sup" dy="-6">2</tspan><tspan dy="6"> d</tspan><tspan font-style="italic">x</tspan><tspan> = 1/3</tspan></text>
-            <text class="vm-svg-formula vm-svg-formula-sm" x="216" y="108" text-anchor="middle">d/d<tspan font-style="italic">x</tspan><tspan> e</tspan><tspan class="vm-svg-sup" dy="-6" font-style="italic">x</tspan><tspan dy="6"> = e</tspan><tspan class="vm-svg-sup" dy="-6" font-style="italic">x</tspan></text>
-            <text class="vm-svg-formula vm-svg-formula-sm" x="216" y="144" text-anchor="middle">∑<tspan class="vm-svg-sub" dy="5">n≥1</tspan><tspan dy="-5"> 1/</tspan><tspan font-style="italic">n</tspan><tspan class="vm-svg-sup" dy="-6">2</tspan><tspan dy="6"> = π</tspan><tspan class="vm-svg-sup" dy="-6">2</tspan><tspan dy="6">/6</tspan></text>
-          </svg>
-        </span>
+      <a class="vm-work" href="https://github.com/VeryMath/VeryMath-textbook-copilot">
         <span class="vm-work-body">
           <span class="vm-work-kicker"><span class="lang-en">Textbook Learning &amp; Teaching</span><span class="lang-zh">教材学习与教学</span></span>
           <h3 class="vm-work-title">Textbook Copilot</h3>
