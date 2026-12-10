@@ -105,18 +105,30 @@ const heroState = (page) => page.evaluate(() => window.VM.hero.getState());
     await page.setViewportSize({ width: 1440, height: 900 });
     report.marquee = { pxPerSec: +speed.toFixed(1), zhDistance, enDistance: en.distance };
 
-    // 4. Project tilt only moves the media.
-    await page.locator(".vm-work").first().scrollIntoViewIfNeeded();
-    await page.waitForTimeout(800); // let the one-off section reveal finish
-    const media = page.locator(".vm-work-media").first();
+    // 4. Shared vector teaser loads and responds to the pointer without moving project text.
+    const media = page.locator(".vm-teaser-media");
+    assert.equal(await media.count(), 1);
+    await media.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => {
+      const image = document.querySelector(".vm-teaser-media img");
+      return image && image.complete && image.naturalWidth === 1600;
+    });
+    await page.waitForTimeout(800);
+    const title = page.locator(".vm-work-title").first();
+    const titleBefore = await title.boundingBox();
+    const beforeTransform = await media.evaluate((n) => getComputedStyle(n).transform);
     const mb = await media.boundingBox();
-    const titleBefore = await page.locator(".vm-work-title").first().boundingBox();
-    await page.mouse.move(mb.x + mb.width - 4, mb.y + 4, { steps: 4 });
+    await page.mouse.move(mb.x + mb.width * 0.78, mb.y + mb.height * 0.35, { steps: 4 });
     await page.waitForTimeout(400);
     const tiltTransform = await media.evaluate((n) => getComputedStyle(n).transform);
-    const titleAfter = await page.locator(".vm-work-title").first().boundingBox();
-    assert.notEqual(tiltTransform, "none");
+    assert.notEqual(tiltTransform, beforeTransform);
+    assert.ok(await media.evaluate((n) => Math.abs(parseFloat(n.style.getPropertyValue("--vm-tilt-y"))) > 0));
+    const titleAfter = await title.boundingBox();
     assert.equal(titleAfter.y, titleBefore.y);
+    await page.mouse.move(10, 10);
+    await page.waitForTimeout(400);
+    assert.equal(await media.evaluate((n) => n.style.getPropertyValue("--vm-tilt-y")), "");
+    assert.equal(await page.locator(".vm-teaser-caption a").getAttribute("href"), "/assets/img/verymath-teaser.svg");
     report.tilt = tiltTransform;
 
     // 5. Workflow progress follows scroll in both directions.
@@ -170,6 +182,8 @@ const heroState = (page) => page.evaluate(() => window.VM.hero.getState());
     assert.equal(await r.locator("[data-vm-marquee-clone]").evaluateAll((n) => n.filter((c) => getComputedStyle(c).display !== "none").length), 0);
     assert.equal(await r.evaluate(() => window.VM.flow.progress()), 1);
     assert.equal(await r.locator(".vm-reveal-pending").count(), 0);
+    await r.locator(".vm-teaser-media").scrollIntoViewIfNeeded();
+    assert.equal(await r.locator(".vm-teaser-media").evaluate((n) => getComputedStyle(n).transform), "none");
     await r.emulateMedia({ reducedMotion: "no-preference" });
     await r.waitForTimeout(200);
     assert.equal(await r.evaluate(() => document.documentElement.dataset.vmMotion), "on");
@@ -186,6 +200,18 @@ const heroState = (page) => page.evaluate(() => window.VM.hero.getState());
     await mp.keyboard.press("Escape");
     assert.equal(await mp.locator("[data-vm-menu-button]").getAttribute("aria-expanded"), "false");
     assert.equal(await mp.evaluate(() => document.activeElement.hasAttribute("data-vm-menu-button")), true);
+    const teaserViewport = mp.locator(".vm-teaser-viewport");
+    await teaserViewport.scrollIntoViewIfNeeded();
+    await mp.waitForFunction(() => {
+      const image = document.querySelector(".vm-teaser-media img");
+      return image && image.complete && image.naturalWidth === 1600;
+    });
+    assert.ok(await teaserViewport.evaluate((n) => n.scrollWidth > n.clientWidth));
+    assert.ok(await teaserViewport.evaluate((n) => {
+      n.scrollLeft = n.scrollWidth;
+      return n.scrollLeft > 0;
+    }));
+    assert.equal(await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await mp.locator(".vm-work-skills .vm-work-link[href='#tools']").tap();
     await mp.waitForTimeout(300);
     assert.ok(mp.url().endsWith("#tools"), "触屏操作打开工具目录");
