@@ -8,7 +8,7 @@ title: VeryMath
     <div class="vm-hero-copy">
       <p class="vm-eyebrow vm-eyebrow-rule">AI for Mathematical Research</p>
       <h1 class="vm-hero-title" id="vm-hero-title">
-        <span class="lang-zh">与 AI 一起，<br>推进数学研究。</span>
+        <span class="lang-zh">与 AI 一起<br>推进数学研究</span>
         <span class="lang-en">Advancing mathematical research, <br class="vm-br-wide">together with AI.</span>
       </h1>
       <p class="vm-hero-lead">
