@@ -27,18 +27,18 @@
       viewBox: "0 0 1672 941",
       svg: `
         <defs>
+          <radialGradient id="vm-book-geometry-light">
+            <stop offset="0" stop-color="#a73756" stop-opacity="0.13" />
+            <stop offset="0.55" stop-color="#b54763" stop-opacity="0.055" />
+            <stop offset="1" stop-color="#b54763" stop-opacity="0" />
+          </radialGradient>
           <radialGradient id="vm-book-formula-light">
             <stop offset="0" stop-color="#a73756" stop-opacity="0.26" />
             <stop offset="0.55" stop-color="#ad4761" stop-opacity="0.11" />
             <stop offset="1" stop-color="#ad4761" stop-opacity="0" />
           </radialGradient>
         </defs>
-        <g class="vm-book-geometry-highlights">
-          <path class="vm-book-triangle-side vm-book-side-first" pathLength="1" d="M568 358 L465 527" />
-          <path class="vm-book-triangle-side vm-book-side-second" pathLength="1" d="M568 358 L664 527" />
-          <path class="vm-book-triangle-side vm-book-side-third" pathLength="1" d="M465 527 L664 527" />
-          <circle class="vm-book-center-point" cx="565" cy="527" r="5" />
-        </g>
+        <ellipse class="vm-book-geometry-light" cx="565" cy="447" rx="140" ry="175" />
         <g class="vm-book-formula-lights">
           <ellipse class="vm-book-formula-light vm-book-formula-first" cx="979" cy="258" rx="159" ry="91" />
           <ellipse class="vm-book-formula-light vm-book-formula-second" cx="961" cy="424" rx="129" ry="92" />
