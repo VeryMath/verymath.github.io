@@ -132,6 +132,15 @@
   }
 }
 
+@keyframes vm-manuscript-rider-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @keyframes vm-book-formula-focus {
   0% {
     opacity: 0;
@@ -170,10 +179,12 @@ html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-man
   animation: vm-artwork-write 230ms ease-out 880ms both;
 }
 
+/* 箭头尖端在 1110ms 完成绘制，短线于 1140ms 出现并开始滑行。 */
 html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-centerline-rider,
 html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-manuscript-centerline-rider {
-  opacity: 1;
-  animation: vm-manuscript-centerline-travel 5400ms linear infinite;
+  animation:
+    vm-manuscript-rider-reveal 120ms ease-out 1140ms both,
+    vm-manuscript-centerline-travel 5400ms linear 1140ms infinite;
 }
 
 /* 左页几何图形沿原图位置依次描亮。 */
