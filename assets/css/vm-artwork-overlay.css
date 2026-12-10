@@ -51,17 +51,23 @@
   stroke-width: 5.5;
 }
 
-/* 使用一条连续闭合的中心线，动画只展示短暂经过的线段。 */
+/* 引导线和闭合中心线仅用于取点；可见短线由同一条 SVG path 连续绘制。 */
+.vm-manuscript-handoff-guide,
+.vm-manuscript-centerline-guide {
+  fill: none;
+  stroke: none;
+  pointer-events: none;
+}
+
 .vm-manuscript-centerline-rider {
   fill: none;
   stroke: #a02c4e;
-  stroke-width: 10;
+  stroke-width: 9;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-dasharray: 0.032 0.968;
-  stroke-dashoffset: 0;
   opacity: 0;
   pointer-events: none;
+  transition: opacity 120ms ease-out;
 }
 
 .vm-book-center-point {
@@ -123,24 +129,6 @@
   }
 }
 
-@keyframes vm-manuscript-centerline-travel {
-  from {
-    stroke-dashoffset: 0;
-  }
-  to {
-    stroke-dashoffset: -1;
-  }
-}
-
-@keyframes vm-manuscript-rider-reveal {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 @keyframes vm-book-formula-focus {
   0% {
     opacity: 0;
@@ -179,12 +167,10 @@ html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-man
   animation: vm-artwork-write 230ms ease-out 880ms both;
 }
 
-/* 箭头尖端在 1110ms 完成绘制，短线于 1140ms 出现并开始滑行。 */
+/* SVG 路径初始为空，直到箭头动画结束才从箭头尖端生长出短线。 */
 html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-centerline-rider,
 html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-manuscript-centerline-rider {
-  animation:
-    vm-manuscript-rider-reveal 120ms ease-out 1140ms both,
-    vm-manuscript-centerline-travel 5400ms linear 1140ms infinite;
+  opacity: 1;
 }
 
 /* 左页几何图形沿原图位置依次描亮。 */
