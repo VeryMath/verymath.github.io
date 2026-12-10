@@ -715,7 +715,6 @@ html[data-vm-motion="off"] .vm-hero-ring {
 .vm-marquee-inner {
   display: flex;
   align-items: center;
-  gap: 12px;
   border-top: 1px solid var(--vm-line);
   border-bottom: 1px solid var(--vm-line);
 }
@@ -777,29 +776,6 @@ html[data-vm-motion="off"] .vm-hero-ring {
   color: var(--vm-accent);
 }
 
-.vm-marquee-toggle {
-  display: inline-grid;
-  width: 32px;
-  height: 32px;
-  flex: 0 0 32px;
-  place-items: center;
-  border: 1px solid var(--vm-line);
-  border-radius: 50%;
-  color: var(--vm-muted);
-  background: var(--vm-bg);
-  cursor: pointer;
-}
-
-.vm-marquee-toggle:hover {
-  border-color: var(--vm-accent);
-  color: var(--vm-accent);
-}
-
-.vm-marquee[data-state="running"] .vm-marquee-icon-play,
-.vm-marquee:not([data-state="running"]) .vm-marquee-icon-pause {
-  display: none;
-}
-
 /* Static marquee: no JS, or motion disabled. One complete set, wrapped. */
 html:not(.vm-js) .vm-marquee-viewport,
 html[data-vm-motion="off"] .vm-marquee-viewport {
@@ -829,9 +805,7 @@ html[data-vm-motion="off"] .vm-marquee-item:first-child::before {
   margin-left: 0;
 }
 
-html[data-vm-motion="off"] [data-vm-marquee-clone],
-html:not(.vm-js) .vm-marquee-toggle,
-html[data-vm-motion="off"] .vm-marquee-toggle {
+html[data-vm-motion="off"] [data-vm-marquee-clone] {
   display: none;
 }
 
