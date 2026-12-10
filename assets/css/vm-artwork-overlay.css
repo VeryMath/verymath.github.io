@@ -51,7 +51,7 @@
   stroke-width: 5.5;
 }
 
-/* 引导线和闭合中心线仅用于取点；可见短线由同一条 SVG path 连续绘制。 */
+/* 引导路径仅提供运动坐标，视觉上保持隐藏。 */
 .vm-manuscript-handoff-guide,
 .vm-manuscript-centerline-guide {
   fill: none;
@@ -59,15 +59,33 @@
   pointer-events: none;
 }
 
-.vm-manuscript-centerline-rider {
-  fill: none;
-  stroke: #a02c4e;
-  stroke-width: 9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+/* 单条短线的头部明亮、尾部渐隐，光晕随线条一起移动。 */
+.vm-manuscript-centerline-rider,
+.vm-manuscript-trail-halo {
+  fill: url(#vm-manuscript-trail-gradient);
+  stroke: none;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 120ms ease-out;
+}
+
+.vm-manuscript-trail-halo {
+  filter: url(#vm-manuscript-trail-soften);
+  opacity: 0;
+}
+
+.vm-manuscript-trail-tip {
+  fill: #92253f;
+  stroke: rgba(255, 251, 246, 0.95);
+  stroke-width: 0.7;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vm-manuscript-trail-tip-halo {
+  fill: #b44d69;
+  opacity: 0;
+  filter: url(#vm-manuscript-trail-soften);
+  pointer-events: none;
 }
 
 .vm-book-center-point {
@@ -167,9 +185,11 @@ html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-man
   animation: vm-artwork-write 230ms ease-out 880ms both;
 }
 
-/* SVG 路径初始为空，直到箭头动画结束才从箭头尖端生长出短线。 */
+/* 只有箭头到达后，动态路径才逐渐显现并进入环带。 */
 html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-centerline-rider,
-html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-manuscript-centerline-rider {
+html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-trail-halo,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-manuscript-centerline-rider,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-manuscript-trail-halo {
   opacity: 1;
 }
 
