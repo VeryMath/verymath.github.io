@@ -1117,6 +1117,7 @@ a.vm-work:focus-visible .vm-arrow,
 
 .vm-flow-steps {
   --vm-flow-gap: 20px;
+  --vm-flow-line-start: scaleX(0);
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--vm-flow-gap);
@@ -1126,6 +1127,7 @@ a.vm-work:focus-visible .vm-arrow,
 }
 
 .vm-flow-step {
+  --vm-flow-delay: calc(var(--vm-flow-order, 0) * 150ms);
   position: relative;
   padding-top: 20px;
   font-size: 16px;
@@ -1153,6 +1155,28 @@ a.vm-work:focus-visible .vm-arrow,
   width: calc(100% + var(--vm-flow-gap));
   height: 1px;
   background: var(--vm-line);
+  transform-origin: left center;
+}
+
+html[data-vm-motion="on"] .vm-flow-enter .vm-flow-step::before {
+  animation: vm-flow-node-in 280ms var(--vm-ease) var(--vm-flow-delay) backwards;
+}
+
+html[data-vm-motion="on"] .vm-flow-enter .vm-flow-step:not(:last-child)::after {
+  animation: vm-flow-line-in 200ms var(--vm-ease) calc(var(--vm-flow-delay) + 36ms) backwards;
+}
+
+@keyframes vm-flow-node-in {
+  from {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+}
+
+@keyframes vm-flow-line-in {
+  from {
+    transform: var(--vm-flow-line-start);
+  }
 }
 
 /* ------------------------------------------------------------------------ */
@@ -1733,6 +1757,7 @@ html[data-vm-motion="off"] .vm-hero-label {
 @media (max-width: 959px) {
   .vm-flow-steps {
     --vm-flow-gap: 12px;
+    --vm-flow-line-start: scaleY(0);
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1748,6 +1773,7 @@ html[data-vm-motion="off"] .vm-hero-label {
     top: 12px;
     width: 1px;
     height: calc(100% + var(--vm-flow-gap));
+    transform-origin: center top;
   }
 
   .vm-js .vm-menu-button {

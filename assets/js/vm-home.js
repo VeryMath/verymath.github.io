@@ -347,6 +347,7 @@
 
   function initReveal() {
     if (!VM.motion.enabled()) return;
+    const workflow = document.querySelector("[data-vm-flow-reveal]");
     const items = [...document.querySelectorAll("[data-vm-reveal]")];
     const fold = window.innerHeight * 0.92;
     const pending = items.filter((item) => item.getBoundingClientRect().top > fold);
@@ -357,11 +358,25 @@
           if (!entry.isIntersecting) return;
           entry.target.classList.remove("vm-reveal-pending");
           observer.unobserve(entry.target);
+          if (entry.target === workflow && VM.motion.enabled()) {
+            Array.from(workflow.children).forEach((step, index) => {
+              step.style.setProperty("--vm-flow-order", String(index));
+            });
+            workflow.classList.add("vm-flow-enter");
+          }
         });
       },
       { threshold: config.reveal.threshold, rootMargin: "0px 0px -6% 0px" },
     );
     pending.forEach((item) => observer.observe(item));
+    if (workflow) {
+      observer.observe(workflow);
+      document.addEventListener("vm:motionchange", ({ detail }) => {
+        if (detail.enabled) return;
+        observer.unobserve(workflow);
+        workflow.classList.remove("vm-flow-enter");
+      });
+    }
   }
 
   /* ---------------------------------------------------------------------- */

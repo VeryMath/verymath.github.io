@@ -37,7 +37,7 @@ NODE_PATH="$VM_PLAYWRIGHT_DIR/node_modules" VERYMATH_SITE_URL=http://127.0.0.1:4
 This checks the WebGL hero (two or more flowing-light loops, continuous node motion, faded loop seam,
 ±5°/±3° pointer parallax with recovery, projected labels), the institution marquee (speed, hover and
 persistent pause, recalculation after language switch and resize, inert clones), media-only project tilt,
-the static six-step workflow, pausing off-screen and in background tabs, the absence of a manual motion toggle,
+the one-time six-step workflow entrance, pausing off-screen and in background tabs, the absence of a manual motion toggle,
 `prefers-reduced-motion` including live changes,
 the keyboard mobile menu, touch navigation, and the static SVG mode (`?vm-visual=static`).
 Set `VERYMATH_VIDEO_DIR` to record a video. Local build output and artifacts belong in the ignored `.vm-work/`.

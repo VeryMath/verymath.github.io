@@ -153,7 +153,7 @@ class CapabilityHomepageTests(unittest.TestCase):
             lambda node: node.attrs.get("id") == "tools",
         )
 
-    def test_research_workflow_has_six_static_bilingual_steps(self):
+    def test_research_workflow_reveals_six_bilingual_steps(self):
         workflow = find_one(
             self.document,
             lambda node: node.tag == "section" and node.attrs.get("id") == "workflow",
@@ -164,6 +164,7 @@ class CapabilityHomepageTests(unittest.TestCase):
             and node.attrs.get("id") == workflow.attrs.get("aria-labelledby"),
         )
         steps = find_one(workflow, lambda node: node.tag == "ol")
+        self.assertIn("data-vm-flow-reveal", steps.attrs)
         self.assertEqual(heading.text(), "Research workflow 研究流程")
         self.assertEqual(
             [node.text() for node in descendants(steps) if node.tag == "li"],

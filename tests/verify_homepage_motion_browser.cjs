@@ -1,5 +1,5 @@
 // Browser checks for the homepage motion: hero surface, flowing light,
-// marquee, reduced motion, static workflow, menu and tilt.
+// marquee, reduced motion, workflow entrance, menu and tilt.
 // Usage (see tests/README.md): NODE_PATH=... VERYMATH_SITE_URL=http://127.0.0.1:4010/ node tests/verify_homepage_motion_browser.cjs
 // Optional VERYMATH_VIDEO_DIR records a demo video.
 const assert = require("node:assert/strict");
@@ -119,9 +119,16 @@ const heroState = (page) => page.evaluate(() => window.VM.hero.getState());
     assert.equal(titleAfter.y, titleBefore.y);
     report.tilt = tiltTransform;
 
-    // 5. 滚动页面时，六个研究流程节点保持静态。
+    // 5. 研究流程进入视野时播放一次，后续滚动不触发。
     const workflow = page.locator("#workflow");
     await workflow.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() =>
+      document.querySelector("#workflow").getAnimations({ subtree: true })
+        .some((animation) => animation.animationName === "vm-flow-node-in"),
+    );
+    await workflow.evaluate((section) =>
+      Promise.all(section.getAnimations({ subtree: true }).map((animation) => animation.finished)),
+    );
     await page.evaluate(() => scrollBy({ top: 140, behavior: "instant" }));
     assert.equal(await workflow.locator("ol > li").count(), 6);
     assert.equal(await workflow.locator("[aria-current], [data-state]").count(), 0);
@@ -160,6 +167,8 @@ const heroState = (page) => page.evaluate(() => window.VM.hero.getState());
     assert.equal((await heroState(r)).running, false);
     assert.equal(await r.locator("[data-vm-marquee-clone]").evaluateAll((n) => n.filter((c) => getComputedStyle(c).display !== "none").length), 0);
     assert.equal(await r.locator(".vm-reveal-pending").count(), 0);
+    await r.locator("#workflow").scrollIntoViewIfNeeded();
+    assert.equal(await r.locator("#workflow").evaluate((section) => section.getAnimations({ subtree: true }).length), 0);
     await r.emulateMedia({ reducedMotion: "no-preference" });
     await r.waitForTimeout(200);
     assert.equal(await r.evaluate(() => document.documentElement.dataset.vmMotion), "on");
