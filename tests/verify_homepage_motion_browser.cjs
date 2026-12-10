@@ -1,5 +1,5 @@
 // Browser checks for the homepage motion: hero surface, flowing light,
-// marquee, reduced motion, workflow progress, menu and tilt.
+// marquee, reduced motion, workflow loop, menu and tilt.
 // Usage (see tests/README.md): NODE_PATH=... VERYMATH_SITE_URL=http://127.0.0.1:4010/ node tests/verify_homepage_motion_browser.cjs
 // Optional VERYMATH_VIDEO_DIR records a demo video.
 const assert = require("node:assert/strict");
@@ -119,27 +119,25 @@ const heroState = (page) => page.evaluate(() => window.VM.hero.getState());
     assert.equal(titleAfter.y, titleBefore.y);
     report.tilt = tiltTransform;
 
-    // 5. Workflow progress follows scroll in both directions.
-    const flowTop = await page.locator(".vm-flow-steps").evaluate((n) => n.getBoundingClientRect().top + scrollY);
-    await page.evaluate((y) => scrollTo(0, y - innerHeight * 0.9), flowTop);
-    await page.waitForTimeout(150);
-    const pStart = await page.evaluate(() => window.VM.flow.progress());
-    await page.evaluate((y) => scrollTo(0, y - innerHeight * 0.3), flowTop);
-    await page.waitForTimeout(150);
-    const pEnd = await page.evaluate(() => window.VM.flow.progress());
-    const states = await page.locator(".vm-flow-step").evaluateAll((n) => n.map((s) => s.dataset.state));
-    await page.evaluate((y) => scrollTo(0, y - innerHeight * 0.6), flowTop);
-    await page.waitForTimeout(150);
-    const pMid = await page.evaluate(() => window.VM.flow.progress());
-    assert.equal(pStart, 0);
-    assert.equal(pEnd, 1);
-    assert.deepEqual(states, ["passed", "passed", "passed", "current"]);
-    assert.ok(pMid > 0 && pMid < 1, "progress returns when scrolling up");
-    report.workflow = { pStart, pMid, pEnd };
+    // 5. 研究流程进入视野后自动循环。
+    const workflow = page.locator("#workflow");
+    await workflow.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() =>
+      document.querySelector("#workflow").getAnimations({ subtree: true })
+        .some((animation) => animation.animationName === "vm-flow-node-pulse"
+          && animation.effect.getComputedTiming().currentIteration >= 1),
+    );
+    assert.equal(await workflow.locator("ol > li").count(), 6);
+    assert.equal(await workflow.locator("button").count(), 0);
+    assert.equal(await workflow.locator("[aria-current], [data-state]").count(), 0);
+    assert.equal(await workflow.getAttribute("data-progress"), null);
 
     // 6. Hero stops off-screen and when the page is hidden.
     assert.equal((await heroState(page)).running, false, "hero paused off-screen");
     await page.evaluate(() => scrollTo(0, 0));
+    await page.waitForFunction(() =>
+      document.querySelector("#workflow").getAnimations({ subtree: true }).length === 0,
+    );
     await page.waitForTimeout(200);
     assert.equal((await heroState(page)).running, true);
     await page.evaluate(() => {
@@ -168,8 +166,9 @@ const heroState = (page) => page.evaluate(() => window.VM.hero.getState());
     assert.equal(await r.evaluate(() => document.documentElement.dataset.vmMotion), "off");
     assert.equal((await heroState(r)).running, false);
     assert.equal(await r.locator("[data-vm-marquee-clone]").evaluateAll((n) => n.filter((c) => getComputedStyle(c).display !== "none").length), 0);
-    assert.equal(await r.evaluate(() => window.VM.flow.progress()), 1);
     assert.equal(await r.locator(".vm-reveal-pending").count(), 0);
+    await r.locator("#workflow").scrollIntoViewIfNeeded();
+    assert.equal(await r.locator("#workflow").evaluate((section) => section.getAnimations({ subtree: true }).length), 0);
     await r.emulateMedia({ reducedMotion: "no-preference" });
     await r.waitForTimeout(200);
     assert.equal(await r.evaluate(() => document.documentElement.dataset.vmMotion), "on");

@@ -34,8 +34,4 @@ window.VM_CONFIG = Object.freeze({
   reveal: Object.freeze({
     threshold: 0.12,
   }),
-  flow: Object.freeze({
-    startViewport: 0.82,
-    endViewport: 0.36,
-  }),
 });

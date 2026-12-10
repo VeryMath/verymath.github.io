@@ -8,7 +8,7 @@ title: VeryMath
     <div class="vm-hero-copy">
       <p class="vm-eyebrow vm-eyebrow-rule">AI for Mathematical Research</p>
       <h1 class="vm-hero-title" id="vm-hero-title">
-        <span class="lang-zh">与 AI 一起，<br>推进数学研究。</span>
+        <span class="lang-zh">与 AI 一起<br>推进数学研究</span>
         <span class="lang-en">Advancing mathematical research, <br class="vm-br-wide">together with AI.</span>
       </h1>
       <p class="vm-hero-lead">
@@ -137,41 +137,29 @@ title: VeryMath
   </div>
 </section>
 
-<section class="vm-section vm-flow" id="workflow" aria-labelledby="vm-workflow-title" data-vm-flow>
+<section class="vm-section vm-flow" id="workflow" aria-labelledby="vm-workflow-title">
   <div class="vm-container">
-    <div class="vm-section-head" data-vm-reveal>
-      <p class="vm-eyebrow">Research Workflow</p>
-      <h2 class="vm-section-title" id="vm-workflow-title"><span class="lang-en">From a mathematical question to verifiable research.</span><span class="lang-zh">从数学问题，到可验证的研究成果。</span></h2>
-      <p class="vm-lead">
-        <span class="lang-en">The current VeryMath stack is designed around a human mathematician working with repository-aware agents. The repository keeps the process inspectable and lets research output grow from reviewed intermediate artifacts rather than transient conversation.</span>
-        <span class="lang-zh">当前 VeryMath 技术栈围绕“人类数学家 + 仓库感知智能体”设计。仓库让过程可检查，也让研究成果从经过审查的中间材料中逐步生成，而不是停留在一次性对话里。</span>
-      </p>
-    </div>
-    <div class="vm-flow-body">
-    <ol class="vm-flow-steps">
-      <li class="vm-flow-step" data-state="current">
-        <h3 class="vm-flow-title"><span class="vm-flow-num">01</span><span class="lang-en">Frame</span><span class="lang-zh">问题</span></h3>
-        <p><span class="lang-en">Record the research question, notation, constraints, language policy, and approved goals.</span><span class="lang-zh">记录研究问题、记号、约束、语言策略和已批准目标。</span></p>
-        <span class="vm-flow-node" aria-hidden="true"></span>
+    <h2 class="vm-section-title" id="vm-workflow-title"><span class="lang-en">Research workflow</span><span class="lang-zh">研究流程</span></h2>
+    <ol class="vm-flow-steps" role="list" data-vm-flow-motion>
+      <li class="vm-flow-step">
+        <span class="lang-en">Problem formulation</span><span class="lang-zh">问题界定</span>
       </li>
-      <li class="vm-flow-step" data-state="upcoming">
-        <h3 class="vm-flow-title"><span class="vm-flow-num">02</span><span class="lang-en">Work</span><span class="lang-zh">研究</span></h3>
-        <p><span class="lang-en">Create proof, computation, literature, and review workstreams with durable reports.</span><span class="lang-zh">创建证明、计算、文献和审查工作流，并生成可持久保存的报告。</span></p>
-        <span class="vm-flow-node" aria-hidden="true"></span>
+      <li class="vm-flow-step">
+        <span class="lang-en">Literature and methods review</span><span class="lang-zh">文献与方法调研</span>
       </li>
-      <li class="vm-flow-step" data-state="upcoming">
-        <h3 class="vm-flow-title"><span class="vm-flow-num">03</span><span class="lang-en">Verify</span><span class="lang-zh">验证</span></h3>
-        <p><span class="lang-en">Use reviewer loops and completion gates to check the work.</span><span class="lang-zh">使用评审循环和完成门控进行验证。</span></p>
-        <span class="vm-flow-node" aria-hidden="true"></span>
+      <li class="vm-flow-step">
+        <span class="lang-en">Research design</span><span class="lang-zh">研究方案设计</span>
       </li>
-      <li class="vm-flow-step" data-state="upcoming">
-        <h3 class="vm-flow-title"><span class="vm-flow-num">04</span><span class="lang-en">Result</span><span class="lang-zh">成果</span></h3>
-        <p><span class="lang-en">Render a final working paper that grows from the reviewed intermediate artifacts.</span><span class="lang-zh">生成最终工作论文，让研究成果从经过审查的中间材料中形成。</span></p>
-        <span class="vm-flow-node" aria-hidden="true"></span>
+      <li class="vm-flow-step">
+        <span class="lang-en">Derivation and computation</span><span class="lang-zh">理论推导与计算</span>
+      </li>
+      <li class="vm-flow-step">
+        <span class="lang-en">Review of arguments and results</span><span class="lang-zh">论证与结果复核</span>
+      </li>
+      <li class="vm-flow-step">
+        <span class="lang-en">Writing and archiving</span><span class="lang-zh">成果撰写与归档</span>
       </li>
     </ol>
-    <div class="vm-flow-track" aria-hidden="true"><span class="vm-flow-fill"></span></div>
-    </div>
   </div>
 </section>
 
