@@ -2,3 +2,4 @@
 _site/
 tests/__pycache__/
 .vm-work/
+.sass-cache/
