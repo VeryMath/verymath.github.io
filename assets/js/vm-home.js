@@ -194,13 +194,11 @@
     const viewport = container.querySelector(".vm-marquee-viewport");
     const track = container.querySelector(".vm-marquee-track");
     const group = container.querySelector(".vm-marquee-group");
-    const toggle = container.querySelector("[data-vm-marquee-toggle]");
     const speed = config.marquee.speedPxPerSec;
     let offset = 0;
     let distance = 0;
     let hover = false;
     let focus = false;
-    let userPaused = false;
     let inView = true;
     let removeTick = null;
 
@@ -232,7 +230,7 @@
     }
 
     function running() {
-      return VM.motion.enabled() && !userPaused && !hover && !focus && inView && distance > 0;
+      return VM.motion.enabled() && !hover && !focus && inView && distance > 0;
     }
 
     function sync() {
@@ -243,11 +241,6 @@
         removeTick = null;
       }
       container.dataset.state = removeTick ? "running" : "paused";
-      if (toggle) {
-        toggle.dataset.labelEn = userPaused ? "Resume institution scroll" : "Pause institution scroll";
-        toggle.dataset.labelZh = userPaused ? "继续机构名称滚动" : "暂停机构名称滚动";
-        toggle.setAttribute("aria-label", VM.t(toggle.dataset.labelEn, toggle.dataset.labelZh));
-      }
     }
 
     viewport.addEventListener("pointerenter", (event) => {
@@ -281,12 +274,6 @@
         sync();
       }
     });
-    if (toggle) {
-      toggle.addEventListener("click", () => {
-        userPaused = !userPaused;
-        sync();
-      });
-    }
 
     new IntersectionObserver((entries) => {
       inView = entries[entries.length - 1].isIntersecting;
@@ -335,7 +322,6 @@
         offset,
         distance,
         running: Boolean(removeTick),
-        userPaused,
         clones: track.querySelectorAll("[data-vm-marquee-clone]").length,
       }),
     };
