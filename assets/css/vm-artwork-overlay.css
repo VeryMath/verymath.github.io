@@ -1,0 +1,235 @@
+/* 两张数学插画使用独立的 SVG 动画图层，图片本身保持原比例。 */
+.vm-work-media-artwork {
+  position: relative;
+  isolation: isolate;
+}
+
+.vm-artwork-overlay {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  transform-origin: center;
+  transform: scale(1);
+  transition: transform 600ms var(--vm-ease);
+}
+
+.vm-manuscript-glow {
+  fill: none;
+  stroke: rgba(157, 44, 74, 0.44);
+  stroke-width: 11;
+  opacity: 0;
+  filter: url(#vm-manuscript-glow);
+}
+
+.vm-manuscript-ring,
+.vm-manuscript-arrow,
+.vm-manuscript-arrowhead,
+.vm-manuscript-geometry,
+.vm-book-geometry,
+.vm-book-underline {
+  fill: none;
+  stroke: #a02c4e;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.vm-manuscript-ring {
+  stroke-width: 5;
+}
+
+.vm-manuscript-arrow {
+  stroke-width: 5.5;
+}
+
+.vm-manuscript-arrowhead {
+  stroke-width: 5.5;
+}
+
+.vm-manuscript-geometry {
+  stroke-width: 4;
+  stroke: rgba(146, 42, 61, 0.75);
+}
+
+.vm-manuscript-tip,
+.vm-book-formula-point {
+  fill: #a02c4e;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.vm-book-geometry {
+  stroke-width: 4;
+  opacity: 0;
+}
+
+.vm-book-underline {
+  stroke-width: 5;
+}
+
+.vm-book-glow {
+  opacity: 0;
+}
+
+.vm-book-corner-shadow,
+.vm-book-corner,
+.vm-book-corner-fold {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 94% 4%;
+}
+
+.vm-book-corner-shadow {
+  fill: rgba(66, 57, 47, 0.12);
+  filter: blur(5px);
+}
+
+.vm-book-corner {
+  fill: url(#vm-page-fold);
+  stroke: #d9d1c5;
+  stroke-width: 2;
+}
+
+.vm-book-corner-fold {
+  fill: none;
+  stroke: rgba(133, 119, 109, 0.34);
+  stroke-width: 3;
+}
+
+@keyframes vm-artwork-write {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes vm-artwork-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes vm-artwork-glow {
+  0% {
+    opacity: 0;
+  }
+  55% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes vm-artwork-page-turn {
+  0% {
+    opacity: 0;
+    transform: translate(32px, 8px) rotate(-11deg) scaleX(0.72);
+  }
+  25% {
+    opacity: 0.98;
+  }
+  62% {
+    opacity: 0.96;
+    transform: translate(-25px, -4px) rotate(7deg) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-42px, 3px) rotate(10deg) scaleX(1.12);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-vm-motion="on"] .vm-work-media-artwork:hover .vm-artwork-overlay {
+    transform: scale(1.055);
+  }
+}
+
+html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-glow,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-manuscript-glow {
+  animation: vm-artwork-glow 850ms ease-out both;
+}
+
+html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-ring,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-manuscript-ring {
+  animation: vm-artwork-write 520ms ease-out 60ms both;
+}
+
+html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-arrow,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-manuscript-arrow {
+  animation: vm-artwork-write 690ms var(--vm-ease) 280ms both;
+}
+
+html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-arrowhead,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-manuscript-arrowhead {
+  animation: vm-artwork-write 230ms ease-out 880ms both;
+}
+
+html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-geometry,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-manuscript-geometry {
+  animation: vm-artwork-write 900ms var(--vm-ease) 680ms both;
+}
+
+html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-tip,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-manuscript-tip {
+  animation: vm-artwork-appear 340ms var(--vm-ease) 950ms both;
+}
+
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-corner,
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-corner-shadow,
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-corner-fold,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-corner,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-corner-shadow,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-corner-fold {
+  animation: vm-artwork-page-turn 870ms var(--vm-ease) 60ms both;
+}
+
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-glow,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-glow {
+  animation: vm-artwork-glow 1100ms ease-out 360ms both;
+}
+
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-underline,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-underline {
+  animation: vm-artwork-write 640ms ease-out 520ms both;
+}
+
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-geometry,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-geometry {
+  animation: vm-artwork-write 880ms var(--vm-ease) 290ms both;
+}
+
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-formula-point,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-formula-point {
+  animation: vm-artwork-appear 300ms var(--vm-ease) 950ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vm-artwork-overlay {
+    display: none;
+  }
+}
+
+html[data-vm-motion="off"] .vm-artwork-overlay {
+  display: none;
+}
