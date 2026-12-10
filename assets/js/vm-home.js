@@ -47,27 +47,14 @@
   });
 
   /* ---------------------------------------------------------------------- */
-  /* Motion preference (html[data-vm-motion], localStorage vm-motion)        */
+  /* Motion follows prefers-reduced-motion (html[data-vm-motion])           */
   /* ---------------------------------------------------------------------- */
 
   const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const motionKey = config.storageKeys.motion;
-
-  function resolveMotion() {
-    const stored = localStorage.getItem(motionKey);
-    if (stored === "off") return false;
-    if (stored === "on") return true;
-    return !reduceQuery.matches;
-  }
 
   function applyMotion() {
-    const enabled = resolveMotion();
+    const enabled = !reduceQuery.matches;
     root.setAttribute("data-vm-motion", enabled ? "on" : "off");
-    document.querySelectorAll("[data-vm-motion-toggle]").forEach((button) => {
-      button.querySelector(".vm-motion-label").textContent = enabled
-        ? VM.t("Pause motion", "暂停动效")
-        : VM.t("Play motion", "开启动效");
-    });
     document.dispatchEvent(new CustomEvent("vm:motionchange", { detail: { enabled } }));
   }
 
@@ -75,20 +62,7 @@
     enabled: () => root.getAttribute("data-vm-motion") === "on",
   };
 
-  document.querySelectorAll("[data-vm-motion-toggle]").forEach((button) => {
-    button.addEventListener("click", () => {
-      localStorage.setItem(motionKey, VM.motion.enabled() ? "off" : "on");
-      applyMotion();
-    });
-  });
-
-  reduceQuery.addEventListener("change", () => {
-    // A system-level change wins over an earlier "on" choice made on this site.
-    if (reduceQuery.matches && localStorage.getItem(motionKey) === "on") {
-      localStorage.removeItem(motionKey);
-    }
-    applyMotion();
-  });
+  reduceQuery.addEventListener("change", applyMotion);
 
   /* ---------------------------------------------------------------------- */
   /* Shared animation loop: one requestAnimationFrame for every animation.   */
@@ -514,7 +488,6 @@
 
   setLanguage(initialLang);
   applyMotion();
-  document.addEventListener("vm:langchange", applyMotion);
   initNavigation();
   document.querySelectorAll("[data-vm-marquee]").forEach(initMarquee);
   initReveal();

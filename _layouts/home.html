@@ -11,18 +11,18 @@
     <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
     <link rel="icon" type="image/png" href="/assets/img/VeryMathlogo.png">
     <script>
-      // Apply the saved language and motion choice before first paint.
+      // Apply the saved language and the system motion setting before first paint.
       (function () {
         var root = document.documentElement;
         var lang = localStorage.getItem("vm-lang") || ((navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en");
-        var motion = localStorage.getItem("vm-motion");
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         root.setAttribute("data-vm-lang", lang === "zh" ? "zh" : "en");
         root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
-        root.setAttribute("data-vm-motion", motion === "off" || (motion !== "on" && reduce) ? "off" : "on");
+        root.setAttribute("data-vm-motion", reduce ? "off" : "on");
         root.classList.add("vm-js");
       })();
     </script>
+    <link rel="preload" href="/assets/fonts/source-serif-4-vm-600.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/noto-serif-sc-vm-600.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/vm-home.css">
     <script src="/assets/js/vm-config.js" defer></script>
@@ -84,11 +84,6 @@
               <li><a class="vm-nav-link" href="#news" data-vm-nav="news"><span class="lang-en">Updates</span><span class="lang-zh">动态</span></a></li>
               <li><a class="vm-nav-link" href="#about" data-vm-nav="about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a></li>
             </ul>
-            <button class="vm-motion-toggle" type="button" data-vm-motion-toggle>
-              <svg class="vm-icon vm-motion-icon-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.5 2.5h2v11h-2zM9.5 2.5h2v11h-2z"/></svg>
-              <svg class="vm-icon vm-motion-icon-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.5 2.3v11.4L13.5 8z"/></svg>
-              <span class="vm-motion-label">Pause motion</span>
-            </button>
           </nav>
         </div>
       </div>

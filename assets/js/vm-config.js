@@ -6,7 +6,6 @@
 window.VM_CONFIG = Object.freeze({
   storageKeys: Object.freeze({
     lang: "vm-lang",
-    motion: "vm-motion",
   }),
   hero: Object.freeze({
     maxYawDeg: 5,

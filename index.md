@@ -13,7 +13,7 @@ title: VeryMath
       </h1>
       <p class="vm-hero-lead">
         <span class="lang-zh">连接论文阅读、数学计算与形式化验证。<br>让数学研究可复用、可验证、可协作。</span>
-        <span class="lang-en">Connecting paper reading, mathematical computation, and formal verification, so that research becomes reusable, verifiable, and collaborative.</span>
+        <span class="lang-en">Paper reading, mathematical computation, and formal verification in one workflow, so that research is reusable, verifiable, and collaborative.</span>
       </p>
       <div class="vm-hero-actions">
         <a class="vm-button vm-button-primary" href="#research"><span class="lang-en">Explore Research</span><span class="lang-zh">探索研究</span><span class="vm-arrow" aria-hidden="true">↗</span></a>
@@ -21,7 +21,7 @@ title: VeryMath
       </div>
     </div>
 
-    <figure class="vm-hero-visual" data-vm-hero-visual>
+    <figure class="vm-hero-visual" data-vm-hero-visual role="img" aria-label="Illustration: gradient descent path on a mathematical surface" data-label-en="Illustration: gradient descent path on a mathematical surface" data-label-zh="示意图：数学曲面上的梯度下降路径">
       <div class="vm-hero-stage" data-vm-hero-stage>
         <span class="vm-hero-label" data-vm-anchor="surface" aria-hidden="true"><span><i>z</i> = <i>f</i>(<i>x</i>)</span></span>
         <span class="vm-hero-label vm-hero-label-x0" data-vm-anchor="x0" aria-hidden="true"><span><i>x</i><sub>0</sub></span></span>
@@ -29,10 +29,6 @@ title: VeryMath
         <span class="vm-hero-label vm-hero-label-star" data-vm-anchor="xstar" aria-hidden="true"><span><i>x</i><sup>*</sup></span></span>
         <span class="vm-hero-ring" aria-hidden="true"></span>
       </div>
-      <figcaption class="vm-hero-caption">
-        <span class="lang-zh">示意图：曲面 <i>z</i> = <i>f</i>(<i>x</i>) 上的梯度流 <i>x</i>′ = −∇<i>f</i>(<i>x</i>)，从 <i>x</i><sub>0</sub> 下降到局部极小点 <i>x</i><sup>*</sup>；底面为等高线。</span>
-        <span class="lang-en">Illustration: the gradient flow <i>x</i>′ = −∇<i>f</i>(<i>x</i>) on the surface <i>z</i> = <i>f</i>(<i>x</i>), descending from <i>x</i><sub>0</sub> to a local minimiser <i>x</i><sup>*</sup>; level sets on the floor.</span>
-      </figcaption>
     </figure>
   </div>
 </section>
@@ -58,8 +54,8 @@ title: VeryMath
   <div class="vm-container">
     <div class="vm-section-head" data-vm-reveal>
       <div>
-        <p class="vm-eyebrow">What VeryMath Builds</p>
-        <h2 class="vm-section-title vm-section-title-small" id="vm-capabilities-title"><span class="lang-en">What VeryMath Builds</span><span class="lang-zh">VeryMath 在构建什么</span></h2>
+        <p class="vm-eyebrow">Capabilities</p>
+        <h2 class="vm-section-title vm-section-title-small" id="vm-capabilities-title"><span class="lang-en">Four research capabilities</span><span class="lang-zh">四类研究能力</span></h2>
       </div>
       <p class="vm-lead">
         <span class="lang-en">VeryMath focuses on practical infrastructure for mathematicians and research groups: not only chat-style assistance, but repository-backed processes where questions, assumptions, computations, failed attempts, reviews, and final writing can all be preserved as durable artifacts.</span>
@@ -104,7 +100,7 @@ title: VeryMath
     <div class="vm-section-head vm-section-head-row" data-vm-reveal>
       <div>
         <p class="vm-eyebrow">Selected Projects</p>
-        <h2 class="vm-section-title" id="vm-research-title"><span class="lang-en">Research &amp; Tools</span><span class="lang-zh">研究与工具</span></h2>
+        <h2 class="vm-section-title" id="vm-research-title"><span class="lang-en">Research &amp; tools</span><span class="lang-zh">研究与工具</span></h2>
       </div>
       <a class="vm-text-link" href="https://github.com/orgs/VeryMath/repositories"><span class="lang-en">All projects</span><span class="lang-zh">浏览全部项目</span><span class="vm-arrow" aria-hidden="true">↗</span></a>
     </div>
@@ -216,7 +212,7 @@ title: VeryMath
     <div class="vm-section-head vm-section-head-row" data-vm-reveal>
       <div>
         <p class="vm-eyebrow">Repository Directory</p>
-        <h2 class="vm-section-title" id="vm-tools-title"><span class="lang-en">Repository Directory</span><span class="lang-zh">AI4Math 工具仓库</span></h2>
+        <h2 class="vm-section-title" id="vm-tools-title"><span class="lang-en">AI4Math tool repositories</span><span class="lang-zh">AI4Math 工具仓库</span></h2>
         <p class="vm-lead">
           <span class="lang-en">Explore VeryMath's public repositories by research task, from paper reading and computation to formalization, automated research, writing, and long-running project workspaces.</span>
           <span class="lang-zh">按研究任务浏览 VeryMath 的公开仓库：从论文阅读、数学计算到形式化验证、自动化研究、论文写作和长期项目工作区。</span>
@@ -245,8 +241,8 @@ title: VeryMath
 <section class="vm-section vm-news" id="news" aria-labelledby="vm-news-title">
   <div class="vm-container">
     <div class="vm-section-head" data-vm-reveal>
-      <p class="vm-eyebrow">Latest Updates</p>
-      <h2 class="vm-section-title" id="vm-news-title"><span class="lang-en">Updates</span><span class="lang-zh">动态</span></h2>
+      <p class="vm-eyebrow">News</p>
+      <h2 class="vm-section-title" id="vm-news-title"><span class="lang-en">Latest updates</span><span class="lang-zh">最新动态</span></h2>
     </div>
     <div class="vm-news-list">
       <article class="vm-announcement" id="workbuddy-expert">
@@ -566,8 +562,8 @@ title: VeryMath
 <section class="vm-section vm-learn" id="learn" aria-labelledby="vm-learn-title">
   <div class="vm-container">
     <div class="vm-section-head" data-vm-reveal>
-      <p class="vm-eyebrow">Learn &amp; Get Started</p>
-      <h2 class="vm-section-title" id="vm-learn-title"><span class="lang-en">Learn and Get Started</span><span class="lang-zh">学习与入门</span></h2>
+      <p class="vm-eyebrow">Learning</p>
+      <h2 class="vm-section-title" id="vm-learn-title"><span class="lang-en">Learn and get started</span><span class="lang-zh">学习与入门</span></h2>
     </div>
     <ul class="vm-learn-list" data-vm-reveal>
       <li class="vm-learn-item">
@@ -616,8 +612,8 @@ title: VeryMath
 <div class="vm-section vm-community-about" id="about">
   <div class="vm-container vm-split">
     <section class="vm-community" id="join" aria-labelledby="vm-community-title" data-vm-reveal>
-      <p class="vm-eyebrow">Join the Ecosystem</p>
-      <h2 class="vm-section-title vm-section-title-small" id="vm-community-title"><span class="lang-en">Teaching &amp; Research Community</span><span class="lang-zh">教学与研究社区</span></h2>
+      <p class="vm-eyebrow">Community</p>
+      <h2 class="vm-section-title vm-section-title-small" id="vm-community-title"><span class="lang-en">Teaching &amp; research community</span><span class="lang-zh">教学与研究社区</span></h2>
       <h3 class="vm-community-sub"><span class="lang-en">Join the Ecosystem</span><span class="lang-zh">加入生态</span></h3>
       <p class="vm-lead">
         <span class="lang-en">VeryMath welcomes collaborators interested in AI for mathematics, formal methods, optimization, computational research, academic workflows, and open-source research tools.</span>
@@ -630,7 +626,7 @@ title: VeryMath
       </div>
     </section>
     <section class="vm-about" aria-labelledby="vm-about-title" data-vm-reveal>
-      <p class="vm-eyebrow">About</p>
+      <p class="vm-eyebrow">Institutions</p>
       <h2 class="vm-section-title vm-section-title-small" id="vm-about-title"><span class="lang-en">About Us</span><span class="lang-zh">关于我们</span></h2>
       <ul class="vm-about-institutions">
         <li><a href="https://math.ecnu.edu.cn/"><span class="lang-zh">华东师范大学数学科学学院</span><span class="lang-en">School of Mathematical Sciences, East China Normal University</span></a></li>
@@ -647,7 +643,7 @@ title: VeryMath
 <section class="vm-section vm-contributors" aria-labelledby="vm-contributors-title">
   <div class="vm-container">
     <div class="vm-section-head" data-vm-reveal>
-      <p class="vm-eyebrow">Contributors</p>
+      <p class="vm-eyebrow">People</p>
       <h2 class="vm-section-title vm-section-title-small" id="vm-contributors-title"><span class="lang-en">Contributors</span><span class="lang-zh">贡献者</span></h2>
       <p class="vm-lead">
         <span class="lang-en">We thank everyone who contributes tools, workflows, research infrastructure, teamwork, and guidance to VeryMath.</span>

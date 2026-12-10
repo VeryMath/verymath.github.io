@@ -26,4 +26,11 @@ fi
 curl -fsSL -o "$ROOT/assets/fonts/OFL.txt" "$FONT_URL/OFL.txt"
 python3 "$ROOT/tools/subset_heading_font.py" "$WORK/NotoSerifSC.ttf" "$ROOT/assets/fonts/noto-serif-sc-vm-600.woff2"
 
-ls -l "$ROOT/assets/lib/three/three-vm.min.js" "$ROOT/assets/fonts/noto-serif-sc-vm-600.woff2"
+LATIN_URL="https://raw.githubusercontent.com/google/fonts/$FONT_COMMIT/ofl/sourceserif4"
+if [ ! -f "$WORK/SourceSerif4.ttf" ]; then
+  curl -fsSL -o "$WORK/SourceSerif4.ttf" "$LATIN_URL/SourceSerif4%5Bopsz,wght%5D.ttf"
+fi
+curl -fsSL -o "$ROOT/assets/fonts/OFL-SourceSerif4.txt" "$LATIN_URL/OFL.txt"
+python3 "$ROOT/tools/subset_heading_font.py" --latin "$WORK/SourceSerif4.ttf" "$ROOT/assets/fonts/source-serif-4-vm-600.woff2"
+
+ls -l "$ROOT/assets/lib/three/three-vm.min.js" "$ROOT/assets/fonts/"*.woff2

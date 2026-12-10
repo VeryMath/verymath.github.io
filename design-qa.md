@@ -6,6 +6,7 @@
 - Homepage uses `_layouts/home.html` with `assets/css/vm-home.css` and `assets/js/*`; the handbook keeps `_layouts/default.html` unchanged.
 - Hero figure: Three.js surface, grid, floor level sets and gradient-flow path all from one function (`assets/js/vm-surface-math.js`). It is an illustration, not a research result.
 - Repository directory is generated from `_data/repositories.json`; contributors still come from `_data/contributors.json` in its original order.
+- Headings: Source Serif 4 (Latin) + Noto Serif SC (Chinese), both self-hosted OFL subsets. Motion follows the system `prefers-reduced-motion` setting; there is no manual toggle and no figure caption.
 - One site-level GitHub Star control remains beside the VeryMath name (shields.io JSON with the "—" fallback).
 
 ## Motion parameters

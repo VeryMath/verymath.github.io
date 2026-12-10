@@ -1,5 +1,5 @@
 // Browser checks for the homepage motion: hero surface, flowing light,
-// marquee, motion toggle, reduced motion, workflow progress, menu and tilt.
+// marquee, reduced motion, workflow progress, menu and tilt.
 // Usage (see tests/README.md): NODE_PATH=... VERYMATH_SITE_URL=http://127.0.0.1:4010/ node tests/verify_homepage_motion_browser.cjs
 // Optional VERYMATH_VIDEO_DIR records a demo video.
 const assert = require("node:assert/strict");
@@ -155,25 +155,10 @@ const heroState = (page) => page.evaluate(() => window.VM.hero.getState());
       document.dispatchEvent(new Event("visibilitychange"));
     });
 
-    // 7. Motion toggle: keyboard operable, persists, independent of vm-lang.
-    await page.locator("[data-vm-motion-toggle]").focus();
-    await page.keyboard.press("Enter");
-    assert.equal(await page.evaluate(() => document.documentElement.dataset.vmMotion), "off");
-    assert.equal(await page.evaluate(() => localStorage.getItem("vm-motion")), "off");
-    assert.equal(await page.evaluate(() => localStorage.getItem("vm-lang")), "en");
-    await page.click('[data-set-lang="zh"]');
-    await page.evaluate(() => scrollTo(0, 3000));
-    await page.evaluate(() => scrollTo(0, 0));
-    await page.waitForTimeout(200);
-    assert.equal(await page.evaluate(() => document.documentElement.dataset.vmMotion), "off");
-    assert.equal((await heroState(page)).running, false);
-    assert.equal((await page.evaluate(() => window.VM.marquee.state())).running, false);
-    assert.equal(await page.locator("[data-vm-motion-toggle] .vm-motion-label").innerText(), "开启动效");
-    await page.reload();
-    await page.waitForFunction(() => window.VM && window.VM.hero);
-    assert.equal(await page.evaluate(() => document.documentElement.dataset.vmMotion), "off");
-    assert.equal(await page.evaluate(() => document.documentElement.lang), "zh-CN");
-    await page.evaluate(() => localStorage.removeItem("vm-motion"));
+    // 7. No manual motion toggle; motion follows the system setting only.
+    assert.equal(await page.locator("[data-vm-motion-toggle]").count(), 0);
+    assert.equal(await page.evaluate(() => localStorage.getItem("vm-motion")), null);
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.vmMotion), "on");
     assert.deepEqual(errors, []);
     await context.close();
 
