@@ -121,7 +121,8 @@
       throw new Error("Manuscript animation paths must have positive length");
     }
 
-    const speed = 255;
+    const entrySpeed = 255;
+    const circuitSpeed = 365;
     const trailLength = 48;
     let frameId = null;
     let startedAt = null;
@@ -215,8 +216,11 @@
       const delta = Math.min(48, timestamp - previousFrame);
       previousFrame = timestamp;
       const easeIn = 1 - Math.exp(-elapsed / 410);
+      const circuitProgress = Math.max(0, Math.min(1, (headDistance - handoffLength) / 100));
+      const speedTransition = circuitProgress * circuitProgress * (3 - 2 * circuitProgress);
+      const currentSpeed = entrySpeed + (circuitSpeed - entrySpeed) * speedTransition;
       const pacing = 0.92 + 0.08 * Math.sin(headDistance / 125);
-      headDistance += speed * easeIn * pacing * delta / 1000;
+      headDistance += currentSpeed * easeIn * pacing * delta / 1000;
       drawTrail();
       frameId = requestAnimationFrame(tick);
     }
