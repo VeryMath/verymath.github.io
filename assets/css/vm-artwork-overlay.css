@@ -65,13 +65,14 @@
   transform-origin: center;
 }
 
+/* 描线与原图红线共线，使用更窄的描边防止出现双线。 */
 .vm-book-triangle-side {
-  stroke-width: 3.6;
-  stroke: #a02c4e;
+  stroke-width: 2.2;
+  stroke: #b13f5c;
 }
 
 .vm-book-center-point {
-  fill: #a02c4e;
+  fill: #b13f5c;
 }
 
 .vm-book-formula-light {
@@ -165,7 +166,7 @@ html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-man
   animation: vm-artwork-appear 340ms var(--vm-ease) 950ms both;
 }
 
-/* 沿书页原有三角形依次描亮三条边。 */
+/* 左页几何图形的三条线沿原图位置依次描亮。 */
 html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-side-first,
 html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-side-first {
   animation: vm-artwork-write 430ms var(--vm-ease) 80ms both;
