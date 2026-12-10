@@ -9,16 +9,20 @@
       viewBox: "0 0 1648 928",
       svg: `
         <defs>
-          <filter id="vm-manuscript-glow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="6" />
-          </filter>
+          <radialGradient id="vm-manuscript-symbol-light">
+            <stop offset="0" stop-color="#a53555" stop-opacity="0.22" />
+            <stop offset="0.6" stop-color="#a53555" stop-opacity="0.075" />
+            <stop offset="1" stop-color="#a53555" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="vm-manuscript-surface-light">
+            <stop offset="0" stop-color="#a53555" stop-opacity="0.15" />
+            <stop offset="0.58" stop-color="#a53555" stop-opacity="0.055" />
+            <stop offset="1" stop-color="#a53555" stop-opacity="0" />
+          </radialGradient>
         </defs>
-        <ellipse class="vm-manuscript-glow" cx="566" cy="300" rx="85" ry="53" />
-        <path class="vm-manuscript-ring" pathLength="1" d="M636 289 C629 262 602 251 574 252 C524 249 487 274 484 307 C482 335 515 350 560 350 C599 350 635 329 636 289 Z" />
-        <path class="vm-manuscript-arrow" pathLength="1" d="M630 337 C704 359 783 426 794 495" />
-        <path class="vm-manuscript-arrowhead" pathLength="1" d="M779 482 L798 499 L800 475" />
-        <path class="vm-manuscript-geometry" pathLength="1" d="M479 676 C568 750 689 697 776 605 C871 514 1072 504 1183 533" />
-        <circle class="vm-manuscript-tip" cx="796" cy="498" r="6" />
+        <ellipse class="vm-manuscript-focus vm-manuscript-symbol-focus" cx="560" cy="295" rx="116" ry="96" fill="url(#vm-manuscript-symbol-light)" />
+        <ellipse class="vm-manuscript-focus vm-manuscript-surface-left" cx="610" cy="608" rx="192" ry="171" fill="url(#vm-manuscript-surface-light)" />
+        <ellipse class="vm-manuscript-focus vm-manuscript-surface-right" cx="1010" cy="604" rx="230" ry="179" fill="url(#vm-manuscript-surface-light)" />
       `,
     },
     {
