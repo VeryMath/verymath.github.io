@@ -61,7 +61,7 @@ title: VeryMath
       <a class="vm-text-link" href="https://github.com/orgs/VeryMath/repositories"><span class="lang-en">All projects</span><span class="lang-zh">浏览全部项目</span><span class="vm-arrow" aria-hidden="true">↗</span></a>
     </div>
     <div class="vm-work-list" data-vm-reveal>
-      <article class="vm-work vm-work-skills" aria-labelledby="vm-skills-title">
+      <article class="vm-work vm-work-skills" aria-labelledby="vm-skills-title" data-vm-tilt>
         <span class="vm-work-media vm-network-media">
           <svg class="vm-network" viewBox="0 0 800 450" data-vm-network role="img" focusable="false" aria-label="Knowledge network connecting the seven mathematical research capabilities" data-label-en="Knowledge network connecting the seven mathematical research capabilities" data-label-zh="连接七类数学科研能力的知识网络">
             <defs>

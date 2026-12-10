@@ -1,12 +1,7 @@
-/* 保持图形位置稳定，让节点响应鼠标与键盘。 */
+/* 整图沿用悬停动效，节点响应鼠标与键盘。 */
 .vm-work-skills .vm-work-media.vm-network-media {
   aspect-ratio: 16 / 9;
   background: #f8f7f3;
-}
-
-html[data-vm-motion] .vm-work-skills .vm-work-media.vm-network-media {
-  transform: none;
-  box-shadow: none;
 }
 
 .vm-network {
