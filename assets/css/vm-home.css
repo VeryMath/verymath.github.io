@@ -972,8 +972,8 @@ a.vm-work:focus-visible .vm-arrow,
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   align-items: center;
   gap: clamp(32px, 5vw, 72px);
-  padding-top: clamp(32px, 4vw, 56px);
-  border-top: 1px solid var(--vm-line);
+  padding-bottom: clamp(32px, 4vw, 56px);
+  border-bottom: 1px solid var(--vm-line);
 }
 
 .vm-work-skills .vm-work-media {
