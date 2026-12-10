@@ -78,19 +78,12 @@
               0 0 0 0 0.29
               -0.44 -0.44 -0.44 0 1.28" />
           </filter>
-          <filter id="vm-book-ink-pi" color-interpolation-filters="sRGB">
-            <feColorMatrix type="matrix" values="
-              0 0 0 0 0.73
-              0 0 0 0 0.14
-              0 0 0 0 0.29
-              -1 -1 -1 0 2.72" />
-          </filter>
           <filter id="vm-book-ink-black" color-interpolation-filters="sRGB">
             <feColorMatrix type="matrix" values="
-              0 0 0 0 0.15
-              0 0 0 0 0.14
-              0 0 0 0 0.16
-              -1 -1 -1 0 2.72" />
+              -0.144144 1.144144 0 0 0.01795
+              -0.126126 1.126126 0 0 0.00198
+              -0.270270 0.270270 1 0 0.00424
+              0 0 0 1 0" />
           </filter>
         </defs>
         <g class="vm-book-geometry-highlights">
@@ -114,7 +107,7 @@
             preserveAspectRatio="none" clip-path="url(#vm-book-clip-sum)" filter="url(#vm-book-ink-wine)" />
           <image class="vm-book-ink vm-book-ink-pi"
             href="/assets/img/textbook-learning.webp" x="0" y="0" width="1672" height="941"
-            preserveAspectRatio="none" clip-path="url(#vm-book-clip-pi)" filter="url(#vm-book-ink-pi)" />
+            preserveAspectRatio="none" clip-path="url(#vm-book-clip-pi)" />
         </g>
       `,
     },
