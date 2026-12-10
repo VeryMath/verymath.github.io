@@ -56,6 +56,9 @@
             <stop offset="0.38" stop-color="#a22e4c" stop-opacity="0.16" />
             <stop offset="1" stop-color="#a22e4c" stop-opacity="0" />
           </radialGradient>
+          <filter id="vm-book-edge-glow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="3.4" />
+          </filter>
           <clipPath id="vm-book-clip-integral" clipPathUnits="userSpaceOnUse">
             <rect class="vm-book-ink-wipe vm-book-ink-wipe-integral" x="886" y="188" width="211" height="140" />
           </clipPath>
@@ -64,6 +67,9 @@
           </clipPath>
           <clipPath id="vm-book-clip-pi" clipPathUnits="userSpaceOnUse">
             <rect class="vm-book-ink-wipe vm-book-ink-wipe-pi" x="916" y="567" width="100" height="74" />
+          </clipPath>
+          <clipPath id="vm-book-clip-pi-rest" clipPathUnits="userSpaceOnUse">
+            <rect x="916" y="567" width="100" height="74" />
           </clipPath>
           <filter id="vm-book-ink-wine" color-interpolation-filters="sRGB">
             <feColorMatrix type="matrix" values="
@@ -74,19 +80,32 @@
           </filter>
           <filter id="vm-book-ink-pi" color-interpolation-filters="sRGB">
             <feColorMatrix type="matrix" values="
-              0 0 0 0 0.78
-              0 0 0 0 0.18
-              0 0 0 0 0.34
-              -0.44 -0.44 -0.44 0 1.28" />
+              0 0 0 0 0.73
+              0 0 0 0 0.14
+              0 0 0 0 0.29
+              -1 -1 -1 0 2.72" />
+          </filter>
+          <filter id="vm-book-ink-black" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="
+              0 0 0 0 0.15
+              0 0 0 0 0.14
+              0 0 0 0 0.16
+              -1 -1 -1 0 2.72" />
           </filter>
         </defs>
-        <g class="vm-book-vertex-glows">
-          <circle class="vm-book-vertex vm-book-vertex-apex" cx="568" cy="358" r="27" fill="url(#vm-book-vertex-glow)" />
-          <circle class="vm-book-vertex vm-book-vertex-left" cx="466" cy="528" r="26" fill="url(#vm-book-vertex-glow)" />
-          <circle class="vm-book-vertex vm-book-vertex-right" cx="664" cy="528" r="26" fill="url(#vm-book-vertex-glow)" />
-          <circle class="vm-book-vertex vm-book-vertex-center" cx="565" cy="528" r="35" fill="url(#vm-book-vertex-glow)" />
+        <g class="vm-book-geometry-highlights">
+          <path class="vm-book-triangle-halo vm-book-halo-first" pathLength="1" d="M576.5 362 L473 533" />
+          <path class="vm-book-triangle-halo vm-book-halo-second" pathLength="1" d="M576.5 362 L674 533" />
+          <path class="vm-book-triangle-halo vm-book-halo-third" pathLength="1" d="M473 534 L674 534" />
+          <path class="vm-book-triangle-side vm-book-side-first" pathLength="1" d="M576.5 362 L473 533" />
+          <path class="vm-book-triangle-side vm-book-side-second" pathLength="1" d="M576.5 362 L674 533" />
+          <path class="vm-book-triangle-side vm-book-side-third" pathLength="1" d="M473 534 L674 534" />
+          <circle class="vm-book-vertex vm-book-vertex-center" cx="574" cy="535" r="32" fill="url(#vm-book-vertex-glow)" />
         </g>
         <g class="vm-book-original-ink">
+          <image class="vm-book-pi-rest"
+            href="/assets/img/textbook-learning.webp" x="0" y="0" width="1672" height="941"
+            preserveAspectRatio="none" clip-path="url(#vm-book-clip-pi-rest)" filter="url(#vm-book-ink-black)" />
           <image class="vm-book-ink vm-book-ink-integral"
             href="/assets/img/textbook-learning.webp" x="0" y="0" width="1672" height="941"
             preserveAspectRatio="none" clip-path="url(#vm-book-clip-integral)" filter="url(#vm-book-ink-wine)" />

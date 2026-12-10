@@ -1,4 +1,4 @@
-/* 数学插画的 SVG 动画图层保持与原图一致的视口与缩放。 */
+/* 数学插画的 SVG 图层与原图保持一致的视口和缩放。 */
 .vm-work-media-artwork {
   position: relative;
   isolation: isolate;
@@ -87,7 +87,7 @@
   pointer-events: none;
 }
 
-/* 书页上的线条保留原图，仅通过顶点响应与原字形墨色变化表现学习过程。 */
+/* 教材图形以原有线条为位置参考，逐边显示清晰高亮和柔和光晕。 */
 .vm-artwork-textbook {
   border-color: rgba(113, 102, 91, 0.13);
 }
@@ -101,10 +101,38 @@
   transform: scale(1.028);
 }
 
+.vm-book-triangle-side,
+.vm-book-triangle-halo {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vm-book-triangle-side {
+  stroke: #b22a50;
+  stroke-width: 3.5;
+}
+
+.vm-book-triangle-halo {
+  stroke: rgba(181, 54, 90, 0.88);
+  stroke-width: 10;
+  filter: url(#vm-book-edge-glow);
+}
+
 .vm-book-vertex {
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
+  pointer-events: none;
+}
+
+/* π 的原图红色由同一原图像素对应的黑色字形覆盖；滑过时红色字形逐渐显现。 */
+.vm-book-pi-rest {
+  opacity: 1;
   pointer-events: none;
 }
 
@@ -134,6 +162,20 @@
   }
 }
 
+@keyframes vm-book-edge-light {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+  65% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0.27;
+    stroke-dashoffset: 0;
+  }
+}
+
 @keyframes vm-artwork-glow {
   0% {
     opacity: 0;
@@ -146,17 +188,17 @@
   }
 }
 
-@keyframes vm-book-vertex-respond {
+@keyframes vm-book-center-pulse {
   0% {
     opacity: 0;
-    transform: scale(0.68);
+    transform: scale(0.65);
   }
-  48% {
+  55% {
     opacity: 0.86;
-    transform: scale(1.15);
+    transform: scale(1.16);
   }
   100% {
-    opacity: 0.16;
+    opacity: 0.2;
     transform: scale(1);
   }
 }
@@ -212,7 +254,7 @@ html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-man
   animation: vm-artwork-write 230ms ease-out 880ms both;
 }
 
-/* 箭头到达后，动态路径沿原图的莫比乌斯带连续移动。 */
+/* 箭头到达后，动态短线在莫比乌斯带上连续移动。 */
 html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-centerline-rider,
 html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-trail-halo,
 html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-manuscript-centerline-rider,
@@ -220,28 +262,43 @@ html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-man
   opacity: 1;
 }
 
-/* 左页的顶点按阅读顺序响应，不复绘三角形边线。 */
-html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-vertex-apex,
-html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-vertex-apex {
-  animation: vm-book-vertex-respond 560ms var(--vm-ease) 80ms both;
+/* 左页：两条斜边与底边依次描亮，中心点最后响应。 */
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-side-first,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-side-first {
+  animation: vm-artwork-write 530ms var(--vm-ease) 90ms both;
 }
 
-html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-vertex-left,
-html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-vertex-left {
-  animation: vm-book-vertex-respond 560ms var(--vm-ease) 235ms both;
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-halo-first,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-halo-first {
+  animation: vm-book-edge-light 530ms var(--vm-ease) 90ms both;
 }
 
-html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-vertex-right,
-html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-vertex-right {
-  animation: vm-book-vertex-respond 560ms var(--vm-ease) 390ms both;
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-side-second,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-side-second {
+  animation: vm-artwork-write 530ms var(--vm-ease) 360ms both;
+}
+
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-halo-second,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-halo-second {
+  animation: vm-book-edge-light 530ms var(--vm-ease) 360ms both;
+}
+
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-side-third,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-side-third {
+  animation: vm-artwork-write 530ms var(--vm-ease) 630ms both;
+}
+
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-halo-third,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-halo-third {
+  animation: vm-book-edge-light 530ms var(--vm-ease) 630ms both;
 }
 
 html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-vertex-center,
 html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-vertex-center {
-  animation: vm-book-vertex-respond 640ms var(--vm-ease) 645ms both;
+  animation: vm-book-center-pulse 580ms var(--vm-ease) 1150ms both;
 }
 
-/* 依照原图字形从左至右逐个显现酒红墨色，悬停期间保留完整着色。 */
+/* 右页：积分、求和与 π 复用原图字形，π 在静止时为黑色、悬停后为酒红。 */
 html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-ink,
 html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-ink {
   opacity: 1;
