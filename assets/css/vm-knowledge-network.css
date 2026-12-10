@@ -195,3 +195,75 @@ html[data-vm-motion="off"] .vm-network-disc {
     opacity: 0;
   }
 }
+
+/* 两张项目插画共用较明显的悬浮、内部放大与光影变化。 */
+.vm-work-media-artwork {
+  position: relative;
+  isolation: isolate;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.vm-work-media-artwork img {
+  transform-origin: 50% 50%;
+  transform: scale(1);
+  transition: transform 600ms var(--vm-ease), filter 600ms var(--vm-ease);
+}
+
+.vm-work-media-artwork::after {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  z-index: 1;
+  background: linear-gradient(105deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.04) 41%,
+    rgba(255, 255, 255, 0.54) 49%,
+    rgba(146, 42, 61, 0.09) 55%,
+    transparent 66%);
+  transform: translate3d(-125%, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 750ms var(--vm-ease), opacity 280ms var(--vm-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-vm-motion="on"] .vm-work-media-artwork:hover {
+    transform: translateY(-10px) rotateX(calc(var(--vm-tilt-x, 0deg) * 2)) rotateY(calc(var(--vm-tilt-y, 0deg) * 2));
+    box-shadow: 0 22px 44px rgba(45, 34, 34, 0.16), 0 3px 10px rgba(45, 34, 34, 0.06);
+    border-color: rgba(146, 42, 61, 0.28);
+    transition-duration: 300ms;
+  }
+
+  html[data-vm-motion="on"] .vm-work-media-artwork:hover img {
+    transform: scale(1.055);
+    filter: contrast(1.025) saturate(1.035);
+  }
+
+  html[data-vm-motion="on"] .vm-work-media-artwork:hover::after {
+    transform: translate3d(125%, 0, 0);
+    opacity: 0.86;
+  }
+}
+
+html[data-vm-motion="off"] .vm-work-media-artwork img,
+html[data-vm-motion="off"] .vm-work-media-artwork::after {
+  transform: none;
+  transition: none;
+}
+
+html[data-vm-motion="off"] .vm-work-media-artwork::after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-vm-motion] .vm-work-media-artwork img {
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  html[data-vm-motion] .vm-work-media-artwork::after {
+    display: none;
+  }
+}
