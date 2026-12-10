@@ -61,14 +61,59 @@ title: VeryMath
       <a class="vm-text-link" href="https://github.com/orgs/VeryMath/repositories"><span class="lang-en">All projects</span><span class="lang-zh">浏览全部项目</span><span class="vm-arrow" aria-hidden="true">↗</span></a>
     </div>
     <div class="vm-work-list" data-vm-reveal>
-      <article class="vm-work vm-work-skills" aria-labelledby="vm-skills-title" data-vm-tilt>
-        <span class="vm-work-media">
-          <svg viewBox="0 0 320 200" aria-hidden="true" focusable="false">
-            <g class="vm-svg-edges">
-              <path d="M60 92 104 58 150 86 104 128ZM150 86 196 50 244 74 252 124 206 150 150 86M104 128l46 44 56-22M244 74l40 30-32 20M196 50l-46 36 56 64M104 58l92-8"/>
+      <article class="vm-work vm-work-skills" aria-labelledby="vm-skills-title">
+        <span class="vm-work-media vm-network-media">
+          <svg class="vm-network" viewBox="0 0 800 450" data-vm-network role="img" focusable="false" aria-label="Knowledge network connecting the seven mathematical research capabilities" data-label-en="Knowledge network connecting the seven mathematical research capabilities" data-label-zh="连接七类数学科研能力的知识网络">
+            <defs>
+              <radialGradient id="vm-network-paper" cx="45%" cy="40%" r="80%">
+                <stop offset="0" stop-color="#fcfbf8"/>
+                <stop offset="1" stop-color="#f6f3ed"/>
+              </radialGradient>
+              <linearGradient id="vm-network-node-paper" x1="0" y1="0" x2="0.7" y2="1">
+                <stop offset="0" stop-color="#fffefa"/>
+                <stop offset="1" stop-color="#f4f0e7"/>
+              </linearGradient>
+              <filter id="vm-network-node-shadow" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+                <feDropShadow dx="0" dy="2.5" stdDeviation="1.6" flood-color="#5d5145" flood-opacity="0.18"/>
+              </filter>
+            </defs>
+            <rect width="800" height="450" fill="url(#vm-network-paper)"/>
+            <g class="vm-network-edges" aria-hidden="true">
+              <path class="vm-network-edge" data-from="reading" data-to="modeling" d="M152 188 268 112"/>
+              <path class="vm-network-edge" data-from="reading" data-to="left" d="M152 188 243 210"/>
+              <path class="vm-network-edge" data-from="reading" data-to="computation" d="M152 188 245 278"/>
+              <path class="vm-network-edge" data-from="modeling" data-to="center" d="M268 112 364 170"/>
+              <path class="vm-network-edge" data-from="modeling" data-to="proof" d="M268 112 476 92"/>
+              <path class="vm-network-edge" data-from="left" data-to="center" d="M243 210 364 170"/>
+              <path class="vm-network-edge" data-from="left" data-to="computation" d="M243 210 245 278"/>
+              <path class="vm-network-edge" data-from="computation" data-to="bottom" d="M245 278 340 350"/>
+              <path class="vm-network-edge vm-network-edge-accent" data-from="computation" data-to="center" d="M245 278 364 170"/>
+              <path class="vm-network-edge" data-from="bottom" data-to="writing" d="M340 350 478 315"/>
+              <path class="vm-network-edge" data-from="center" data-to="proof" d="M364 170 476 92"/>
+              <path class="vm-network-edge" data-from="center" data-to="right" d="M364 170 503 182"/>
+              <path class="vm-network-edge vm-network-edge-accent" data-from="center" data-to="writing" d="M364 170 478 315"/>
+              <path class="vm-network-edge" data-from="proof" data-to="research" d="M476 92 584 145"/>
+              <path class="vm-network-edge" data-from="right" data-to="research" d="M503 182 584 145"/>
+              <path class="vm-network-edge" data-from="right" data-to="lower" d="M503 182 580 262"/>
+              <path class="vm-network-edge" data-from="research" data-to="lower" d="M584 145 580 262"/>
+              <path class="vm-network-edge" data-from="research" data-to="evolving" d="M584 145 670 212"/>
+              <path class="vm-network-edge" data-from="lower" data-to="evolving" d="M580 262 670 212"/>
+              <path class="vm-network-edge" data-from="lower" data-to="writing" d="M580 262 478 315"/>
             </g>
-            <g class="vm-svg-node"><circle cx="60" cy="92" r="5"/><circle cx="104" cy="58" r="5"/><circle cx="150" cy="172" r="5"/><circle cx="196" cy="50" r="5"/><circle cx="244" cy="74" r="5"/><circle cx="284" cy="104" r="5"/><circle cx="252" cy="124" r="5"/></g>
-            <g class="vm-svg-node vm-svg-node-accent"><circle cx="150" cy="86" r="6"/><circle cx="104" cy="128" r="6"/><circle cx="206" cy="150" r="6"/></g>
+            <g class="vm-network-nodes" aria-hidden="true">
+              <g class="vm-network-node" data-vm-network-node="reading" data-repository="AI4Math-Paper-Reading" transform="translate(152 188)"><circle class="vm-network-hit" r="30"/><circle class="vm-network-disc" r="12"/></g>
+              <g class="vm-network-node" data-vm-network-node="modeling" data-repository="AI4Math-Optimization" transform="translate(268 112)"><circle class="vm-network-hit" r="30"/><circle class="vm-network-disc" r="12"/></g>
+              <g class="vm-network-node" data-vm-network-node="left" transform="translate(243 210)"><circle class="vm-network-hit" r="30"/><circle class="vm-network-disc" r="12"/></g>
+              <g class="vm-network-node vm-network-node-accent" data-vm-network-node="computation" data-repository="AI4Math-Computational-Mathematics" transform="translate(245 278)"><circle class="vm-network-hit" r="30"/><circle class="vm-network-disc" r="12"/></g>
+              <g class="vm-network-node" data-vm-network-node="bottom" transform="translate(340 350)"><circle class="vm-network-hit" r="30"/><circle class="vm-network-disc" r="12"/></g>
+              <g class="vm-network-node vm-network-node-accent vm-network-node-center" data-vm-network-node="center" transform="translate(364 170)"><circle class="vm-network-hit" r="34"/><circle class="vm-network-disc" r="20"/></g>
+              <g class="vm-network-node" data-vm-network-node="proof" data-repository="AI4Math-Lean-Agents" transform="translate(476 92)"><circle class="vm-network-hit" r="30"/><circle class="vm-network-disc" r="12"/></g>
+              <g class="vm-network-node" data-vm-network-node="right" transform="translate(503 182)"><circle class="vm-network-hit" r="30"/><circle class="vm-network-disc" r="12"/></g>
+              <g class="vm-network-node" data-vm-network-node="research" data-repository="AI4Math-Auto-Research" transform="translate(584 145)"><circle class="vm-network-hit" r="30"/><circle class="vm-network-disc" r="12"/></g>
+              <g class="vm-network-node" data-vm-network-node="evolving" data-repository="AI4Math-Evolving" transform="translate(670 212)"><circle class="vm-network-hit" r="30"/><circle class="vm-network-disc" r="12"/></g>
+              <g class="vm-network-node" data-vm-network-node="lower" transform="translate(580 262)"><circle class="vm-network-hit" r="30"/><circle class="vm-network-disc" r="12"/></g>
+              <g class="vm-network-node vm-network-node-accent" data-vm-network-node="writing" data-repository="AI4Math-Writing" transform="translate(478 315)"><circle class="vm-network-hit" r="30"/><circle class="vm-network-disc" r="12"/></g>
+            </g>
           </svg>
         </span>
         <div class="vm-work-body">
@@ -89,22 +134,8 @@ title: VeryMath
       </article>
 
       <a class="vm-work" href="https://github.com/VeryMath/co-mathematician" data-vm-tilt>
-        <span class="vm-work-media">
-          <svg viewBox="0 0 320 200" aria-hidden="true" focusable="false">
-            <text class="vm-svg-formula" x="160" y="40" text-anchor="middle"><tspan font-style="italic">x</tspan><tspan class="vm-svg-sub" dy="5">t+1</tspan><tspan dy="-5"> = </tspan><tspan font-style="italic">x</tspan><tspan class="vm-svg-sub" dy="5">t</tspan><tspan dy="-5"> − α∇</tspan><tspan font-style="italic">f</tspan><tspan>(</tspan><tspan font-style="italic">x</tspan><tspan class="vm-svg-sub" dy="5">t</tspan><tspan dy="-5">)</tspan></text>
-            <g class="vm-svg-contour">
-              <ellipse cx="236" cy="140" rx="18" ry="8"/>
-              <ellipse cx="236" cy="140" rx="46" ry="19"/>
-              <ellipse cx="236" cy="140" rx="82" ry="33"/>
-              <ellipse cx="236" cy="140" rx="128" ry="50"/>
-              <ellipse cx="236" cy="140" rx="180" ry="68"/>
-            </g>
-            <polyline class="vm-svg-path" points="70,112 118,128 164,135 204,139 236,140"/>
-            <g class="vm-svg-dot"><circle cx="70" cy="112" r="4.5"/><circle cx="164" cy="135" r="4.5"/><circle cx="236" cy="140" r="4.5"/></g>
-            <text class="vm-svg-label" x="52" y="102"><tspan font-style="italic">x</tspan><tspan class="vm-svg-sub" dy="4">0</tspan></text>
-            <text class="vm-svg-label" x="158" y="160"><tspan font-style="italic">x</tspan><tspan class="vm-svg-sub" dy="4">t</tspan></text>
-            <text class="vm-svg-label" x="246" y="132"><tspan font-style="italic">x</tspan><tspan dy="-6">*</tspan></text>
-          </svg>
+        <span class="vm-work-media vm-work-media-artwork">
+          <img src="/assets/img/research-manuscript.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
         </span>
         <span class="vm-work-body">
           <span class="vm-work-kicker"><span class="lang-en">Research workspace</span><span class="lang-zh">研究工作区</span></span>
@@ -115,16 +146,8 @@ title: VeryMath
       </a>
 
       <a class="vm-work" href="https://github.com/VeryMath/VeryMath-textbook-copilot" data-vm-tilt>
-        <span class="vm-work-media">
-          <svg viewBox="0 0 320 200" aria-hidden="true" focusable="false">
-            <path class="vm-svg-page-shadow" d="M44 170c40-8 80-6 116 6 36-12 76-14 116-6"/>
-            <path class="vm-svg-page" d="M160 46c-34-14-74-18-112-12v128c38-6 78-2 112 12Z"/>
-            <path class="vm-svg-page" d="M160 46c34-14 74-18 112-12v128c-38-6-78-2-112 12Z"/>
-            <g class="vm-svg-lines"><path d="M66 62c26-3 52-1 76 6M66 80c26-3 52-1 76 6M66 98c26-3 52-1 76 6M66 116c26-3 52-1 76 6M66 134c18-2 36-1 52 3"/></g>
-            <text class="vm-svg-formula vm-svg-formula-sm" x="216" y="72" text-anchor="middle">∫<tspan class="vm-svg-sub" dy="5">0</tspan><tspan class="vm-svg-sup" dy="-13" dx="-5">1</tspan><tspan dy="8"> </tspan><tspan font-style="italic">x</tspan><tspan class="vm-svg-sup" dy="-6">2</tspan><tspan dy="6"> d</tspan><tspan font-style="italic">x</tspan><tspan> = 1/3</tspan></text>
-            <text class="vm-svg-formula vm-svg-formula-sm" x="216" y="108" text-anchor="middle">d/d<tspan font-style="italic">x</tspan><tspan> e</tspan><tspan class="vm-svg-sup" dy="-6" font-style="italic">x</tspan><tspan dy="6"> = e</tspan><tspan class="vm-svg-sup" dy="-6" font-style="italic">x</tspan></text>
-            <text class="vm-svg-formula vm-svg-formula-sm" x="216" y="144" text-anchor="middle">∑<tspan class="vm-svg-sub" dy="5">n≥1</tspan><tspan dy="-5"> 1/</tspan><tspan font-style="italic">n</tspan><tspan class="vm-svg-sup" dy="-6">2</tspan><tspan dy="6"> = π</tspan><tspan class="vm-svg-sup" dy="-6">2</tspan><tspan dy="6">/6</tspan></text>
-          </svg>
+        <span class="vm-work-media vm-work-media-artwork">
+          <img src="/assets/img/textbook-learning.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
         </span>
         <span class="vm-work-body">
           <span class="vm-work-kicker"><span class="lang-en">Textbook Learning &amp; Teaching</span><span class="lang-zh">教材学习与教学</span></span>

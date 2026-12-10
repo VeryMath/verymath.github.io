@@ -1,0 +1,99 @@
+/* 保持图形位置稳定，让节点响应鼠标与键盘。 */
+.vm-work-skills .vm-work-media.vm-network-media {
+  aspect-ratio: 16 / 9;
+  background: #f8f7f3;
+}
+
+html[data-vm-motion] .vm-work-skills .vm-work-media.vm-network-media {
+  transform: none;
+  box-shadow: none;
+}
+
+.vm-network {
+  --vm-network-transition: 260ms var(--vm-ease);
+  isolation: isolate;
+}
+
+.vm-network-edges {
+  pointer-events: none;
+}
+
+.vm-network-edge {
+  fill: none;
+  stroke: #96958e;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  transition: stroke var(--vm-network-transition), stroke-width var(--vm-network-transition), opacity var(--vm-network-transition);
+}
+
+.vm-network-edge-accent {
+  stroke: var(--vm-accent);
+}
+
+.vm-network-hit {
+  fill: transparent;
+  pointer-events: all;
+}
+
+.vm-network-disc {
+  fill: url(#vm-network-node-paper);
+  stroke: #50534e;
+  stroke-width: 1.7;
+  filter: url(#vm-network-node-shadow);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--vm-network-transition), stroke var(--vm-network-transition), stroke-width var(--vm-network-transition);
+}
+
+.vm-network-node-accent .vm-network-disc {
+  stroke: var(--vm-accent);
+  stroke-width: 2;
+}
+
+.vm-network-node-center .vm-network-disc {
+  stroke-width: 3.4;
+}
+
+.vm-network.has-active-node .vm-network-edge {
+  opacity: 0.4;
+}
+
+.vm-network.has-active-node .vm-network-edge.is-connected {
+  opacity: 1;
+  stroke: var(--vm-accent);
+  stroke-width: 2.5;
+}
+
+.vm-network-node.is-related .vm-network-disc,
+.vm-network-node.is-active .vm-network-disc {
+  stroke: var(--vm-accent);
+  stroke-width: 2.5;
+}
+
+.vm-network-node-center.is-active .vm-network-disc {
+  stroke-width: 3.4;
+}
+
+html[data-vm-motion="on"] .vm-network-node.is-active .vm-network-disc {
+  transform: scale(1.24);
+}
+
+html[data-vm-motion="on"] .vm-network-node-center.is-active .vm-network-disc {
+  transform: scale(1.16);
+}
+
+html[data-vm-motion="off"] .vm-network-edge,
+html[data-vm-motion="off"] .vm-network-disc {
+  transition: none;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vm-network {
+    --vm-network-transition: 0ms;
+  }
+
+  html[data-vm-motion] .vm-network-node .vm-network-disc {
+    transform: none;
+  }
+}
