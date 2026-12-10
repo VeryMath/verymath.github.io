@@ -345,9 +345,38 @@
   /* One-off reveal of section groups                                        */
   /* ---------------------------------------------------------------------- */
 
+  function initWorkflowMotion(workflow) {
+    const replay = workflow.parentElement.querySelector("[data-vm-flow-replay]");
+    Array.from(workflow.children).forEach((step, index) => {
+      step.style.setProperty("--vm-flow-order", String(index));
+    });
+
+    function play() {
+      if (!VM.motion.enabled()) return;
+      if (workflow.classList.contains("vm-flow-enter")) {
+        workflow.classList.remove("vm-flow-enter");
+        // 读取布局，使浏览器在重播前应用已移除的动画类。
+        void workflow.offsetWidth;
+      }
+      workflow.classList.add("vm-flow-enter");
+    }
+
+    function syncMotion() {
+      const enabled = VM.motion.enabled();
+      if (replay) replay.hidden = !enabled;
+      if (!enabled) workflow.classList.remove("vm-flow-enter");
+    }
+
+    replay?.addEventListener("click", play);
+    document.addEventListener("vm:motionchange", syncMotion);
+    syncMotion();
+    return play;
+  }
+
   function initReveal() {
-    if (!VM.motion.enabled()) return;
     const workflow = document.querySelector("[data-vm-flow-reveal]");
+    const playWorkflow = workflow ? initWorkflowMotion(workflow) : null;
+    if (!VM.motion.enabled()) return;
     const items = [...document.querySelectorAll("[data-vm-reveal]")];
     const fold = window.innerHeight * 0.92;
     const pending = items.filter((item) => item.getBoundingClientRect().top > fold);
@@ -358,25 +387,15 @@
           if (!entry.isIntersecting) return;
           entry.target.classList.remove("vm-reveal-pending");
           observer.unobserve(entry.target);
-          if (entry.target === workflow && VM.motion.enabled()) {
-            Array.from(workflow.children).forEach((step, index) => {
-              step.style.setProperty("--vm-flow-order", String(index));
-            });
-            workflow.classList.add("vm-flow-enter");
+          if (entry.target === workflow && !workflow.classList.contains("vm-flow-enter")) {
+            playWorkflow();
           }
         });
       },
       { threshold: config.reveal.threshold, rootMargin: "0px 0px -6% 0px" },
     );
     pending.forEach((item) => observer.observe(item));
-    if (workflow) {
-      observer.observe(workflow);
-      document.addEventListener("vm:motionchange", ({ detail }) => {
-        if (detail.enabled) return;
-        observer.unobserve(workflow);
-        workflow.classList.remove("vm-flow-enter");
-      });
-    }
+    if (workflow) observer.observe(workflow);
   }
 
   /* ---------------------------------------------------------------------- */

@@ -165,6 +165,14 @@ class CapabilityHomepageTests(unittest.TestCase):
         )
         steps = find_one(workflow, lambda node: node.tag == "ol")
         self.assertIn("data-vm-flow-reveal", steps.attrs)
+        replay_buttons = [
+            node for node in descendants(workflow)
+            if node.tag == "button" and "data-vm-flow-replay" in node.attrs
+        ]
+        self.assertEqual(len(replay_buttons), 1)
+        self.assertEqual(replay_buttons[0].attrs.get("type"), "button")
+        self.assertIn("hidden", replay_buttons[0].attrs)
+        self.assertEqual(replay_buttons[0].text(), "Replay animation 重播动效")
         self.assertEqual(heading.text(), "Research workflow 研究流程")
         self.assertEqual(
             [node.text() for node in descendants(steps) if node.tag == "li"],

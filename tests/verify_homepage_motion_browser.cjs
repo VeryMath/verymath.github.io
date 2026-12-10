@@ -134,6 +134,11 @@ const heroState = (page) => page.evaluate(() => window.VM.hero.getState());
     assert.equal(await workflow.locator("[aria-current], [data-state]").count(), 0);
     assert.equal(await workflow.getAttribute("data-progress"), null);
     assert.equal(await workflow.evaluate((section) => section.getAnimations({ subtree: true }).length), 0);
+    await workflow.locator("[data-vm-flow-replay]").click();
+    await page.waitForFunction(() =>
+      document.querySelector("#workflow").getAnimations({ subtree: true })
+        .some((animation) => animation.animationName === "vm-flow-node-in"),
+    );
 
     // 6. Hero stops off-screen and when the page is hidden.
     assert.equal((await heroState(page)).running, false, "hero paused off-screen");
@@ -169,6 +174,7 @@ const heroState = (page) => page.evaluate(() => window.VM.hero.getState());
     assert.equal(await r.locator(".vm-reveal-pending").count(), 0);
     await r.locator("#workflow").scrollIntoViewIfNeeded();
     assert.equal(await r.locator("#workflow").evaluate((section) => section.getAnimations({ subtree: true }).length), 0);
+    assert.equal(await r.locator("[data-vm-flow-replay]").isVisible(), false);
     await r.emulateMedia({ reducedMotion: "no-preference" });
     await r.waitForTimeout(200);
     assert.equal(await r.evaluate(() => document.documentElement.dataset.vmMotion), "on");

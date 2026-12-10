@@ -1110,9 +1110,35 @@ a.vm-work:focus-visible .vm-arrow,
   border-block: 1px solid var(--vm-line);
 }
 
-.vm-flow .vm-section-title {
+.vm-flow-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
   margin-bottom: 20px;
+}
+
+.vm-flow .vm-section-title {
   font-size: clamp(24px, 2.8vw, 32px);
+}
+
+.vm-flow-replay {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--vm-line);
+  border-radius: 2px;
+  color: var(--vm-accent);
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vm-flow-replay:hover {
+  border-color: var(--vm-accent);
+  background: var(--vm-accent-soft);
 }
 
 .vm-flow-steps {
@@ -1127,7 +1153,7 @@ a.vm-work:focus-visible .vm-arrow,
 }
 
 .vm-flow-step {
-  --vm-flow-delay: calc(var(--vm-flow-order, 0) * 150ms);
+  --vm-flow-delay: calc(140ms + var(--vm-flow-order, 0) * 430ms);
   position: relative;
   padding-top: 20px;
   font-size: 16px;
@@ -1159,11 +1185,11 @@ a.vm-work:focus-visible .vm-arrow,
 }
 
 html[data-vm-motion="on"] .vm-flow-enter .vm-flow-step::before {
-  animation: vm-flow-node-in 280ms var(--vm-ease) var(--vm-flow-delay) backwards;
+  animation: vm-flow-node-in 620ms var(--vm-ease) var(--vm-flow-delay) backwards;
 }
 
 html[data-vm-motion="on"] .vm-flow-enter .vm-flow-step:not(:last-child)::after {
-  animation: vm-flow-line-in 200ms var(--vm-ease) calc(var(--vm-flow-delay) + 36ms) backwards;
+  animation: vm-flow-line-in 520ms var(--vm-ease) calc(var(--vm-flow-delay) + 70ms) backwards;
 }
 
 @keyframes vm-flow-node-in {
@@ -1171,11 +1197,23 @@ html[data-vm-motion="on"] .vm-flow-enter .vm-flow-step:not(:last-child)::after {
     opacity: 0;
     transform: scale(0.35);
   }
+
+  45% {
+    opacity: 1;
+    transform: scale(1.45);
+    box-shadow: 0 0 0 4px var(--vm-accent-soft);
+  }
 }
 
 @keyframes vm-flow-line-in {
   from {
     transform: var(--vm-flow-line-start);
+    background-color: var(--vm-accent);
+  }
+
+  68% {
+    transform: none;
+    background-color: var(--vm-accent);
   }
 }
 

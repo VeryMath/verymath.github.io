@@ -139,7 +139,12 @@ title: VeryMath
 
 <section class="vm-section vm-flow" id="workflow" aria-labelledby="vm-workflow-title">
   <div class="vm-container">
-    <h2 class="vm-section-title" id="vm-workflow-title"><span class="lang-en">Research workflow</span><span class="lang-zh">研究流程</span></h2>
+    <div class="vm-flow-heading">
+      <h2 class="vm-section-title" id="vm-workflow-title"><span class="lang-en">Research workflow</span><span class="lang-zh">研究流程</span></h2>
+      <button class="vm-flow-replay" type="button" data-vm-flow-replay hidden>
+        <span class="lang-en">Replay animation</span><span class="lang-zh">重播动效</span>
+      </button>
+    </div>
     <ol class="vm-flow-steps" role="list" data-vm-flow-reveal>
       <li class="vm-flow-step">
         <span class="lang-en">Problem formulation</span><span class="lang-zh">问题界定</span>
