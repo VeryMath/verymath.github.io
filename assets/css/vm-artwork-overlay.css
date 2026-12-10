@@ -1,4 +1,4 @@
-/* 数学插画使用独立 SVG 动画图层，保留原图比例。 */
+/* 数学插画的 SVG 动画图层保持与原图一致的视口与缩放。 */
 .vm-work-media-artwork {
   position: relative;
   isolation: isolate;
@@ -28,8 +28,7 @@
 
 .vm-manuscript-ring,
 .vm-manuscript-arrow,
-.vm-manuscript-arrowhead,
-.vm-book-triangle-side {
+.vm-manuscript-arrowhead {
   fill: none;
   stroke: #a02c4e;
   stroke-linecap: round;
@@ -59,7 +58,7 @@
   pointer-events: none;
 }
 
-/* 单条短线的头部明亮、尾部渐隐，光晕随线条一起移动。 */
+/* 运动短线前端清晰、尾部渐隐。 */
 .vm-manuscript-centerline-rider,
 .vm-manuscript-trail-halo {
   fill: url(#vm-manuscript-trail-gradient);
@@ -88,24 +87,28 @@
   pointer-events: none;
 }
 
-.vm-book-center-point {
-  fill: #a02c4e;
+/* 书页上的线条保留原图，仅通过顶点响应与原字形墨色变化表现学习过程。 */
+.vm-artwork-textbook {
+  border-color: rgba(113, 102, 91, 0.13);
+}
+
+.vm-artwork-textbook::after {
+  display: none;
+}
+
+.vm-artwork-textbook img,
+.vm-artwork-textbook .vm-artwork-overlay {
+  transform: scale(1.028);
+}
+
+.vm-book-vertex {
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
+  pointer-events: none;
 }
 
-.vm-book-triangle-side {
-  stroke-width: 2.2;
-  stroke: #b13f5c;
-}
-
-.vm-book-center-point {
-  fill: #b13f5c;
-}
-
-.vm-book-formula-light {
-  fill: url(#vm-book-formula-light);
+.vm-book-ink {
   opacity: 0;
   pointer-events: none;
 }
@@ -124,17 +127,6 @@
   }
 }
 
-@keyframes vm-artwork-appear {
-  from {
-    opacity: 0;
-    transform: scale(0.65);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1.12);
-  }
-}
-
 @keyframes vm-artwork-glow {
   0% {
     opacity: 0;
@@ -147,21 +139,52 @@
   }
 }
 
-@keyframes vm-book-formula-focus {
+@keyframes vm-book-vertex-respond {
+  0% {
+    opacity: 0;
+    transform: scale(0.68);
+  }
+  48% {
+    opacity: 0.86;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0.16;
+    transform: scale(1);
+  }
+}
+
+@keyframes vm-book-ink-deepen {
   0% {
     opacity: 0;
   }
-  45% {
-    opacity: 0.73;
+  52% {
+    opacity: 0.86;
   }
   100% {
-    opacity: 0.29;
+    opacity: 0.3;
   }
 }
 
 @media (hover: hover) and (pointer: fine) {
   html[data-vm-motion="on"] .vm-work-media-artwork:hover .vm-artwork-overlay {
     transform: scale(1.055);
+  }
+
+  html[data-vm-motion="on"] .vm-artwork-textbook:hover {
+    transform: translateY(-8px) rotateX(calc(var(--vm-tilt-x, 0deg) * 1.65)) rotateY(calc(var(--vm-tilt-y, 0deg) * 1.65));
+    box-shadow: 0 18px 37px rgba(45, 34, 34, 0.13), 0 3px 9px rgba(45, 34, 34, 0.045);
+    border-color: rgba(146, 42, 61, 0.17);
+    transition-duration: 300ms;
+  }
+
+  html[data-vm-motion="on"] .vm-artwork-textbook:hover img {
+    transform: scale(1.065);
+    filter: contrast(1.025) saturate(1.035);
+  }
+
+  html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-artwork-overlay {
+    transform: scale(1.065);
   }
 }
 
@@ -185,7 +208,7 @@ html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-man
   animation: vm-artwork-write 230ms ease-out 880ms both;
 }
 
-/* 只有箭头到达后，动态路径才逐渐显现并进入环带。 */
+/* 箭头到达后，动态路径沿原图的莫比乌斯带连续移动。 */
 html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-centerline-rider,
 html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-trail-halo,
 html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-manuscript-centerline-rider,
@@ -193,46 +216,58 @@ html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-man
   opacity: 1;
 }
 
-/* 左页几何图形沿原图位置依次描亮。 */
-html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-side-first,
-html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-side-first {
-  animation: vm-artwork-write 430ms var(--vm-ease) 80ms both;
+/* 左页的顶点按阅读顺序响应，不复绘三角形边线。 */
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-vertex-apex,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-vertex-apex {
+  animation: vm-book-vertex-respond 560ms var(--vm-ease) 80ms both;
 }
 
-html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-side-second,
-html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-side-second {
-  animation: vm-artwork-write 430ms var(--vm-ease) 240ms both;
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-vertex-left,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-vertex-left {
+  animation: vm-book-vertex-respond 560ms var(--vm-ease) 235ms both;
 }
 
-html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-side-third,
-html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-side-third {
-  animation: vm-artwork-write 430ms var(--vm-ease) 400ms both;
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-vertex-right,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-vertex-right {
+  animation: vm-book-vertex-respond 560ms var(--vm-ease) 390ms both;
 }
 
-html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-center-point,
-html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-center-point {
-  animation: vm-artwork-appear 290ms var(--vm-ease) 750ms both;
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-vertex-center,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-vertex-center {
+  animation: vm-book-vertex-respond 640ms var(--vm-ease) 645ms both;
 }
 
-/* 公式保留原字形，光影按阅读顺序呈现。 */
-html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-formula-first,
-html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-formula-first {
-  animation: vm-book-formula-focus 690ms var(--vm-ease) 120ms both;
+/* 只按原图中的数学符号取色加深，避免重新排版或出现公式重影。 */
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-ink-integral,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-ink-integral {
+  animation: vm-book-ink-deepen 500ms var(--vm-ease) 360ms both;
 }
 
-html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-formula-second,
-html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-formula-second {
-  animation: vm-book-formula-focus 690ms var(--vm-ease) 440ms both;
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-ink-sum,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-ink-sum {
+  animation: vm-book-ink-deepen 500ms var(--vm-ease) 640ms both;
 }
 
-html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-formula-third,
-html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-formula-third {
-  animation: vm-book-formula-focus 690ms var(--vm-ease) 760ms both;
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-ink-pi,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-ink-pi {
+  animation: vm-book-ink-deepen 500ms var(--vm-ease) 920ms both;
+}
+
+html[data-vm-motion="off"] .vm-artwork-textbook img,
+html[data-vm-motion="off"] .vm-artwork-textbook .vm-artwork-overlay {
+  transform: scale(1.028);
+  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .vm-artwork-overlay {
     display: none;
+  }
+
+  .vm-artwork-textbook img {
+    transform: none;
+    filter: none;
+    transition: none;
   }
 }
 
