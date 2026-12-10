@@ -1,5 +1,5 @@
 // Browser checks for the homepage motion: hero surface, flowing light,
-// marquee, reduced motion, workflow entrance, menu and tilt.
+// marquee, reduced motion, workflow loop, menu and tilt.
 // Usage (see tests/README.md): NODE_PATH=... VERYMATH_SITE_URL=http://127.0.0.1:4010/ node tests/verify_homepage_motion_browser.cjs
 // Optional VERYMATH_VIDEO_DIR records a demo video.
 const assert = require("node:assert/strict");
@@ -119,30 +119,25 @@ const heroState = (page) => page.evaluate(() => window.VM.hero.getState());
     assert.equal(titleAfter.y, titleBefore.y);
     report.tilt = tiltTransform;
 
-    // 5. 研究流程进入视野时播放一次，后续滚动不触发。
+    // 5. 研究流程进入视野后自动循环。
     const workflow = page.locator("#workflow");
     await workflow.scrollIntoViewIfNeeded();
     await page.waitForFunction(() =>
       document.querySelector("#workflow").getAnimations({ subtree: true })
-        .some((animation) => animation.animationName === "vm-flow-node-in"),
+        .some((animation) => animation.animationName === "vm-flow-node-pulse"
+          && animation.effect.getComputedTiming().currentIteration >= 1),
     );
-    await workflow.evaluate((section) =>
-      Promise.all(section.getAnimations({ subtree: true }).map((animation) => animation.finished)),
-    );
-    await page.evaluate(() => scrollBy({ top: 140, behavior: "instant" }));
     assert.equal(await workflow.locator("ol > li").count(), 6);
+    assert.equal(await workflow.locator("button").count(), 0);
     assert.equal(await workflow.locator("[aria-current], [data-state]").count(), 0);
     assert.equal(await workflow.getAttribute("data-progress"), null);
-    assert.equal(await workflow.evaluate((section) => section.getAnimations({ subtree: true }).length), 0);
-    await workflow.locator("[data-vm-flow-replay]").click();
-    await page.waitForFunction(() =>
-      document.querySelector("#workflow").getAnimations({ subtree: true })
-        .some((animation) => animation.animationName === "vm-flow-node-in"),
-    );
 
     // 6. Hero stops off-screen and when the page is hidden.
     assert.equal((await heroState(page)).running, false, "hero paused off-screen");
     await page.evaluate(() => scrollTo(0, 0));
+    await page.waitForFunction(() =>
+      document.querySelector("#workflow").getAnimations({ subtree: true }).length === 0,
+    );
     await page.waitForTimeout(200);
     assert.equal((await heroState(page)).running, true);
     await page.evaluate(() => {
@@ -174,7 +169,6 @@ const heroState = (page) => page.evaluate(() => window.VM.hero.getState());
     assert.equal(await r.locator(".vm-reveal-pending").count(), 0);
     await r.locator("#workflow").scrollIntoViewIfNeeded();
     assert.equal(await r.locator("#workflow").evaluate((section) => section.getAnimations({ subtree: true }).length), 0);
-    assert.equal(await r.locator("[data-vm-flow-replay]").isVisible(), false);
     await r.emulateMedia({ reducedMotion: "no-preference" });
     await r.waitForTimeout(200);
     assert.equal(await r.evaluate(() => document.documentElement.dataset.vmMotion), "on");

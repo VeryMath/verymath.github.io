@@ -342,40 +342,38 @@
   }
 
   /* ---------------------------------------------------------------------- */
-  /* One-off reveal of section groups                                        */
+  /* 研究流程循环                                                           */
   /* ---------------------------------------------------------------------- */
 
-  function initWorkflowMotion(workflow) {
-    const replay = workflow.parentElement.querySelector("[data-vm-flow-replay]");
+  function initWorkflowMotion() {
+    const workflow = document.querySelector("[data-vm-flow-motion]");
+    if (!workflow) return;
+
     Array.from(workflow.children).forEach((step, index) => {
       step.style.setProperty("--vm-flow-order", String(index));
     });
 
-    function play() {
-      if (!VM.motion.enabled()) return;
-      if (workflow.classList.contains("vm-flow-enter")) {
-        workflow.classList.remove("vm-flow-enter");
-        // 读取布局，使浏览器在重播前应用已移除的动画类。
-        void workflow.offsetWidth;
-      }
-      workflow.classList.add("vm-flow-enter");
-    }
+    let inView = false;
 
     function syncMotion() {
-      const enabled = VM.motion.enabled();
-      if (replay) replay.hidden = !enabled;
-      if (!enabled) workflow.classList.remove("vm-flow-enter");
+      workflow.classList.toggle("vm-flow-running", inView && !document.hidden && VM.motion.enabled());
     }
 
-    replay?.addEventListener("click", play);
+    const observer = new IntersectionObserver((entries) => {
+      inView = entries[entries.length - 1].isIntersecting;
+      syncMotion();
+    });
+    observer.observe(workflow);
+
     document.addEventListener("vm:motionchange", syncMotion);
-    syncMotion();
-    return play;
+    document.addEventListener("visibilitychange", syncMotion);
   }
 
+  /* ---------------------------------------------------------------------- */
+  /* One-off reveal of section groups                                        */
+  /* ---------------------------------------------------------------------- */
+
   function initReveal() {
-    const workflow = document.querySelector("[data-vm-flow-reveal]");
-    const playWorkflow = workflow ? initWorkflowMotion(workflow) : null;
     if (!VM.motion.enabled()) return;
     const items = [...document.querySelectorAll("[data-vm-reveal]")];
     const fold = window.innerHeight * 0.92;
@@ -387,15 +385,11 @@
           if (!entry.isIntersecting) return;
           entry.target.classList.remove("vm-reveal-pending");
           observer.unobserve(entry.target);
-          if (entry.target === workflow && !workflow.classList.contains("vm-flow-enter")) {
-            playWorkflow();
-          }
         });
       },
       { threshold: config.reveal.threshold, rootMargin: "0px 0px -6% 0px" },
     );
     pending.forEach((item) => observer.observe(item));
-    if (workflow) observer.observe(workflow);
   }
 
   /* ---------------------------------------------------------------------- */
@@ -457,6 +451,7 @@
   initNavigation();
   document.querySelectorAll("[data-vm-marquee]").forEach(initMarquee);
   initReveal();
+  initWorkflowMotion();
   initTilt();
   initStarCount();
 })();

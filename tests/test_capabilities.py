@@ -153,7 +153,7 @@ class CapabilityHomepageTests(unittest.TestCase):
             lambda node: node.attrs.get("id") == "tools",
         )
 
-    def test_research_workflow_reveals_six_bilingual_steps(self):
+    def test_research_workflow_has_six_bilingual_steps_and_no_controls(self):
         workflow = find_one(
             self.document,
             lambda node: node.tag == "section" and node.attrs.get("id") == "workflow",
@@ -164,15 +164,8 @@ class CapabilityHomepageTests(unittest.TestCase):
             and node.attrs.get("id") == workflow.attrs.get("aria-labelledby"),
         )
         steps = find_one(workflow, lambda node: node.tag == "ol")
-        self.assertIn("data-vm-flow-reveal", steps.attrs)
-        replay_buttons = [
-            node for node in descendants(workflow)
-            if node.tag == "button" and "data-vm-flow-replay" in node.attrs
-        ]
-        self.assertEqual(len(replay_buttons), 1)
-        self.assertEqual(replay_buttons[0].attrs.get("type"), "button")
-        self.assertIn("hidden", replay_buttons[0].attrs)
-        self.assertEqual(replay_buttons[0].text(), "Replay animation 重播动效")
+        self.assertFalse(any(node.tag == "button" for node in descendants(workflow)))
+        self.assertIn("data-vm-flow-motion", steps.attrs)
         self.assertEqual(heading.text(), "Research workflow 研究流程")
         self.assertEqual(
             [node.text() for node in descendants(steps) if node.tag == "li"],
