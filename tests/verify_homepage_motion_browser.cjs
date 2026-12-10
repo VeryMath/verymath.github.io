@@ -76,7 +76,7 @@ const heroState = (page) => page.evaluate(() => window.VM.hero.getState());
     assert.ok(Math.abs(back.yaw) < 0.3 && Math.abs(back.pitch) < 0.2, "recovers in about 500ms");
     report.parallax = { yaw: +tilted.yaw.toFixed(2), pitch: +tilted.pitch.toFixed(2) };
 
-    // 3. Marquee moves, pauses on hover, persistent toggle, survives language switch.
+    // 3. Marquee moves, pauses on hover, resumes on leave, survives language switch.
     const m1 = await page.evaluate(() => window.VM.marquee.state());
     await page.waitForTimeout(1000);
     const m2 = await page.evaluate(() => window.VM.marquee.state());
@@ -86,11 +86,9 @@ const heroState = (page) => page.evaluate(() => window.VM.hero.getState());
     assert.equal(await page.locator("[data-vm-marquee-clone] a:not([tabindex='-1'])").count(), 0);
     await page.locator(".vm-marquee-viewport").hover();
     assert.equal((await page.evaluate(() => window.VM.marquee.state())).running, false);
-    await page.locator("[data-vm-marquee-toggle]").click();
+    assert.equal(await page.locator("[data-vm-marquee-toggle]").count(), 0, "pause button removed");
     await page.mouse.move(10, 400);
-    assert.equal((await page.evaluate(() => window.VM.marquee.state())).running, false, "stays paused");
-    await page.locator("[data-vm-marquee-toggle]").click();
-    await page.mouse.move(10, 400);
+    await page.waitForFunction(() => window.VM.marquee.state().running, null, { timeout: 2000 });
     const zhDistance = (await page.evaluate(() => window.VM.marquee.state())).distance;
     await page.click('[data-set-lang="en"]');
     await page.waitForTimeout(300);

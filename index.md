@@ -43,10 +43,6 @@ title: VeryMath
         </ul>
       </div>
     </div>
-    <button class="vm-marquee-toggle" type="button" data-vm-marquee-toggle aria-label="Pause institution scroll" data-label-en="Pause institution scroll" data-label-zh="暂停机构名称滚动">
-      <svg class="vm-icon vm-marquee-icon-pause" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.5 2.5h2v11h-2zM9.5 2.5h2v11h-2z"/></svg>
-      <svg class="vm-icon vm-marquee-icon-play" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.5 2.3v11.4L13.5 8z"/></svg>
-    </button>
   </div>
 </section>
 
