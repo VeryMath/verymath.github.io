@@ -879,6 +879,20 @@ html[data-vm-motion="off"] .vm-marquee-toggle {
   height: 100%;
 }
 
+.vm-work-media-artwork {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-color: #e9e4de;
+  background: #f8f7f3;
+}
+
+.vm-work-media-artwork img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 @media (hover: hover) and (pointer: fine) {
   html[data-vm-motion="on"] .vm-work-media:hover {
     transform: translateY(calc(-1 * 4px)) rotateX(var(--vm-tilt-x, 0deg)) rotateY(var(--vm-tilt-y, 0deg));
