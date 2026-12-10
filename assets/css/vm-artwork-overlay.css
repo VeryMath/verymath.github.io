@@ -111,6 +111,13 @@
 .vm-book-ink {
   opacity: 0;
   pointer-events: none;
+  transition: opacity 260ms var(--vm-ease);
+}
+
+.vm-book-ink-wipe {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
 }
 
 @keyframes vm-artwork-write {
@@ -154,15 +161,12 @@
   }
 }
 
-@keyframes vm-book-ink-deepen {
-  0% {
-    opacity: 0;
+@keyframes vm-book-ink-write {
+  from {
+    transform: scaleX(0);
   }
-  52% {
-    opacity: 0.86;
-  }
-  100% {
-    opacity: 0.3;
+  to {
+    transform: scaleX(1);
   }
 }
 
@@ -237,20 +241,25 @@ html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-
   animation: vm-book-vertex-respond 640ms var(--vm-ease) 645ms both;
 }
 
-/* 只按原图中的数学符号取色加深，避免重新排版或出现公式重影。 */
-html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-ink-integral,
-html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-ink-integral {
-  animation: vm-book-ink-deepen 500ms var(--vm-ease) 360ms both;
+/* 依照原图字形从左至右逐个显现酒红墨色，悬停期间保留完整着色。 */
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-ink,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-ink {
+  opacity: 1;
 }
 
-html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-ink-sum,
-html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-ink-sum {
-  animation: vm-book-ink-deepen 500ms var(--vm-ease) 640ms both;
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-ink-wipe-integral,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-ink-wipe-integral {
+  animation: vm-book-ink-write 600ms var(--vm-ease) 260ms both;
 }
 
-html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-ink-pi,
-html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-ink-pi {
-  animation: vm-book-ink-deepen 500ms var(--vm-ease) 920ms both;
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-ink-wipe-sum,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-ink-wipe-sum {
+  animation: vm-book-ink-write 600ms var(--vm-ease) 560ms both;
+}
+
+html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-ink-wipe-pi,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-ink-wipe-pi {
+  animation: vm-book-ink-write 600ms var(--vm-ease) 860ms both;
 }
 
 html[data-vm-motion="off"] .vm-artwork-textbook img,
