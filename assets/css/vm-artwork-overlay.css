@@ -1,4 +1,4 @@
-/* 两张数学插画使用独立的 SVG 动画图层，图片保持原比例。 */
+/* 数学插画使用独立 SVG 动画图层，保留原图比例。 */
 .vm-work-media-artwork {
   position: relative;
   isolation: isolate;
@@ -51,11 +51,17 @@
   stroke-width: 5.5;
 }
 
-.vm-manuscript-strip-focus {
+/* 使用一条连续闭合的中心线，动画只展示短暂经过的线段。 */
+.vm-manuscript-centerline-rider {
+  fill: none;
+  stroke: #a02c4e;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 0.032 0.968;
+  stroke-dashoffset: 0;
   opacity: 0;
   pointer-events: none;
-  transform-box: fill-box;
-  transform-origin: center;
 }
 
 .vm-book-center-point {
@@ -65,7 +71,6 @@
   transform-origin: center;
 }
 
-/* 描线与原图红线共线，使用更窄的描边防止出现双线。 */
 .vm-book-triangle-side {
   stroke-width: 2.2;
   stroke: #b13f5c;
@@ -118,18 +123,12 @@
   }
 }
 
-@keyframes vm-manuscript-surface-flow {
-  0% {
-    opacity: 0;
-    transform: translate(-12px, 7px) scale(0.92);
+@keyframes vm-manuscript-centerline-travel {
+  from {
+    stroke-dashoffset: 0;
   }
-  44% {
-    opacity: 0.8;
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    opacity: 0.26;
-    transform: translate(10px, -4px) scale(1.05);
+  to {
+    stroke-dashoffset: -1;
   }
 }
 
@@ -171,23 +170,13 @@ html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-man
   animation: vm-artwork-write 230ms ease-out 880ms both;
 }
 
-/* 按可见带面顺序突出三处曲面区域，禁止额外绘制曲线。 */
-html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-strip-left,
-html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-manuscript-strip-left {
-  animation: vm-manuscript-surface-flow 920ms var(--vm-ease) 530ms both;
+html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-centerline-rider,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-manuscript-centerline-rider {
+  opacity: 1;
+  animation: vm-manuscript-centerline-travel 5400ms linear infinite;
 }
 
-html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-strip-middle,
-html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-manuscript-strip-middle {
-  animation: vm-manuscript-surface-flow 920ms var(--vm-ease) 780ms both;
-}
-
-html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-strip-right,
-html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-manuscript-strip-right {
-  animation: vm-manuscript-surface-flow 920ms var(--vm-ease) 1030ms both;
-}
-
-/* 左页几何图形的三条线沿原图位置依次描亮。 */
+/* 左页几何图形沿原图位置依次描亮。 */
 html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-side-first,
 html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-side-first {
   animation: vm-artwork-write 430ms var(--vm-ease) 80ms both;
@@ -208,7 +197,7 @@ html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-
   animation: vm-artwork-appear 290ms var(--vm-ease) 750ms both;
 }
 
-/* 公式保持原样，通过轻微光晕按阅读顺序突出。 */
+/* 公式保留原字形，光影按阅读顺序呈现。 */
 html[data-vm-motion="on"] .vm-artwork-textbook:hover .vm-book-formula-first,
 html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-textbook .vm-book-formula-first {
   animation: vm-book-formula-focus 690ms var(--vm-ease) 120ms both;
