@@ -6,6 +6,7 @@
     {
       source: "research-manuscript.webp",
       className: "vm-artwork-manuscript",
+      viewBox: "0 0 1648 928",
       svg: `
         <defs>
           <filter id="vm-manuscript-glow" x="-30%" y="-30%" width="160%" height="160%">
@@ -23,25 +24,26 @@
     {
       source: "textbook-learning.webp",
       className: "vm-artwork-textbook",
+      viewBox: "0 0 1672 941",
       svg: `
         <defs>
-          <linearGradient id="vm-page-fold" x1="0%" y1="10%" x2="100%" y2="90%">
-            <stop offset="0" stop-color="#fffcf7" stop-opacity="0.98" />
-            <stop offset="0.62" stop-color="#f2eee8" stop-opacity="0.96" />
-            <stop offset="1" stop-color="#dcd3c7" stop-opacity="0.83" />
-          </linearGradient>
-          <radialGradient id="vm-formula-glow">
-            <stop offset="0" stop-color="#9b2849" stop-opacity="0.18" />
-            <stop offset="1" stop-color="#9b2849" stop-opacity="0" />
+          <radialGradient id="vm-book-formula-light">
+            <stop offset="0" stop-color="#a73756" stop-opacity="0.26" />
+            <stop offset="0.55" stop-color="#ad4761" stop-opacity="0.11" />
+            <stop offset="1" stop-color="#ad4761" stop-opacity="0" />
           </radialGradient>
         </defs>
-        <ellipse class="vm-book-glow" cx="1000" cy="267" rx="204" ry="106" fill="url(#vm-formula-glow)" />
-        <path class="vm-book-geometry" pathLength="1" d="M467 527 L566 357 L664 527 Z" />
-        <path class="vm-book-underline" pathLength="1" d="M895 315 Q1000 329 1091 310" />
-        <path class="vm-book-corner-shadow" d="M1216 169 Q1327 184 1351 305 Q1319 252 1235 219 Z" />
-        <path class="vm-book-corner" d="M1243 165 Q1333 181 1339 272 Q1308 234 1234 219 Q1268 197 1243 165 Z" />
-        <path class="vm-book-corner-fold" d="M1234 219 Q1285 194 1339 272" />
-        <circle class="vm-book-formula-point" cx="990" cy="316" r="6" />
+        <g class="vm-book-geometry-highlights">
+          <path class="vm-book-triangle-side vm-book-side-first" pathLength="1" d="M568 358 L465 527" />
+          <path class="vm-book-triangle-side vm-book-side-second" pathLength="1" d="M568 358 L664 527" />
+          <path class="vm-book-triangle-side vm-book-side-third" pathLength="1" d="M465 527 L664 527" />
+          <circle class="vm-book-center-point" cx="565" cy="527" r="5" />
+        </g>
+        <g class="vm-book-formula-lights">
+          <ellipse class="vm-book-formula-light vm-book-formula-first" cx="979" cy="258" rx="159" ry="91" />
+          <ellipse class="vm-book-formula-light vm-book-formula-second" cx="961" cy="424" rx="129" ry="92" />
+          <ellipse class="vm-book-formula-light vm-book-formula-third" cx="956" cy="588" rx="119" ry="75" />
+        </g>
       `,
     },
   ];
@@ -55,7 +57,7 @@
 
     const overlay = document.createElementNS(ns, "svg");
     overlay.classList.add("vm-artwork-overlay");
-    overlay.setAttribute("viewBox", "0 0 1648 928");
+    overlay.setAttribute("viewBox", item.viewBox);
     overlay.setAttribute("preserveAspectRatio", "xMidYMid meet");
     overlay.setAttribute("aria-hidden", "true");
     overlay.setAttribute("focusable", "false");
