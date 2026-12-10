@@ -11,7 +11,7 @@
 
 ## Motion parameters
 
-`assets/js/vm-config.js` (hero, marquee, tilt, workflow) and the timing custom properties at the top of `assets/css/vm-home.css`.
+`assets/js/vm-config.js` (hero, marquee, tilt) and the timing custom properties at the top of `assets/css/vm-home.css`.
 
 ## Verification checklist
 

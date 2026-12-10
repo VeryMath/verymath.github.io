@@ -1101,22 +1101,25 @@ a.vm-work:focus-visible .vm-arrow,
 /* Research workflow                                                        */
 /* ------------------------------------------------------------------------ */
 
-.vm-flow .vm-section-head {
-  max-width: 880px;
+.vm-flow {
+  padding-block: 0;
 }
 
-.vm-flow-body {
-  position: relative;
-  padding-bottom: clamp(40px, 5vw, 64px);
-  border-bottom: 1px solid var(--vm-line);
+.vm-flow > .vm-container {
+  padding-block: clamp(28px, 4vw, 48px);
+  border-block: 1px solid var(--vm-line);
+}
+
+.vm-flow .vm-section-title {
+  margin-bottom: 20px;
+  font-size: clamp(24px, 2.8vw, 32px);
 }
 
 .vm-flow-steps {
-  position: relative;
-  z-index: 1;
+  --vm-flow-gap: 20px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--vm-flow-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1124,84 +1127,32 @@ a.vm-work:focus-visible .vm-arrow,
 
 .vm-flow-step {
   position: relative;
-  padding-bottom: 64px;
-}
-
-.vm-flow-title {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  margin: 0 0 12px;
-  font-family: var(--vm-font-serif);
-  font-size: 26px;
+  padding-top: 20px;
+  font-size: 16px;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.5;
 }
 
-.vm-flow-num {
-  color: var(--vm-accent);
-  font-family: var(--vm-font-serif);
-  font-variant-numeric: lining-nums;
-}
-
-.vm-flow-step p {
-  max-width: 260px;
-  margin: 0;
-  color: var(--vm-muted);
-  font-size: 15px;
-  line-height: 1.75;
-}
-
-.vm-flow-node {
-  position: absolute;
-  bottom: 18px;
-  left: 6px;
-  width: 14px;
-  height: 14px;
-  border: 2px solid #c9c9c4;
-  border-radius: 50%;
-  background: var(--vm-bg);
-  transition: background-color 300ms var(--vm-ease), border-color 300ms var(--vm-ease), box-shadow 300ms var(--vm-ease);
-}
-
-.vm-flow-step[data-state="passed"] .vm-flow-node,
-.vm-flow-step[data-state="current"] .vm-flow-node {
-  border-color: var(--vm-accent);
-  background: var(--vm-accent);
-}
-
-.vm-flow-step[data-state="current"] .vm-flow-node {
-  box-shadow: 0 0 0 7px var(--vm-accent-soft), 0 0 0 8px rgba(146, 42, 61, 0.18);
-}
-
-.vm-flow-step[data-state="current"] .vm-flow-title {
-  color: var(--vm-accent);
-}
-
-.vm-flow-track {
-  position: absolute;
-  inset: 0 0 clamp(40px, 5vw, 64px);
-  z-index: 0;
-  pointer-events: none;
-}
-
-.vm-flow-track::before,
-.vm-flow-fill {
+.vm-flow-step::before {
   content: "";
   position: absolute;
-  bottom: 24px;
-  left: var(--vm-flow-start, 13px);
-  height: 2px;
-}
-
-.vm-flow-track::before {
-  width: var(--vm-flow-span, 0px);
-  background: var(--vm-line);
-}
-
-.vm-flow-fill {
-  width: var(--vm-flow-fill, 0px);
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
   background: var(--vm-accent);
+}
+
+.vm-flow-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: calc(100% + var(--vm-flow-gap));
+  height: 1px;
+  background: var(--vm-line);
 }
 
 /* ------------------------------------------------------------------------ */
@@ -1780,6 +1731,25 @@ html[data-vm-motion="off"] .vm-hero-label {
 }
 
 @media (max-width: 959px) {
+  .vm-flow-steps {
+    --vm-flow-gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vm-flow-step {
+    padding: 0 0 0 22px;
+  }
+
+  .vm-flow-step::before {
+    top: 8px;
+  }
+
+  .vm-flow-step:not(:last-child)::after {
+    top: 12px;
+    width: 1px;
+    height: calc(100% + var(--vm-flow-gap));
+  }
+
   .vm-js .vm-menu-button {
     display: inline-grid;
     width: 44px;
@@ -2019,40 +1989,6 @@ html[data-vm-motion="off"] .vm-hero-label {
 
   .vm-work-capabilities {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* Workflow: vertical progress */
-  .vm-flow-steps {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-  }
-
-  .vm-flow-step {
-    padding: 0 0 0 44px;
-  }
-
-  .vm-flow-node {
-    top: 8px;
-    bottom: auto;
-    left: 6px;
-  }
-
-  .vm-flow-track::before,
-  .vm-flow-fill {
-    top: var(--vm-flow-start, 15px);
-    bottom: auto;
-    left: 12px;
-    width: 2px;
-  }
-
-  .vm-flow-track::before {
-    width: 2px;
-    height: var(--vm-flow-span, 0px);
-  }
-
-  .vm-flow-fill {
-    width: 2px;
-    height: var(--vm-flow-fill, 0px);
   }
 
   .vm-repo-list {

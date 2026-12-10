@@ -1,7 +1,7 @@
 /*
  * VeryMath homepage behaviour: language, motion preference, shared animation
- * loop, navigation, institution marquee, section reveal, workflow progress,
- * project media tilt and the GitHub star count.
+ * loop, navigation, institution marquee, section reveal, project media tilt
+ * and the GitHub star count.
  * Tunable values live in assets/js/vm-config.js.
  */
 (function () {
@@ -365,74 +365,6 @@
   }
 
   /* ---------------------------------------------------------------------- */
-  /* Research workflow progress (follows native scrolling, both directions)  */
-  /* ---------------------------------------------------------------------- */
-
-  function initFlow(section) {
-    const list = section.querySelector(".vm-flow-steps");
-    const steps = [...section.querySelectorAll(".vm-flow-step")];
-    const nodes = steps.map((step) => step.querySelector(".vm-flow-node"));
-    const track = section.querySelector(".vm-flow-track");
-    const vertical = window.matchMedia("(max-width: 767px)");
-    let scheduled = false;
-    let progress = -1;
-
-    function centers() {
-      const base = track.getBoundingClientRect();
-      return nodes.map((node) => {
-        const rect = node.getBoundingClientRect();
-        return vertical.matches
-          ? rect.top + rect.height / 2 - base.top
-          : rect.left + rect.width / 2 - base.left;
-      });
-    }
-
-    function update() {
-      scheduled = false;
-      let p = 1;
-      if (VM.motion.enabled()) {
-        const vh = window.innerHeight;
-        const top = list.getBoundingClientRect().top;
-        const start = vh * config.flow.startViewport;
-        const end = vh * config.flow.endViewport;
-        p = Math.min(1, Math.max(0, (start - top) / (start - end)));
-      }
-      const segments = nodes.length - 1;
-      const position = p * segments;
-      const c = centers();
-      const index = Math.min(segments - 1, Math.floor(position));
-      const local = position - index;
-      const length = c[index] + (c[index + 1] - c[index]) * local - c[0];
-      track.style.setProperty("--vm-flow-fill", `${Math.max(0, length).toFixed(1)}px`);
-      track.style.setProperty("--vm-flow-start", `${c[0].toFixed(1)}px`);
-      track.style.setProperty("--vm-flow-span", `${(c[segments] - c[0]).toFixed(1)}px`);
-      const current = Math.min(segments, Math.floor(position + 0.02));
-      steps.forEach((step, i) => {
-        step.dataset.state = i < current ? "passed" : i === current ? "current" : "upcoming";
-        if (i === current) step.setAttribute("aria-current", "step");
-        else step.removeAttribute("aria-current");
-      });
-      progress = p;
-      section.dataset.progress = p.toFixed(3);
-    }
-
-    function schedule() {
-      if (!scheduled) {
-        scheduled = true;
-        requestAnimationFrame(update);
-      }
-    }
-
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    vertical.addEventListener("change", schedule);
-    document.addEventListener("vm:motionchange", schedule);
-    document.addEventListener("vm:langchange", schedule);
-    update();
-    VM.flow = { progress: () => progress };
-  }
-
-  /* ---------------------------------------------------------------------- */
   /* Project media tilt (media only; text stays still)                       */
   /* ---------------------------------------------------------------------- */
 
@@ -491,7 +423,6 @@
   initNavigation();
   document.querySelectorAll("[data-vm-marquee]").forEach(initMarquee);
   initReveal();
-  document.querySelectorAll("[data-vm-flow]").forEach(initFlow);
   initTilt();
   initStarCount();
 })();

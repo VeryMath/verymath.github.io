@@ -153,6 +153,35 @@ class CapabilityHomepageTests(unittest.TestCase):
             lambda node: node.attrs.get("id") == "tools",
         )
 
+    def test_research_workflow_has_six_static_bilingual_steps(self):
+        workflow = find_one(
+            self.document,
+            lambda node: node.tag == "section" and node.attrs.get("id") == "workflow",
+        )
+        heading = find_one(
+            workflow,
+            lambda node: node.tag == "h2"
+            and node.attrs.get("id") == workflow.attrs.get("aria-labelledby"),
+        )
+        steps = find_one(workflow, lambda node: node.tag == "ol")
+        self.assertEqual(heading.text(), "Research workflow 研究流程")
+        self.assertEqual(
+            [node.text() for node in descendants(steps) if node.tag == "li"],
+            [
+                "Problem formulation 问题界定",
+                "Literature and methods review 文献与方法调研",
+                "Research design 研究方案设计",
+                "Derivation and computation 理论推导与计算",
+                "Review of arguments and results 论证与结果复核",
+                "Writing and archiving 成果撰写与归档",
+            ],
+        )
+        self.assertNotIn("data-vm-flow", workflow.attrs)
+        self.assertFalse(any(
+            node.tag == "p" or "aria-current" in node.attrs or "data-state" in node.attrs
+            for node in descendants(workflow)
+        ))
+
 
 if __name__ == "__main__":
     unittest.main()
