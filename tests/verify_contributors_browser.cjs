@@ -78,6 +78,9 @@ function contentType(filePath) {
   if (filePath.endsWith(".png")) return "image/png";
   if (filePath.endsWith(".gif")) return "image/gif";
   if (filePath.endsWith(".jpeg") || filePath.endsWith(".jpg")) return "image/jpeg";
+  if (filePath.endsWith(".css")) return "text/css; charset=utf-8";
+  if (filePath.endsWith(".js")) return "text/javascript; charset=utf-8";
+  if (filePath.endsWith(".woff2")) return "font/woff2";
   return "application/octet-stream";
 }
 
@@ -142,8 +145,8 @@ async function inspect(browser, url, viewport) {
     markDelayedAvatarRequested();
     await delayedAvatarGate;
     await route.fulfill({
-      path: path.join(root, "assets", "img", "VeryMathlogo.jpeg"),
-      contentType: "image/jpeg",
+      path: path.join(root, "assets", "img", "VeryMathlogo.png"),
+      contentType: "image/png",
     });
   });
   await page.goto(url, { waitUntil: "domcontentloaded" });
@@ -187,7 +190,7 @@ async function inspect(browser, url, viewport) {
   const report = await page.evaluate(() => {
     const section = document.querySelector('[aria-labelledby="vm-contributors-title"]');
     const join = [...document.querySelectorAll("section")].find((item) =>
-      item.textContent.includes("Join the Ecosystem"),
+      item.id === "join",
     );
     const cards = [...section.querySelectorAll(".vm-contributor-card")];
     const linked = cards.filter((card) => card.matches("a[href]"));
