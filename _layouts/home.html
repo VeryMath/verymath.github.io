@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-vm-lang="en" data-vm-motion="on">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ site.description | escape }}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ page.title | escape }}">
+    <meta property="og:description" content="{{ site.description | escape }}">
+    <meta property="og:image" content="https://verymath.github.io/assets/img/VeryMathlogo.png">
+    <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
+    <link rel="icon" type="image/png" href="/assets/img/VeryMathlogo.png">
+    <script>
+      // Apply the saved language and the system motion setting before first paint.
+      (function () {
+        var root = document.documentElement;
+        var lang = localStorage.getItem("vm-lang") || ((navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en");
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        root.setAttribute("data-vm-lang", lang === "zh" ? "zh" : "en");
+        root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+        root.setAttribute("data-vm-motion", reduce ? "off" : "on");
+        root.classList.add("vm-js");
+      })();
+    </script>
+    <link rel="preload" href="/assets/fonts/source-serif-4-vm-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/noto-serif-sc-vm-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/vm-home.css">
+    <script src="/assets/js/vm-config.js" defer></script>
+    <script src="/assets/js/vm-home.js" defer></script>
+    <script type="module" src="/assets/js/vm-hero-surface.js"></script>
+  </head>
+  <body class="vm-body">
+    <a class="vm-skip-link" href="#vm-main"><span class="lang-en">Skip to content</span><span class="lang-zh">跳到正文</span></a>
+
+    <header class="vm-header">
+      <div class="vm-container vm-inst-bar">
+        <div class="vm-inst-logos">
+          <a class="vm-inst-link" href="https://math.ecnu.edu.cn/">
+            <img class="vm-inst-logo" src="/assets/img/ecnu-math-school-logo.gif" width="1705" height="224" alt="华东师范大学数学科学学院 School of Mathematical Sciences, East China Normal University">
+          </a>
+          <span class="vm-inst-divider" aria-hidden="true"></span>
+          <a class="vm-inst-link" href="https://klmea.ecnu.edu.cn/">
+            <img class="vm-inst-logo" src="/assets/img/klmea-lab-title.png" width="1809" height="260" alt="数学与工程应用教育部重点实验室 Key Laboratory of Mathematics and Engineering Applications, Ministry of Education">
+          </a>
+        </div>
+        <div class="vm-utility">
+          <div class="vm-lang-switch" role="group" aria-label="Language / 语言">
+            <button class="vm-lang-button" type="button" data-set-lang="zh" lang="zh-CN" aria-pressed="false">中文</button>
+            <span class="vm-lang-sep" aria-hidden="true">/</span>
+            <button class="vm-lang-button" type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button>
+          </div>
+          <a class="vm-utility-link" href="https://github.com/VeryMath">
+            <svg class="vm-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="vm-navbar">
+        <div class="vm-container vm-nav-row">
+          <div class="vm-brand-group">
+            <a class="vm-brand" href="/">
+              <img class="vm-logo" src="/assets/img/VeryMathlogo.png" width="400" height="400" alt="VeryMath logo">
+              <span class="vm-wordmark">VeryMath</span>
+            </a>
+            <a class="vm-star-control" href="https://github.com/VeryMath/verymath.github.io" target="_blank" rel="noopener noreferrer" aria-label="Star VeryMath on GitHub" data-label-en="Star VeryMath on GitHub" data-label-zh="在 GitHub 上 Star VeryMath">
+              <span class="vm-star-segment vm-star-action">
+                <svg class="vm-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Zm0 2.445L6.615 5.5a.75.75 0 0 1-.564.41l-3.097.45 2.24 2.184a.75.75 0 0 1 .216.664l-.528 3.084 2.769-1.456a.75.75 0 0 1 .698 0l2.77 1.456-.53-3.084a.75.75 0 0 1 .216-.664l2.24-2.183-3.096-.45a.75.75 0 0 1-.564-.41L8 2.694Z"/></svg>
+                <span>Star</span>
+              </span>
+              <span class="vm-star-segment vm-star-count" id="vm-star-count" aria-label="Star count loading">—</span>
+            </a>
+          </div>
+
+          <button class="vm-menu-button" type="button" data-vm-menu-button aria-controls="vm-nav" aria-expanded="false" aria-label="Open menu" data-label-en="Open menu" data-label-zh="打开菜单">
+            <span class="vm-menu-icon" aria-hidden="true"></span>
+          </button>
+
+          <nav class="vm-nav" id="vm-nav" aria-label="Main" data-label-en="Main" data-label-zh="主导航">
+            <ul class="vm-nav-list">
+              <li><a class="vm-nav-link" href="#research" data-vm-nav="research"><span class="lang-en">Research</span><span class="lang-zh">研究</span></a></li>
+              <li><a class="vm-nav-link" href="#tools" data-vm-nav="tools"><span class="lang-en">Tools</span><span class="lang-zh">工具</span></a></li>
+              <li><a class="vm-nav-link" href="#learn" data-vm-nav="learn"><span class="lang-en">Learn</span><span class="lang-zh">学习</span></a></li>
+              <li><a class="vm-nav-link" href="#news" data-vm-nav="news"><span class="lang-en">Updates</span><span class="lang-zh">动态</span></a></li>
+              <li><a class="vm-nav-link" href="#about" data-vm-nav="about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="vm-main" class="vm-main" tabindex="-1">
+      {{ content }}
+    </main>
+
+    <footer class="vm-footer">
+      <div class="vm-container vm-footer-row">
+        <div class="vm-footer-brand">
+          <img class="vm-logo vm-logo-small" src="/assets/img/VeryMathlogo.png" width="400" height="400" alt="">
+          <span class="vm-wordmark">VeryMath</span>
+          <span class="vm-footer-tagline">AI for Mathematical Research</span>
+        </div>
+        <ul class="vm-footer-links">
+          <li><a href="/handbook/HANDBOOK.zh-CN.html">使用手册（中文）</a></li>
+          <li><a href="/handbook/HANDBOOK.html">Handbook (English)</a></li>
+          <li><a href="https://github.com/VeryMath">GitHub</a></li>
+          <li><a href="#join"><span class="lang-en">Get Involved</span><span class="lang-zh">参与贡献</span></a></li>
+          <li><a href="https://github.com/VeryMath/co-mathematician/issues"><span class="lang-en">Issues &amp; Contact</span><span class="lang-zh">议题与联系</span></a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

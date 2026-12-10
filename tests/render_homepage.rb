@@ -5,14 +5,17 @@ require "liquid"
 
 root = File.expand_path("..", __dir__)
 contributors = JSON.parse(File.read(File.join(root, "_data", "contributors.json")))
+repositories = JSON.parse(File.read(File.join(root, "_data", "repositories.json")))
 index_source = File.read(File.join(root, "index.md"), encoding: "UTF-8")
+front_matter = index_source[/\A---\s*\n(.*?)\n---\s*\n/m, 1]
+layout_name = front_matter[/^layout:\s*(\S+)\s*$/, 1]
 index_body = index_source.sub(/\A---\s*\n.*?\n---\s*\n/m, "")
-layout_source = File.read(File.join(root, "_layouts", "default.html"), encoding: "UTF-8")
+layout_source = File.read(File.join(root, "_layouts", "#{layout_name}.html"), encoding: "UTF-8")
 
 site = {
   "title" => "VeryMath",
   "description" => "AI for mathematical research. Reusable, verifiable, and collaborative workflows for open mathematics.",
-  "data" => { "contributors" => contributors }
+  "data" => { "contributors" => contributors, "repositories" => repositories }
 }
 page = { "title" => "VeryMath" }
 assigns = { "site" => site, "page" => page }

@@ -4,3 +4,4 @@ theme: jekyll-theme-slate
 show_downloads: false
 exclude:
   - docs
+  - tools
