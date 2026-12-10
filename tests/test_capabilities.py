@@ -62,7 +62,7 @@ class CapabilityHomepageTests(unittest.TestCase):
             find_one(project, lambda node: "vm-work-title" in node.classes).text()
             for project in self.projects
         ]
-        self.assertEqual(titles, ["co-mathematician", "Textbook Copilot", "AI4Math Skills"])
+        self.assertEqual(titles, ["AI4Math Skills", "co-mathematician", "Textbook Copilot"])
         self.assertEqual(self.skills.attrs.get("aria-labelledby"), "vm-skills-title")
         skills_heading = find_one(
             self.skills,
