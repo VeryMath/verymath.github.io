@@ -240,7 +240,6 @@
         removeTick();
         removeTick = null;
       }
-      container.dataset.state = removeTick ? "running" : "paused";
     }
 
     viewport.addEventListener("pointerenter", (event) => {
