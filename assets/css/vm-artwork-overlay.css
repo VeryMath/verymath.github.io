@@ -29,7 +29,6 @@
 .vm-manuscript-ring,
 .vm-manuscript-arrow,
 .vm-manuscript-arrowhead,
-.vm-manuscript-geometry,
 .vm-book-triangle-side {
   fill: none;
   stroke: #a02c4e;
@@ -52,12 +51,13 @@
   stroke-width: 5.5;
 }
 
-.vm-manuscript-geometry {
-  stroke-width: 4;
-  stroke: rgba(146, 42, 61, 0.75);
+.vm-manuscript-strip-focus {
+  opacity: 0;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-.vm-manuscript-tip,
 .vm-book-center-point {
   fill: #a02c4e;
   opacity: 0;
@@ -118,6 +118,21 @@
   }
 }
 
+@keyframes vm-manuscript-surface-flow {
+  0% {
+    opacity: 0;
+    transform: translate(-12px, 7px) scale(0.92);
+  }
+  44% {
+    opacity: 0.8;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0.26;
+    transform: translate(10px, -4px) scale(1.05);
+  }
+}
+
 @keyframes vm-book-formula-focus {
   0% {
     opacity: 0;
@@ -156,14 +171,20 @@ html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-man
   animation: vm-artwork-write 230ms ease-out 880ms both;
 }
 
-html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-geometry,
-html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-manuscript-geometry {
-  animation: vm-artwork-write 900ms var(--vm-ease) 680ms both;
+/* 按可见带面顺序突出三处曲面区域，禁止额外绘制曲线。 */
+html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-strip-left,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-manuscript-strip-left {
+  animation: vm-manuscript-surface-flow 920ms var(--vm-ease) 530ms both;
 }
 
-html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-tip,
-html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-manuscript-tip {
-  animation: vm-artwork-appear 340ms var(--vm-ease) 950ms both;
+html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-strip-middle,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-manuscript-strip-middle {
+  animation: vm-manuscript-surface-flow 920ms var(--vm-ease) 780ms both;
+}
+
+html[data-vm-motion="on"] .vm-artwork-manuscript:hover .vm-manuscript-strip-right,
+html[data-vm-motion="on"] a.vm-work:focus-visible .vm-artwork-manuscript .vm-manuscript-strip-right {
+  animation: vm-manuscript-surface-flow 920ms var(--vm-ease) 1030ms both;
 }
 
 /* 左页几何图形的三条线沿原图位置依次描亮。 */
