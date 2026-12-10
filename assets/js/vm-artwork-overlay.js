@@ -14,6 +14,15 @@
           <filter id="vm-manuscript-glow" x="-30%" y="-30%" width="160%" height="160%">
             <feGaussianBlur stdDeviation="6" />
           </filter>
+          <filter id="vm-manuscript-trail-soften" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="2.8" />
+          </filter>
+          <linearGradient id="vm-manuscript-trail-gradient" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#b14b67" stop-opacity="0" />
+            <stop offset="0.4" stop-color="#a93c5b" stop-opacity="0.40" />
+            <stop offset="0.8" stop-color="#9c2f50" stop-opacity="0.82" />
+            <stop offset="1" stop-color="#92253f" stop-opacity="0.98" />
+          </linearGradient>
         </defs>
         <ellipse class="vm-manuscript-glow" cx="566" cy="300" rx="85" ry="53" />
         <path class="vm-manuscript-ring" pathLength="1" d="M636 289 C629 262 602 251 574 252 C524 249 487 274 484 307 C482 335 515 350 560 350 C599 350 635 329 636 289 Z" />
@@ -30,7 +39,10 @@
              C526 689 490 661 500 616
              C508 559 544 526 615 515
              C675 503 756 547 844 584 Z" />
+        <path class="vm-manuscript-trail-halo" d="" />
         <path class="vm-manuscript-centerline-rider" d="" />
+        <circle class="vm-manuscript-trail-tip-halo" cx="798" cy="499" r="7" />
+        <circle class="vm-manuscript-trail-tip" cx="798" cy="499" r="2.8" />
       `,
     },
     {
@@ -66,8 +78,12 @@
     const handoff = overlay.querySelector(".vm-manuscript-handoff-guide");
     const centerline = overlay.querySelector(".vm-manuscript-centerline-guide");
     const rider = overlay.querySelector(".vm-manuscript-centerline-rider");
-    if (!card || !arrowhead || !handoff || !centerline || !rider) {
-      throw new Error("Manuscript animation requires a complete arrow and centerline");
+    const halo = overlay.querySelector(".vm-manuscript-trail-halo");
+    const tip = overlay.querySelector(".vm-manuscript-trail-tip");
+    const tipHalo = overlay.querySelector(".vm-manuscript-trail-tip-halo");
+    const gradient = overlay.querySelector("#vm-manuscript-trail-gradient");
+    if (!card || !arrowhead || !handoff || !centerline || !rider || !halo || !tip || !tipHalo || !gradient) {
+      throw new Error("Manuscript animation requires its arrow, centerline and trail");
     }
 
     const handoffLength = handoff.getTotalLength();
@@ -76,14 +92,17 @@
       throw new Error("Manuscript animation paths must have positive length");
     }
 
-    const speed = 310;
-    const segmentLength = 28;
+    const speed = 255;
+    const trailLength = 48;
     let frameId = null;
     let startedAt = null;
+    let previousFrame = null;
+    let headDistance = 0;
 
     function canAnimate() {
       return document.documentElement.dataset.vmMotion === "on"
         && !reducedMotionQuery.matches
+        && !document.hidden
         && ((hoverQuery.matches && media.matches(":hover")) || card.matches(":focus-visible"));
     }
 
@@ -98,7 +117,59 @@
       if (frameId !== null) cancelAnimationFrame(frameId);
       frameId = null;
       startedAt = null;
+      previousFrame = null;
+      headDistance = 0;
       rider.setAttribute("d", "");
+      halo.setAttribute("d", "");
+      tip.style.opacity = "0";
+      tipHalo.style.opacity = "0";
+    }
+
+    function drawTrail() {
+      const tailDistance = Math.max(0, headDistance - trailLength);
+      const visibleLength = headDistance - tailDistance;
+      if (visibleLength < 0.6) return;
+
+      const sections = Math.max(6, Math.ceil(visibleLength / 2.6));
+      const points = [];
+      for (let index = 0; index <= sections; index += 1) {
+        points.push(pointAt(tailDistance + visibleLength * index / sections));
+      }
+
+      const left = [];
+      const right = [];
+      for (let index = 0; index <= sections; index += 1) {
+        const before = points[Math.max(0, index - 1)];
+        const after = points[Math.min(sections, index + 1)];
+        const dx = after.x - before.x;
+        const dy = after.y - before.y;
+        const magnitude = Math.hypot(dx, dy);
+        if (magnitude < 0.0001) throw new Error("Manuscript trail has a degenerate tangent");
+
+        const width = 0.2 + 2.9 * Math.pow(index / sections, 1.3);
+        const nx = -dy / magnitude;
+        const ny = dx / magnitude;
+        const position = points[index];
+        left.push(`${position.x + nx * width} ${position.y + ny * width}`);
+        right.push(`${position.x - nx * width} ${position.y - ny * width}`);
+      }
+      const outline = `M${left.join(" L")} L${right.reverse().join(" L")} Z`;
+      rider.setAttribute("d", outline);
+      halo.setAttribute("d", outline);
+
+      const tail = points[0];
+      const head = points[sections];
+      gradient.setAttribute("x1", String(tail.x));
+      gradient.setAttribute("y1", String(tail.y));
+      gradient.setAttribute("x2", String(head.x));
+      gradient.setAttribute("y2", String(head.y));
+      for (const dot of [tip, tipHalo]) {
+        dot.setAttribute("cx", String(head.x));
+        dot.setAttribute("cy", String(head.y));
+      }
+      const appearance = Math.min(1, headDistance / 22);
+      tip.style.opacity = String(appearance);
+      tipHalo.style.opacity = String(appearance * 0.26);
     }
 
     function tick(timestamp) {
@@ -106,25 +177,22 @@
         stop();
         return;
       }
-      if (startedAt === null) startedAt = timestamp;
-
-      const head = (timestamp - startedAt) * speed / 1000;
-      const tail = Math.max(0, head - segmentLength);
-      const distance = head - tail;
-      if (distance > 0.5) {
-        const segments = Math.max(2, Math.ceil(distance / 3));
-        const points = [];
-        for (let index = 0; index <= segments; index += 1) {
-          const position = pointAt(tail + distance * index / segments);
-          points.push(`${index === 0 ? "M" : "L"}${position.x.toFixed(2)} ${position.y.toFixed(2)}`);
-        }
-        rider.setAttribute("d", points.join(" "));
+      if (startedAt === null) {
+        startedAt = timestamp;
+        previousFrame = timestamp;
       }
 
+      const elapsed = timestamp - startedAt;
+      const delta = Math.min(48, timestamp - previousFrame);
+      previousFrame = timestamp;
+      const easeIn = 1 - Math.exp(-elapsed / 410);
+      const pacing = 0.92 + 0.08 * Math.sin(headDistance / 125);
+      headDistance += speed * easeIn * pacing * delta / 1000;
+      drawTrail();
       frameId = requestAnimationFrame(tick);
     }
 
-    // 等箭头尖端确实绘制完毕，再从尖端连续移动到带面。
+    // 箭头尖端完成后，光线从尖端自然生长，沿同一路径进入环带。
     arrowhead.addEventListener("animationend", (event) => {
       if (event.target !== arrowhead || event.animationName !== "vm-artwork-write") return;
       if (!canAnimate() || frameId !== null) return;
