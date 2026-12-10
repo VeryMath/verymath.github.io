@@ -1,15 +1,26 @@
-/* 整图沿用悬停动效，节点响应鼠标与键盘。 */
+/* 知识网络的悬浮效果与节点交互。 */
 .vm-work-skills .vm-work-media.vm-network-media {
   aspect-ratio: 16 / 9;
   background: #f8f7f3;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-vm-motion="on"] .vm-work-skills .vm-network-media:hover {
+    transform: translateY(-10px) rotateX(calc(var(--vm-tilt-x, 0deg) * 2)) rotateY(calc(var(--vm-tilt-y, 0deg) * 2));
+    box-shadow: 0 22px 44px rgba(45, 34, 34, 0.16), 0 3px 10px rgba(45, 34, 34, 0.06);
+    transition-duration: 300ms;
+  }
 }
 
 .vm-network {
-  --vm-network-transition: 260ms var(--vm-ease);
+  --vm-network-transition: 280ms var(--vm-ease);
   isolation: isolate;
 }
 
-.vm-network-edges {
+.vm-network-edges,
+.vm-network-traces {
   pointer-events: none;
 }
 
@@ -23,6 +34,18 @@
 
 .vm-network-edge-accent {
   stroke: var(--vm-accent);
+}
+
+.vm-network-trace {
+  fill: none;
+  stroke: var(--vm-accent);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: var(--vm-trace-length) var(--vm-trace-length);
+  stroke-dashoffset: var(--vm-trace-start);
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 2px rgba(146, 42, 61, 0.24));
 }
 
 .vm-network-hit {
@@ -40,6 +63,16 @@
   transition: transform var(--vm-network-transition), stroke var(--vm-network-transition), stroke-width var(--vm-network-transition);
 }
 
+.vm-network-ripple {
+  fill: none;
+  stroke: var(--vm-accent);
+  stroke-width: 2.5;
+  pointer-events: none;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
 .vm-network-node-accent .vm-network-disc {
   stroke: var(--vm-accent);
   stroke-width: 2;
@@ -50,31 +83,89 @@
 }
 
 .vm-network.has-active-node .vm-network-edge {
-  opacity: 0.4;
+  opacity: 0.32;
+  stroke: #96958e;
 }
 
 .vm-network.has-active-node .vm-network-edge.is-connected {
-  opacity: 1;
-  stroke: var(--vm-accent);
-  stroke-width: 2.5;
+  opacity: 0.9;
+  stroke-width: 2;
 }
 
 .vm-network-node.is-related .vm-network-disc,
 .vm-network-node.is-active .vm-network-disc {
   stroke: var(--vm-accent);
-  stroke-width: 2.5;
+  stroke-width: 3;
 }
 
 .vm-network-node-center.is-active .vm-network-disc {
-  stroke-width: 3.4;
+  stroke-width: 3.5;
 }
 
 html[data-vm-motion="on"] .vm-network-node.is-active .vm-network-disc {
-  transform: scale(1.24);
+  transform: scale(1.4);
 }
 
 html[data-vm-motion="on"] .vm-network-node-center.is-active .vm-network-disc {
-  transform: scale(1.16);
+  transform: scale(1.26);
+}
+
+@keyframes vm-network-line-draw {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: var(--vm-trace-start);
+  }
+  8% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes vm-network-ripple-expand {
+  0% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.9);
+  }
+}
+
+@keyframes vm-network-neighbor-react {
+  0% {
+    transform: scale(1);
+  }
+  55% {
+    transform: scale(1.24);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+html[data-vm-motion="on"] .vm-network-trace.is-tracing {
+  animation: vm-network-line-draw 440ms var(--vm-ease) var(--vm-trace-delay, 0ms) both;
+}
+
+html[data-vm-motion="on"] .vm-network-node.is-active .vm-network-ripple {
+  animation: vm-network-ripple-expand 620ms var(--vm-ease) both;
+}
+
+html[data-vm-motion="on"] .vm-network-node.is-related .vm-network-ripple {
+  animation: vm-network-ripple-expand 500ms var(--vm-ease) var(--vm-node-delay, 0ms) both;
+}
+
+html[data-vm-motion="on"] .vm-network-node.is-related .vm-network-disc {
+  animation: vm-network-neighbor-react 400ms var(--vm-ease) var(--vm-node-delay, 0ms) both;
+}
+
+html[data-vm-motion="off"] .vm-network-trace.is-tracing {
+  opacity: 1;
+  stroke-dashoffset: 0;
 }
 
 html[data-vm-motion="off"] .vm-network-edge,
@@ -88,7 +179,19 @@ html[data-vm-motion="off"] .vm-network-disc {
     --vm-network-transition: 0ms;
   }
 
+  html[data-vm-motion] .vm-network-trace.is-tracing {
+    animation: none;
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+
   html[data-vm-motion] .vm-network-node .vm-network-disc {
+    animation: none;
     transform: none;
+  }
+
+  html[data-vm-motion] .vm-network-ripple {
+    animation: none;
+    opacity: 0;
   }
 }
