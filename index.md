@@ -55,41 +55,85 @@ title: VeryMath
     <div class="vm-section-head" data-vm-reveal>
       <div>
         <p class="vm-eyebrow">Capabilities</p>
-        <h2 class="vm-section-title vm-section-title-small" id="vm-capabilities-title"><span class="lang-en">Four research capabilities</span><span class="lang-zh">四类研究能力</span></h2>
+        <h2 class="vm-section-title vm-section-title-small" id="vm-capabilities-title"><span class="lang-en">Seven research capabilities · One teaching capability</span><span class="lang-zh">七类科研能力 · 一类教学能力</span></h2>
       </div>
       <p class="vm-lead">
-        <span class="lang-en">VeryMath focuses on practical infrastructure for mathematicians and research groups: not only chat-style assistance, but repository-backed processes where questions, assumptions, computations, failed attempts, reviews, and final writing can all be preserved as durable artifacts.</span>
-        <span class="lang-zh">VeryMath 关注数学家和研究团队真正可使用的基础设施：不只是聊天式辅助，而是用仓库承载研究过程，让问题、假设、计算、失败尝试、评审意见和最终写作都成为可追踪的持久成果。</span>
+        <span class="lang-en">From discovering problems and reading papers to optimization, computation, proof checking and scientific writing, VeryMath connects reusable research workflows with tools for teaching and learning.</span>
+        <span class="lang-zh">从问题发现、论文阅读到优化建模、数学计算、证明验证与科研写作，VeryMath 提供可复用的科研工作流，并支持教材学习与教学实践。</span>
       </p>
     </div>
     <ul class="vm-capability-list" data-vm-reveal>
       <li class="vm-capability">
+        <span class="vm-capability-number" aria-hidden="true">01</span>
         <h3 class="vm-capability-title">
           <svg class="vm-capability-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 9c-3-2-7-2.6-11-2v17c4-.6 8 0 11 2 3-2 7-2.6 11-2V7c-4-.6-8 0-11 2Zm0 0v17"/></svg>
-          <span class="lang-en">Paper Reading</span><span class="lang-zh">论文阅读</span>
+          <span class="lang-en">Literature &amp; Paper Research</span><span class="lang-zh">文献与论文研究</span>
         </h3>
-        <p><span class="lang-en">Extract definitions, assumptions, proof structure, citation trails, and open problems from research papers.</span><span class="lang-zh">从数学论文中抽取定义、假设、证明结构、引用脉络和开放问题。</span></p>
+        <p><span class="lang-en">Search and read mathematical papers, trace theorem dependencies, and extract reusable research methods.</span><span class="lang-zh">检索与深读数学文献，梳理定理依赖，提取可复用的研究方法。</span></p>
+        <a class="vm-capability-link" href="https://github.com/VeryMath/AI4Math-Paper-Reading"><span class="lang-en">Explore paper reading</span><span class="lang-zh">查看论文阅读工具</span> <span aria-hidden="true">↗</span></a>
       </li>
       <li class="vm-capability">
+        <span class="vm-capability-number" aria-hidden="true">02</span>
         <h3 class="vm-capability-title">
-          <svg class="vm-capability-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M11 9 4 16l7 7M21 9l7 7-7 7M18.5 6l-5 20"/></svg>
-          <span class="lang-en">Computational Math</span><span class="lang-zh">计算数学</span>
+          <svg class="vm-capability-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 7h18M7 25h18M9 20l6-8 4 5 4-7"/><circle cx="9" cy="20" r="1.5"/><circle cx="23" cy="10" r="1.5"/></svg>
+          <span class="lang-en">Modeling &amp; Optimization</span><span class="lang-zh">数学建模与优化</span>
         </h3>
-        <p><span class="lang-en">Turn numerical experiments, optimization routines, and symbolic checks into reproducible project files.</span><span class="lang-zh">将数值实验、优化流程和符号检验整理为可复现的项目文件。</span></p>
+        <p><span class="lang-en">Model optimization problems, select solvers, and check solution status, objectives and constraints.</span><span class="lang-zh">建立优化模型、配置求解器，并检查求解状态、目标值与约束条件。</span></p>
+        <a class="vm-capability-link" href="https://github.com/VeryMath/AI4Math-Optimization"><span class="lang-en">Explore optimization</span><span class="lang-zh">查看优化工具</span> <span aria-hidden="true">↗</span></a>
       </li>
       <li class="vm-capability">
+        <span class="vm-capability-number" aria-hidden="true">03</span>
         <h3 class="vm-capability-title">
-          <svg class="vm-capability-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 5v22M8 16h17"/><path d="m18 22 3 3 6-7" /></svg>
-          <span class="lang-en">Lean Formalization</span><span class="lang-zh">形式化验证</span>
+          <svg class="vm-capability-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 6v21h22M9 23l5-8 5 4 7-12"/><circle cx="14" cy="15" r="1.5"/><circle cx="26" cy="7" r="1.5"/></svg>
+          <span class="lang-en">Computation &amp; Experiments</span><span class="lang-zh">数学计算与实验</span>
         </h3>
-        <p><span class="lang-en">Connect informal arguments with formal proof workflows, theorem statements, and verification-oriented review.</span><span class="lang-zh">连接非形式化论证、定理陈述、形式化证明流程和面向验证的审查。</span></p>
+        <p><span class="lang-en">Run numerical and symbolic computations, study invariants, and reproduce research experiments.</span><span class="lang-zh">开展数值与符号计算、数学不变量分析，以及科研代码复现与实验检查。</span></p>
+        <a class="vm-capability-link" href="https://github.com/VeryMath/AI4Math-Computational-Mathematics"><span class="lang-en">Explore computation</span><span class="lang-zh">查看计算工具</span> <span aria-hidden="true">↗</span></a>
       </li>
       <li class="vm-capability">
+        <span class="vm-capability-number" aria-hidden="true">04</span>
         <h3 class="vm-capability-title">
-          <svg class="vm-capability-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 5 27 16 16 27 5 16Z"/><circle cx="16" cy="5" r="2.4"/><circle cx="27" cy="16" r="2.4"/><circle cx="16" cy="27" r="2.4"/><circle cx="5" cy="16" r="2.4"/></svg>
+          <svg class="vm-capability-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 5v22M8 16h17"/><path d="m18 22 3 3 6-7"/></svg>
+          <span class="lang-en">Proof &amp; Formalization</span><span class="lang-zh">数学证明与形式化</span>
+        </h3>
+        <p><span class="lang-en">Review proof arguments, formalize theorems in Lean, repair proof scripts, and verify results.</span><span class="lang-zh">审查证明思路，使用 Lean 形式化定理、修复证明脚本并验证结果。</span></p>
+        <a class="vm-capability-link" href="https://github.com/VeryMath/AI4Math-Lean-Agents"><span class="lang-en">Explore formalization</span><span class="lang-zh">查看证明工具</span> <span aria-hidden="true">↗</span></a>
+      </li>
+      <li class="vm-capability">
+        <span class="vm-capability-number" aria-hidden="true">05</span>
+        <h3 class="vm-capability-title">
+          <svg class="vm-capability-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="13" cy="13" r="7"/><path d="m18.3 18.3 8 8M10 13h6M13 10v6"/></svg>
+          <span class="lang-en">Problem Discovery &amp; Auto-Research</span><span class="lang-zh">问题发现与自动科研</span>
+        </h3>
+        <p><span class="lang-en">Identify research questions, organize agent workflows, and review proof plans and research evidence.</span><span class="lang-zh">发现研究问题、组织 Agent 工作流，并审查证明方案与研究材料。</span></p>
+        <a class="vm-capability-link" href="https://github.com/VeryMath/AI4Math-Auto-Research"><span class="lang-en">Explore auto-research</span><span class="lang-zh">查看自动科研工具</span> <span aria-hidden="true">↗</span></a>
+      </li>
+      <li class="vm-capability">
+        <span class="vm-capability-number" aria-hidden="true">06</span>
+        <h3 class="vm-capability-title">
+          <svg class="vm-capability-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 5 27 16 16 27 5 16Z"/><circle cx="16" cy="5" r="2"/><circle cx="27" cy="16" r="2"/><circle cx="16" cy="27" r="2"/><circle cx="5" cy="16" r="2"/></svg>
           <span class="lang-en">Evolving Research</span><span class="lang-zh">演化式研究</span>
         </h3>
-        <p><span class="lang-en">Support long-running research projects through workstreams, reviewer loops, skill libraries, and final-paper gates.</span><span class="lang-zh">通过工作流、评审循环、技能库和最终论文门控支持长期研究项目。</span></p>
+        <p><span class="lang-en">Iteratively evaluate algorithms, proof candidates and counterexamples with verification and failure feedback.</span><span class="lang-zh">对算法、证明候选与反例进行迭代评测，记录验证结果和失败反馈。</span></p>
+        <a class="vm-capability-link" href="https://github.com/VeryMath/AI4Math-Evolving"><span class="lang-en">Explore evolution</span><span class="lang-zh">查看演化研究工具</span> <span aria-hidden="true">↗</span></a>
+      </li>
+      <li class="vm-capability">
+        <span class="vm-capability-number" aria-hidden="true">07</span>
+        <h3 class="vm-capability-title">
+          <svg class="vm-capability-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 25l6-1.5L27 9.5 22.5 5 8.5 19 7 25ZM19.5 8l4.5 4.5M6 28h20"/></svg>
+          <span class="lang-en">Scientific Writing &amp; Communication</span><span class="lang-zh">科研写作与表达</span>
+        </h3>
+        <p><span class="lang-en">Prepare mathematical papers and Beamer slides, review notation and proof obligations, and check LaTeX.</span><span class="lang-zh">组织数学论文与 Beamer 课件，检查记号、证明义务与 LaTeX 排版。</span></p>
+        <a class="vm-capability-link" href="https://github.com/VeryMath/AI4Math-Writing"><span class="lang-en">Explore writing</span><span class="lang-zh">查看写作工具</span> <span aria-hidden="true">↗</span></a>
+      </li>
+      <li class="vm-capability vm-capability-education">
+        <span class="vm-capability-number" aria-hidden="true">08 <span class="lang-en">/ Education</span><span class="lang-zh">/ 教学</span></span>
+        <h3 class="vm-capability-title">
+          <svg class="vm-capability-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="m3 12 13-7 13 7-13 7-13-7ZM9 16v7c4 3 10 3 14 0v-7M29 12v11"/></svg>
+          <span class="lang-en">Textbook Learning &amp; Teaching</span><span class="lang-zh">教材学习与教学</span>
+        </h3>
+        <p><span class="lang-en">Understand textbook chapters and generate quizzes, mind maps, knowledge graphs and teaching slides.</span><span class="lang-zh">解析教材章节，生成习题、思维导图、知识图谱与教学课件。</span></p>
+        <a class="vm-capability-link" href="https://github.com/VeryMath/VeryMath-textbook-copilot"><span class="lang-en">Explore Textbook Copilot</span><span class="lang-zh">查看智慧教材</span> <span aria-hidden="true">↗</span></a>
       </li>
     </ul>
   </div>
