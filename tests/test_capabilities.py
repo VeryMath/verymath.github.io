@@ -5,7 +5,7 @@ from test_contributors import DOMParser, descendants, find_one
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED = [
+RESEARCH_CAPABILITIES = [
     ("Literature & Paper Research", "文献与论文研究", "AI4Math-Paper-Reading"),
     ("Modeling & Optimization", "数学建模与优化", "AI4Math-Optimization"),
     ("Computation & Experiments", "数学计算与实验", "AI4Math-Computational-Mathematics"),
@@ -13,8 +13,12 @@ EXPECTED = [
     ("Problem Discovery & Auto-Research", "问题发现与自动科研", "AI4Math-Auto-Research"),
     ("Evolving Research", "演化式研究", "AI4Math-Evolving"),
     ("Scientific Writing & Communication", "科研写作与表达", "AI4Math-Writing"),
-    ("Textbook Learning & Teaching", "教材学习与教学", "VeryMath-textbook-copilot"),
 ]
+TEACHING_CAPABILITY = (
+    "Textbook Learning & Teaching",
+    "教材学习与教学",
+    "VeryMath-textbook-copilot",
+)
 
 
 class CapabilityHomepageTests(unittest.TestCase):
@@ -22,90 +26,132 @@ class CapabilityHomepageTests(unittest.TestCase):
     def setUpClass(cls):
         parser = DOMParser()
         parser.feed((ROOT / "index.md").read_text(encoding="utf-8"))
+        cls.document = parser.root
         cls.section = find_one(
-            parser.root,
+            cls.document,
             lambda node: node.tag == "section"
-            and node.attrs.get("id") == "capabilities",
+            and node.attrs.get("id") == "research",
+        )
+        cls.projects = [
+            node for node in descendants(cls.section) if "vm-work" in node.classes
+        ]
+        cls.skills = find_one(
+            cls.section,
+            lambda node: node.tag == "article"
+            and "vm-work-skills" in node.classes,
         )
         cls.list_node = find_one(
-            cls.section,
+            cls.skills,
             lambda node: node.tag == "ul"
-            and "vm-capability-list" in node.classes,
+            and "vm-work-capabilities" in node.classes,
         )
-        cls.items = [
-            child
-            for child in cls.list_node.children
-            if not isinstance(child, str) and "vm-capability" in child.classes
+        cls.links = [
+            node for node in descendants(cls.list_node)
+            if node.tag == "a" and "vm-work-capability" in node.classes
         ]
 
-    def test_eight_bilingual_capabilities_are_in_the_expected_order(self):
-        self.assertEqual(len(self.items), 8)
-        for number, (item, expected) in enumerate(zip(self.items, EXPECTED), start=1):
+    def test_projects_and_capabilities_share_one_research_section(self):
+        anchor = find_one(
+            self.document,
+            lambda node: node.attrs.get("id") == "capabilities",
+        )
+        self.assertNotEqual(anchor.tag, "section")
+        self.assertIn(anchor, list(descendants(self.section)))
+        self.assertEqual(len(self.projects), 3)
+        titles = [
+            find_one(project, lambda node: "vm-work-title" in node.classes).text()
+            for project in self.projects
+        ]
+        self.assertEqual(titles, ["co-mathematician", "Textbook Copilot", "AI4Math Skills"])
+        self.assertEqual(self.skills.attrs.get("aria-labelledby"), "vm-skills-title")
+        skills_heading = find_one(
+            self.skills,
+            lambda node: node.tag == "h3"
+            and node.attrs.get("id") == "vm-skills-title",
+        )
+        self.assertEqual(skills_heading.text(), "AI4Math Skills")
+
+    def test_seven_bilingual_research_entrypoints_belong_to_skills(self):
+        self.assertEqual(len(self.links), len(RESEARCH_CAPABILITIES))
+        for link, expected in zip(self.links, RESEARCH_CAPABILITIES):
             with self.subTest(capability=expected[2]):
-                title = find_one(
-                    item,
-                    lambda node: "vm-capability-title" in node.classes,
-                )
-                en = find_one(title, lambda node: "lang-en" in node.classes)
-                zh = find_one(title, lambda node: "lang-zh" in node.classes)
+                en = find_one(link, lambda node: "lang-en" in node.classes)
+                zh = find_one(link, lambda node: "lang-zh" in node.classes)
                 self.assertEqual(en.text(), expected[0])
                 self.assertEqual(zh.text(), expected[1])
-
-                marker = find_one(
-                    item,
-                    lambda node: "vm-capability-number" in node.classes,
-                )
-                self.assertTrue(marker.text().startswith(f"{number:02d}"))
-
-    def test_every_capability_has_descriptions_and_an_existing_repo_entrypoint(self):
-        self.assertEqual(len(self.items), len(EXPECTED))
-        for item, expected in zip(self.items, EXPECTED):
-            with self.subTest(capability=expected[2]):
-                description = find_one(
-                    item,
-                    lambda node: node.tag == "p",
-                )
-                for language in ("en", "zh"):
-                    text = find_one(
-                        description,
-                        lambda node: f"lang-{language}" in node.classes,
-                    ).text()
-                    self.assertGreater(len(text), 12)
-
-                link = find_one(
-                    item,
-                    lambda node: node.tag == "a"
-                    and "vm-capability-link" in node.classes,
-                )
                 self.assertEqual(
                     link.attrs.get("href"),
                     f"https://github.com/VeryMath/{expected[2]}",
                 )
-                self.assertEqual(
-                    len([
-                        node for node in descendants(link)
-                        if "lang-en" in node.classes or "lang-zh" in node.classes
-                    ]),
-                    2,
-                )
 
-    def test_heading_distinguishes_research_and_teaching(self):
-        heading = find_one(
+    def test_teaching_capability_belongs_to_textbook_copilot(self):
+        textbook = find_one(
             self.section,
-            lambda node: node.attrs.get("id") == "vm-capabilities-title",
+            lambda node: "vm-work" in node.classes
+            and node.attrs.get("href")
+            == f"https://github.com/VeryMath/{TEACHING_CAPABILITY[2]}",
         )
-        self.assertIn("七类科研能力 · 一类教学能力", heading.text())
-        self.assertIn(
-            "vm-capability-education",
-            self.items[-1].classes,
-        )
+        label = find_one(textbook, lambda node: "vm-work-kicker" in node.classes)
+        for language, expected in zip(("en", "zh"), TEACHING_CAPABILITY[:2]):
+            with self.subTest(language=language):
+                text = find_one(label, lambda node: f"lang-{language}" in node.classes)
+                self.assertEqual(text.text(), expected)
+                self.assertNotIn(expected, self.skills.text())
 
-    def test_editorial_grid_adapts_to_tablet_and_mobile(self):
-        css = (ROOT / "assets/css/vm-home.css").read_text(encoding="utf-8")
-        self.assertIn("grid-template-columns: repeat(4, minmax(0, 1fr))", css)
-        self.assertIn(".vm-capabilities .vm-capability:nth-child(n)", css)
-        self.assertIn("grid-template-columns: repeat(2, minmax(0, 1fr))", css)
-        self.assertIn(".vm-capability-link:focus-visible", css)
+    def test_merged_section_has_no_duplicate_capability_descriptions(self):
+        self.assertFalse(any(
+            "vm-capability-list" in node.classes
+            for node in descendants(self.document)
+        ))
+        self.assertFalse(any(node.tag == "p" for node in descendants(self.list_node)))
+        for expected in [*RESEARCH_CAPABILITIES, TEACHING_CAPABILITY]:
+            for language, title in zip(("en", "zh"), expected[:2]):
+                with self.subTest(capability=expected[2], language=language):
+                    matches = [
+                        node for node in descendants(self.section)
+                        if f"lang-{language}" in node.classes and node.text() == title
+                    ]
+                    self.assertEqual(len(matches), 1)
+        for project in self.projects:
+            description = find_one(
+                project,
+                lambda node: "vm-work-text" in node.classes,
+            )
+            for language in ("en", "zh"):
+                text = find_one(
+                    description,
+                    lambda node: f"lang-{language}" in node.classes,
+                ).text()
+                self.assertTrue(text.strip())
+
+    def test_project_links_are_preserved_without_nested_anchors(self):
+        section_links = [
+            node for node in descendants(self.section) if node.tag == "a"
+        ]
+        urls = [link.attrs.get("href") for link in section_links]
+        expected_repositories = [
+            "co-mathematician",
+            TEACHING_CAPABILITY[2],
+            *[capability[2] for capability in RESEARCH_CAPABILITIES],
+        ]
+        for repository in expected_repositories:
+            with self.subTest(repository=repository):
+                self.assertEqual(
+                    urls.count(f"https://github.com/VeryMath/{repository}"),
+                    1,
+                )
+        for link in section_links:
+            self.assertFalse(any(node.tag == "a" for node in descendants(link)))
+        directory_link = find_one(
+            self.skills,
+            lambda node: node.tag == "a" and "vm-work-link" in node.classes
+            and node.attrs.get("href") == "#tools",
+        )
+        self.assertTrue(directory_link.text().strip())
+        find_one(
+            self.document,
+            lambda node: node.attrs.get("id") == "tools",
+        )
 
 
 if __name__ == "__main__":

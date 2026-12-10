@@ -186,9 +186,9 @@ const heroState = (page) => page.evaluate(() => window.VM.hero.getState());
     await mp.keyboard.press("Escape");
     assert.equal(await mp.locator("[data-vm-menu-button]").getAttribute("aria-expanded"), "false");
     assert.equal(await mp.evaluate(() => document.activeElement.hasAttribute("data-vm-menu-button")), true);
-    await mp.locator(".vm-work").nth(2).tap();
+    await mp.locator(".vm-work-skills .vm-work-link[href='#tools']").tap();
     await mp.waitForTimeout(300);
-    assert.ok(mp.url().endsWith("#tools"), "tap opens the project link");
+    assert.ok(mp.url().endsWith("#tools"), "触屏操作打开工具目录");
     assert.equal(await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await mobile.context.close();
 
