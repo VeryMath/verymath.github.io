@@ -57,27 +57,27 @@
             <stop offset="1" stop-color="#a22e4c" stop-opacity="0" />
           </radialGradient>
           <clipPath id="vm-book-clip-integral" clipPathUnits="userSpaceOnUse">
-            <rect x="886" y="188" width="211" height="140" />
+            <rect class="vm-book-ink-wipe vm-book-ink-wipe-integral" x="886" y="188" width="211" height="140" />
           </clipPath>
           <clipPath id="vm-book-clip-sum" clipPathUnits="userSpaceOnUse">
-            <rect x="906" y="370" width="106" height="139" />
+            <rect class="vm-book-ink-wipe vm-book-ink-wipe-sum" x="906" y="370" width="106" height="139" />
           </clipPath>
           <clipPath id="vm-book-clip-pi" clipPathUnits="userSpaceOnUse">
-            <rect x="916" y="567" width="100" height="74" />
+            <rect class="vm-book-ink-wipe vm-book-ink-wipe-pi" x="916" y="567" width="100" height="74" />
           </clipPath>
-          <filter id="vm-book-ink-dark" color-interpolation-filters="sRGB">
+          <filter id="vm-book-ink-wine" color-interpolation-filters="sRGB">
             <feColorMatrix type="matrix" values="
-              0 0 0 0 0.13
-              0 0 0 0 0.11
-              0 0 0 0 0.13
-              -0.36 -0.36 -0.36 0 1.03" />
+              0 0 0 0 0.65
+              0 0 0 0 0.16
+              0 0 0 0 0.29
+              -0.44 -0.44 -0.44 0 1.28" />
           </filter>
-          <filter id="vm-book-ink-burgundy" color-interpolation-filters="sRGB">
+          <filter id="vm-book-ink-pi" color-interpolation-filters="sRGB">
             <feColorMatrix type="matrix" values="
-              0 0 0 0 0.43
-              0 0 0 0 0.10
-              0 0 0 0 0.21
-              -0.36 -0.36 -0.36 0 1.03" />
+              0 0 0 0 0.78
+              0 0 0 0 0.18
+              0 0 0 0 0.34
+              -0.44 -0.44 -0.44 0 1.28" />
           </filter>
         </defs>
         <g class="vm-book-vertex-glows">
@@ -89,13 +89,13 @@
         <g class="vm-book-original-ink">
           <image class="vm-book-ink vm-book-ink-integral"
             href="/assets/img/textbook-learning.webp" x="0" y="0" width="1672" height="941"
-            preserveAspectRatio="none" clip-path="url(#vm-book-clip-integral)" filter="url(#vm-book-ink-dark)" />
+            preserveAspectRatio="none" clip-path="url(#vm-book-clip-integral)" filter="url(#vm-book-ink-wine)" />
           <image class="vm-book-ink vm-book-ink-sum"
             href="/assets/img/textbook-learning.webp" x="0" y="0" width="1672" height="941"
-            preserveAspectRatio="none" clip-path="url(#vm-book-clip-sum)" filter="url(#vm-book-ink-dark)" />
+            preserveAspectRatio="none" clip-path="url(#vm-book-clip-sum)" filter="url(#vm-book-ink-wine)" />
           <image class="vm-book-ink vm-book-ink-pi"
             href="/assets/img/textbook-learning.webp" x="0" y="0" width="1672" height="941"
-            preserveAspectRatio="none" clip-path="url(#vm-book-clip-pi)" filter="url(#vm-book-ink-burgundy)" />
+            preserveAspectRatio="none" clip-path="url(#vm-book-clip-pi)" filter="url(#vm-book-ink-pi)" />
         </g>
       `,
     },
