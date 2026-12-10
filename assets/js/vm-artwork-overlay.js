@@ -34,10 +34,10 @@
           </radialGradient>
         </defs>
         <g class="vm-book-geometry-highlights">
-          <path class="vm-book-triangle-side vm-book-side-first" pathLength="1" d="M568 358 L465 527" />
-          <path class="vm-book-triangle-side vm-book-side-second" pathLength="1" d="M568 358 L664 527" />
-          <path class="vm-book-triangle-side vm-book-side-third" pathLength="1" d="M465 527 L664 527" />
-          <circle class="vm-book-center-point" cx="565" cy="527" r="5" />
+          <path class="vm-book-triangle-side vm-book-side-first" pathLength="1" d="M576.5 362 L473 533" />
+          <path class="vm-book-triangle-side vm-book-side-second" pathLength="1" d="M576.5 362 L674 533" />
+          <path class="vm-book-triangle-side vm-book-side-third" pathLength="1" d="M473 534 L674 534" />
+          <circle class="vm-book-center-point" cx="574" cy="535" r="4" />
         </g>
         <g class="vm-book-formula-lights">
           <ellipse class="vm-book-formula-light vm-book-formula-first" cx="979" cy="258" rx="159" ry="91" />
