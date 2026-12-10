@@ -71,6 +71,43 @@ class CapabilityHomepageTests(unittest.TestCase):
         )
         self.assertEqual(skills_heading.text(), "AI4Math Skills")
 
+    def test_single_shared_vector_teaser_precedes_projects(self):
+        teaser = find_one(
+            self.section,
+            lambda node: node.tag == "figure" and "vm-teaser" in node.classes,
+        )
+        image = find_one(teaser, lambda node: node.tag == "img")
+        self.assertEqual(image.attrs.get("src"), "/assets/img/verymath-teaser.svg")
+        self.assertEqual(image.attrs.get("width"), "1600")
+        self.assertEqual(image.attrs.get("height"), "820")
+        self.assertTrue(image.attrs.get("alt"))
+        self.assertTrue(image.attrs.get("data-label-en"))
+        self.assertTrue(image.attrs.get("data-label-zh"))
+        self.assertTrue((ROOT / "assets/img/verymath-teaser.svg").is_file())
+
+        viewport = find_one(
+            teaser, lambda node: "vm-teaser-viewport" in node.classes,
+        )
+        self.assertEqual(viewport.attrs.get("tabindex"), "0")
+        self.assertEqual(viewport.attrs.get("role"), "region")
+
+        full_size_link = find_one(
+            teaser,
+            lambda node: node.tag == "a"
+            and node.attrs.get("href") == image.attrs.get("src"),
+        )
+        self.assertTrue(full_size_link.text().strip())
+
+        nodes = list(descendants(self.section))
+        self.assertLess(nodes.index(teaser), nodes.index(self.projects[0]))
+        self.assertEqual(
+            len([node for node in nodes if "vm-work-media" in node.classes]), 1,
+        )
+        for project in self.projects:
+            self.assertFalse(any(
+                "vm-work-media" in node.classes for node in descendants(project)
+            ))
+
     def test_seven_bilingual_research_entrypoints_belong_to_skills(self):
         self.assertEqual(len(self.links), len(RESEARCH_CAPABILITIES))
         for link, expected in zip(self.links, RESEARCH_CAPABILITIES):
