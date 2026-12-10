@@ -877,6 +877,12 @@ title: VeryMath
 
   <section class="vm-section" aria-labelledby="vm-news-title">
     <h2 id="vm-news-title"><span class="lang-en">Updates</span><span class="lang-zh">动态</span></h2>
+    <div class="vm-repo-note" id="skill-changelog">
+      <strong><span class="lang-en">Skill Changelog</span><span class="lang-zh">Skill 更新记录</span></strong>
+      <ul>
+        <li><time datetime="2026-12-10">2026.12.10</time> — <span class="lang-en">Fixed the <a href="https://github.com/VeryMath/AI4Math-Evolving/pull/4">evolution project validator</a>; submitted improvements to <a href="https://github.com/VeryMath/AI4Math-Optimization/pull/11">optimization examples and skill display names</a> and <a href="https://github.com/VeryMath/AI4Math-Computational-Mathematics/pull/9">parameter tuning verification</a>.</span><span class="lang-zh">修正<a href="https://github.com/VeryMath/AI4Math-Evolving/pull/4">进化项目验证器</a>，并提交<a href="https://github.com/VeryMath/AI4Math-Optimization/pull/11">优化求解示例及技能命名</a>、<a href="https://github.com/VeryMath/AI4Math-Computational-Mathematics/pull/9">自动调参验证</a>的改进。</span></li>
+      </ul>
+    </div>
     <div class="vm-announcement" id="workbuddy-expert">
       <article class="vm-announcement-main">
         <div class="vm-announcement-date">
