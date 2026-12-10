@@ -24,12 +24,13 @@
     </script>
     <link rel="preload" href="/assets/fonts/source-serif-4-vm-600.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/noto-serif-sc-vm-600.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/vm-home.css">
-    <link rel="stylesheet" href="/assets/css/vm-knowledge-network.css">
-    <script src="/assets/js/vm-config.js" defer></script>
-    <script src="/assets/js/vm-home.js" defer></script>
-    <script src="/assets/js/vm-knowledge-network.js" defer></script>
-    <script type="module" src="/assets/js/vm-hero-surface.js"></script>
+    {% assign vm_asset_version = 'now' | date: '%s' %}
+    <link rel="stylesheet" href="/assets/css/vm-home.css?v={{ vm_asset_version }}">
+    <link rel="stylesheet" href="/assets/css/vm-knowledge-network.css?v={{ vm_asset_version }}">
+    <script src="/assets/js/vm-config.js?v={{ vm_asset_version }}" defer></script>
+    <script src="/assets/js/vm-home.js?v={{ vm_asset_version }}" defer></script>
+    <script src="/assets/js/vm-knowledge-network.js?v={{ vm_asset_version }}" defer></script>
+    <script type="module" src="/assets/js/vm-hero-surface.js?v={{ vm_asset_version }}"></script>
   </head>
   <body class="vm-body">
     <a class="vm-skip-link" href="#vm-main"><span class="lang-en">Skip to content</span><span class="lang-zh">跳到正文</span></a>

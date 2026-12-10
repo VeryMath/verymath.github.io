@@ -879,7 +879,8 @@ html[data-vm-motion="off"] .vm-marquee-toggle {
   height: 100%;
 }
 
-.vm-work-media-artwork {
+.vm-work-media.vm-work-media-artwork {
+  flex-shrink: 0;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-color: #e9e4de;
@@ -889,7 +890,7 @@ html[data-vm-motion="off"] .vm-marquee-toggle {
 .vm-work-media-artwork img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: contain;
 }
 
@@ -919,7 +920,7 @@ html[data-vm-motion="on"] .vm-work:focus-visible .vm-work-media {
   min-width: 0;
   flex: 1 1 auto;
   flex-direction: column;
-  padding: 0 4px;
+  padding: 0;
 }
 
 .vm-work-kicker {
@@ -984,7 +985,7 @@ a.vm-work:focus-visible .vm-arrow,
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  align-items: center;
+  align-items: start;
   gap: clamp(32px, 5vw, 72px);
   padding-bottom: clamp(32px, 4vw, 56px);
   border-bottom: 1px solid var(--vm-line);
@@ -1012,6 +1013,7 @@ a.vm-work:focus-visible .vm-arrow,
   justify-content: space-between;
   gap: 12px;
   min-height: 44px;
+  height: 100%;
   padding: 12px 0;
   border-top: 1px solid var(--vm-line);
   color: var(--vm-ink);
@@ -1937,7 +1939,7 @@ html[data-vm-motion="off"] .vm-hero-label {
 
   .vm-work-skills {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    align-items: center;
+    align-items: start;
   }
 
   .vm-learn-list,
