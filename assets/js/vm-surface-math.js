@@ -4,7 +4,7 @@
  * The figure is a schematic of gradient descent on a smooth surface. It is a
  * teaching illustration, not a VeryMath research result.
  *
- * Surface (domain D = [-3, 3] x [-3, 3]):
+ * 绘制区域 D = [-3.6, 3.6] × [-3.6, 3.6]，覆盖外侧山坡上的下降路径。
  *
  *   f(x, y) = q (x^2 + y^2) + sum_k a_k exp(-((x - cx_k)^2 + (y - cy_k)^2) / s_k)
  *
@@ -27,14 +27,14 @@
  */
 
 export const SURFACE = Object.freeze({
-  halfWidth: 3,
+  halfWidth: 3.6,
   q: 0.03,
   bumps: Object.freeze([
     Object.freeze({ a: 1.0, cx: -1.5, cy: 0.3, s: 1.1 }),
     Object.freeze({ a: 1.45, cx: 1.45, cy: 0.55, s: 0.8 }),
     Object.freeze({ a: -0.55, cx: 0.15, cy: -0.45, s: 1.3 }),
   ]),
-  flow: Object.freeze({ start: Object.freeze([1.05, 0.25]), step: 0.02, tolerance: 1e-3, maxSteps: 4000 }),
+  flow: Object.freeze({ start: Object.freeze([1.05, 0.25]), step: 0.02, tolerance: 1e-3, maxSteps: 12000 }),
 });
 
 export function f(x, y) {
@@ -60,7 +60,24 @@ export function grad(x, y) {
   return [gx, gy];
 }
 
-/** Gradient flow x' = -grad f(x) with RK4; returns [[x, y], ...] from x0 to x*. */
+// 梯度很小时再检验 Hessian 正定性，避免把鞍点或山峰标成极小点。
+export function isLocalMinimum(x, y) {
+  if (Math.hypot(...grad(x, y)) >= SURFACE.flow.tolerance) return false;
+  let xx = 2 * SURFACE.q;
+  let yy = 2 * SURFACE.q;
+  let xy = 0;
+  for (const { a, cx, cy, s } of SURFACE.bumps) {
+    const dx = x - cx;
+    const dy = y - cy;
+    const factor = (2 * a / s) * Math.exp(-(dx * dx + dy * dy) / s);
+    xx += factor * (2 * dx * dx / s - 1);
+    yy += factor * (2 * dy * dy / s - 1);
+    xy += factor * 2 * dx * dy / s;
+  }
+  return xx > 0 && xx * yy > xy * xy;
+}
+
+// 用 RK4 积分负梯度流，返回从起点到终止位置的采样序列。
 export function gradientFlow(options = SURFACE.flow) {
   const h = options.step;
   const velocity = (x, y) => {
@@ -69,6 +86,11 @@ export function gradientFlow(options = SURFACE.flow) {
   };
   let [x, y] = options.start;
   const points = [[x, y]];
+  const finished = () => {
+    const norm = Math.hypot(...grad(x, y));
+    return norm < options.tolerance && (norm < 1e-10 || isLocalMinimum(x, y));
+  };
+  if (finished()) return points;
   for (let i = 0; i < options.maxSteps; i += 1) {
     const k1 = velocity(x, y);
     const k2 = velocity(x + (h / 2) * k1[0], y + (h / 2) * k1[1]);
@@ -77,8 +99,7 @@ export function gradientFlow(options = SURFACE.flow) {
     x += (h / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);
     y += (h / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
     points.push([x, y]);
-    const g = grad(x, y);
-    if (Math.hypot(g[0], g[1]) < options.tolerance) break;
+    if (finished()) break;
   }
   return points;
 }

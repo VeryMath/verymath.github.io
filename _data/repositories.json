@@ -2,131 +2,121 @@
   {
     "name": "AI4Math-MathTool",
     "url": "https://github.com/VeryMath/AI4Math-MathTool",
-    "summary_en": "Standalone mathematical tools with stable data contracts, executable helpers, and independently testable runtime behavior.",
-    "summary_zh": "面向独立数学工具的仓库，强调稳定的数据契约、可执行辅助程序和可单独测试的运行行为。",
+    "task_en": "Mathematical terminology",
+    "task_zh": "数学术语管理",
+    "summary_en": "Build a bilingual glossary, review translations and export the terms.",
+    "summary_zh": "建立双语数学术语表，审校译名，导入或导出词条。",
     "tags": [
-      { "en": "Math Tools", "zh": "数学工具" },
       { "en": "1 skill", "zh": "1 个技能" },
       { "en": "MIT License", "zh": "MIT License" }
-    ],
-    "best_en": "Best for: building and maintaining bilingual mathematical glossaries with review, backup, import, and export workflows.",
-    "best_zh": "适合：通过审校、备份、导入和导出流程构建并维护双语数学术语表。"
+    ]
   },
   {
     "name": "AI4Math-Paper-Reading",
     "url": "https://github.com/VeryMath/AI4Math-Paper-Reading",
-    "summary_en": "Structured workflows for reading mathematical papers, extracting proof dependencies, and turning papers into reusable AI4Math skills.",
-    "summary_zh": "用于阅读数学论文、抽取证明依赖，并将论文内容转化为可复用 AI4Math 技能的结构化流程。",
+    "task_en": "Paper reading",
+    "task_zh": "文献与论文研究",
+    "summary_en": "Trace proof dependencies, annotate the paper and turn its methods into reusable Skills.",
+    "summary_zh": "梳理证明依赖，记录原文依据，将论文方法整理成可复用的 Skill。",
     "tags": [
-      { "en": "Paper Reading", "zh": "论文阅读" },
       { "en": "4 skills", "zh": "4 个技能" },
       { "en": "MIT License", "zh": "MIT License" }
-    ],
-    "best_en": "Best for: theorem dependency analysis, source-grounded reading notes, and paper-to-skill extraction.",
-    "best_zh": "适合：定理依赖分析、基于原文证据的阅读笔记，以及从论文抽取技能。"
+    ]
   },
   {
     "name": "AI4Math-Optimization",
     "url": "https://github.com/VeryMath/AI4Math-Optimization",
-    "summary_en": "Skill packages for optimization problem archetype matching, mathematical modeling, solver setup, LP/MIP/SOCP workflows, and manifold-constrained optimization.",
-    "summary_zh": "面向优化问题原型匹配、数学建模、求解器配置、LP/MIP/SOCP 工作流和流形约束优化的技能包。",
+    "task_en": "Modeling and optimization",
+    "task_zh": "数学建模与优化",
+    "summary_en": "Formulate an optimization problem, choose a solver and check the solution against its constraints.",
+    "summary_zh": "从问题描述建立优化模型，选择求解器并核查求解结果与约束。",
     "tags": [
-      { "en": "Optimization", "zh": "优化" },
       { "en": "6 skills", "zh": "6 个技能" },
       { "en": "MIT License", "zh": "MIT License" }
-    ],
-    "best_en": "Best for: matching problem archetypes, modeling mathematical programs, selecting solvers, adapting examples, and checking optimization results.",
-    "best_zh": "适合：匹配问题原型、建立数学规划模型、选择求解器、改写示例，以及检查优化结果。"
+    ]
   },
   {
     "name": "AI4Math-Computational-Mathematics",
     "url": "https://github.com/VeryMath/AI4Math-Computational-Mathematics",
-    "summary_en": "Computational workflows for numerical evidence, symbolic structure, and mathematical invariant computation.",
-    "summary_zh": "面向数值证据、符号结构和数学不变量计算的计算工作流。",
+    "task_en": "Computational experiments",
+    "task_zh": "数学计算与实验",
+    "summary_en": "Run numerical experiments, check symbolic identities and compute mathematical invariants.",
+    "summary_zh": "开展数值实验，核对符号推导，计算数学不变量。",
     "tags": [
-      { "en": "Computational Math", "zh": "计算数学" },
       { "en": "3 skills", "zh": "3 个技能" },
       { "en": "MIT License", "zh": "MIT License" }
-    ],
-    "best_en": "Best for: turning mathematical objects, equations, data, or paper excerpts into reproducible computational evidence.",
-    "best_zh": "适合：将数学对象、方程、数据或论文片段转化为可复现的计算证据。"
+    ]
   },
   {
     "name": "AI4Math-Lean-Agents",
     "url": "https://github.com/VeryMath/AI4Math-Lean-Agents",
-    "summary_en": "Lean 4 setup, formalization, proof repair, patch review, and optional Lean-specialist backend workflows for coding agents.",
-    "summary_zh": "面向编码代理的 Lean 4 环境配置、形式化、证明修复、补丁审查和可选 Lean 专家后端流程。",
+    "task_en": "Proof and formalization",
+    "task_zh": "数学证明与形式化",
+    "summary_en": "Set up Lean 4 and mathlib, formalize a theorem and repair proofs that fail to compile.",
+    "summary_zh": "配置 Lean 4 和 mathlib，将定理形式化并修复证明中的错误。",
     "tags": [
-      { "en": "Lean 4", "zh": "Lean 4" },
       { "en": "2 skills", "zh": "2 个技能" },
       { "en": "MIT License", "zh": "MIT License" }
-    ],
-    "best_en": "Best for: inspecting Lean projects, preparing mathlib workspaces, repairing proofs, and validating final patches with evidence.",
-    "best_zh": "适合：检查 Lean 项目、准备 mathlib 工作区、修复证明，并用证据验证最终补丁。"
+    ]
   },
   {
     "name": "AI4Math-Evolving",
     "url": "https://github.com/VeryMath/AI4Math-Evolving",
-    "summary_en": "Agent-led workflows for iterative mathematical experiments, OpenEvolve runs, evaluation loops, and skill refinement.",
-    "summary_zh": "由智能体驱动的迭代数学实验、OpenEvolve 运行、评估循环和技能改进流程。",
+    "task_en": "Evolutionary search",
+    "task_zh": "演化式研究",
+    "summary_en": "Use OpenEvolve to search for candidates and guide each iteration with evaluation results.",
+    "summary_zh": "用 OpenEvolve 搜索候选方案，根据评估结果调整下一轮实验。",
     "tags": [
-      { "en": "Evolving Research", "zh": "演化研究" },
       { "en": "1 skill", "zh": "1 个技能" },
       { "en": "MIT License", "zh": "MIT License" }
-    ],
-    "best_en": "Best for: bounded experiment sessions, metric review, short probes, and next-step iteration.",
-    "best_zh": "适合：有边界的实验会话、指标审查、短探测和下一步迭代。"
+    ]
   },
   {
     "name": "AI4Math-Auto-Research",
     "url": "https://github.com/VeryMath/AI4Math-Auto-Research",
-    "summary_en": "Agentic workflows for mathematical problem discovery, research-loop orchestration, and proof-blueprint review.",
-    "summary_zh": "面向数学问题发现、研究循环编排和证明蓝图审查的智能体工作流。",
+    "task_en": "Problem discovery and automated research",
+    "task_zh": "问题发现与自动科研",
+    "summary_en": "Turn a research direction into specific questions, plan experiments and review proof outlines.",
+    "summary_zh": "从研究方向提炼数学问题，安排实验并审查证明思路。",
     "tags": [
-      { "en": "Auto Research", "zh": "自动研究" },
       { "en": "9 skills", "zh": "9 个技能" },
       { "en": "MIT License", "zh": "MIT License" }
-    ],
-    "best_en": "Best for: turning broad mathematical intent into structured problems, bounded research runs, and reviewed proof plans.",
-    "best_zh": "适合：将宽泛的数学意图转化为结构化问题、有边界的研究运行和经过审查的证明计划。"
+    ]
   },
   {
     "name": "AI4Math-Writing",
     "url": "https://github.com/VeryMath/AI4Math-Writing",
-    "summary_en": "Source-grounded workflows for mathematical paper drafting, proof-obligation review, and submission-ready LaTeX checks.",
-    "summary_zh": "基于来源证据的数学论文写作、证明义务审查和投稿级 LaTeX 检查流程。",
+    "task_en": "Research writing",
+    "task_zh": "科研写作与表达",
+    "summary_en": "Draft a paper from research notes, check proof gaps and review the LaTeX before submission.",
+    "summary_zh": "根据研究记录撰写论文，检查证明缺口与投稿前的 LaTeX 排版。",
     "tags": [
-      { "en": "Writing", "zh": "写作" },
       { "en": "2 skills", "zh": "2 个技能" },
       { "en": "MIT License", "zh": "MIT License" }
-    ],
-    "best_en": "Best for: converting verified materials into paper text and review artifacts without losing source evidence.",
-    "best_zh": "适合：在不丢失来源证据的前提下，将已验证材料转化为论文文本和审查材料。"
+    ]
   },
   {
     "name": "AI4Math-Sagemath-skill",
     "url": "https://github.com/VeryMath/AI4Math-Sagemath-skill",
-    "summary_en": "A SageMath skill that helps agents search SageMath documentation, write runnable SageMath Python code, execute checks, and report verified mathematical conclusions.",
-    "summary_zh": "帮助智能体检索 SageMath 文档、编写可运行 SageMath Python 代码、执行检查并汇报已验证数学结论的技能。",
+    "task_en": "Symbolic computation with SageMath",
+    "task_zh": "SageMath 符号计算",
+    "summary_en": "Write and run SageMath code to check examples in algebra, number theory and combinatorics.",
+    "summary_zh": "编写并运行 SageMath 代码，检验代数、数论与组合数学中的例子。",
     "tags": [
-      { "en": "SageMath", "zh": "SageMath" },
       { "en": "Computation", "zh": "计算" },
       { "en": "GPL", "zh": "GPL" }
-    ],
-    "best_en": "Best for: algebra, number theory, combinatorics, symbolic computation, and SageMath-backed verification.",
-    "best_zh": "适合：代数、数论、组合数学、符号计算，以及基于 SageMath 的验证。"
+    ]
   },
   {
     "name": "co-mathematician",
     "url": "https://github.com/VeryMath/co-mathematician",
-    "summary_en": "A repository-backed mathematical research workspace for coding agents, designed to make goals, messages, workstreams, reports, reviews, and final papers durable.",
-    "summary_zh": "一个由仓库承载的数学研究工作区，面向编码代理，让目标、消息、工作流、报告、审查和最终论文都可以持久保存。",
+    "task_en": "Long-term research projects",
+    "task_zh": "长期研究项目管理",
+    "summary_en": "Coordinate a research project with shared goals, computation logs, reviews and paper drafts.",
+    "summary_zh": "协调长期研究任务，集中保存研究目标、计算记录、评审意见和论文草稿。",
     "tags": [
-      { "en": "Research Workspace", "zh": "研究工作区" },
       { "en": "Python", "zh": "Python" },
       { "en": "MIT License", "zh": "MIT License" }
-    ],
-    "best_en": "Best for: starting a long-running AI-assisted math project and coordinating the other AI4Math skill repositories inside a reviewed workflow.",
-    "best_zh": "适合：启动长期 AI 辅助数学研究项目，并在经过审查的流程中协调其他 AI4Math 技能仓库。"
+    ]
   }
 ]

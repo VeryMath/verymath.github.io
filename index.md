@@ -8,12 +8,12 @@ title: VeryMath
     <div class="vm-hero-copy">
       <p class="vm-eyebrow vm-eyebrow-rule">AI for Mathematical Research</p>
       <h1 class="vm-hero-title" id="vm-hero-title">
-        <span class="lang-zh">与 AI 一起<br>推进数学研究</span>
-        <span class="lang-en">Advancing mathematical research, <br class="vm-br-wide">together with AI.</span>
+        <span class="lang-zh">与 <em>AI</em> 一起<br>推进数学研究</span>
+        <span class="lang-en">Advancing mathematical research, <br class="vm-br-wide">together with <em>AI</em>.</span>
       </h1>
       <p class="vm-hero-lead">
-        <span class="lang-zh">连接论文阅读、数学计算与形式化验证。<br>让数学研究可复用、可验证、可协作。</span>
-        <span class="lang-en">Paper reading, mathematical computation, and formal verification in one workflow, so that research is reusable, verifiable, and collaborative.</span>
+        <span class="lang-zh">为文献研读、数学建模、理论推导、<span class="vm-keep-term">计算实验</span>与形式化证明提供开源工具。<br>让数学研究可复用、可验证、可协作。</span>
+        <span class="lang-en">Our open-source tools support literature review, mathematical modeling, theoretical derivations, computational experiments, and formal proofs. They help researchers collaborate, verify results, and reuse each other’s work.</span>
       </p>
       <div class="vm-hero-actions">
         <a class="vm-button vm-button-primary" href="#research"><span class="lang-en">Explore Research</span><span class="lang-zh">探索研究</span><span class="vm-arrow" aria-hidden="true">↗</span></a>
@@ -21,14 +21,15 @@ title: VeryMath
       </div>
     </div>
 
-    <figure class="vm-hero-visual" data-vm-hero-visual role="img" aria-label="Illustration: gradient descent path on a mathematical surface" data-label-en="Illustration: gradient descent path on a mathematical surface" data-label-zh="示意图：数学曲面上的梯度下降路径">
-      <div class="vm-hero-stage" data-vm-hero-stage>
+    <figure class="vm-hero-visual" data-vm-hero-visual aria-label="Gradient flow" data-label-en="Gradient flow" data-label-zh="梯度流">
+      <button class="vm-hero-stage" type="button" data-vm-hero-stage aria-label="Select a starting point. Use arrow keys to move it, Home to reset and Enter to replay." data-label-en="Select a starting point. Use arrow keys to move it, Home to reset and Enter to replay." data-label-zh="点按图形选择起点，也可用方向键移动起点，Home 恢复默认起点，回车重新演示。">
         <span class="vm-hero-label" data-vm-anchor="surface" aria-hidden="true"><span><i>z</i> = <i>f</i>(<i>x</i>)</span></span>
         <span class="vm-hero-label vm-hero-label-x0" data-vm-anchor="x0" aria-hidden="true"><span><i>x</i><sub>0</sub></span></span>
         <span class="vm-hero-label vm-hero-label-grad" data-vm-anchor="grad" aria-hidden="true"><span>∇<i>f</i>(<i>x</i><sub>0</sub>)</span></span>
         <span class="vm-hero-label vm-hero-label-star" data-vm-anchor="xstar" aria-hidden="true"><span><i>x</i><sup>*</sup></span></span>
-        <span class="vm-hero-ring" aria-hidden="true"></span>
-      </div>
+        <span class="vm-hero-hint" aria-hidden="true"><span class="lang-zh">点选图中位置，更换起点</span><span class="lang-en">Click or tap to change the starting point</span></span>
+      </button>
+      <span class="vm-visually-hidden" data-vm-hero-status role="status"></span>
     </figure>
   </div>
 </section>
@@ -129,7 +130,7 @@ title: VeryMath
         </div>
       </article>
 
-      <a class="vm-work" href="https://github.com/VeryMath/co-mathematician" data-vm-tilt>
+      <a class="vm-work vm-work-research" id="co-mathematician" href="https://github.com/VeryMath/co-mathematician" data-vm-tilt>
         <span class="vm-work-media vm-work-media-artwork">
           <img src="/assets/img/research-manuscript.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
         </span>
@@ -141,7 +142,7 @@ title: VeryMath
         </span>
       </a>
 
-      <a class="vm-work" href="https://github.com/VeryMath/VeryMath-textbook-copilot" data-vm-tilt>
+      <a class="vm-work vm-work-textbook" href="https://github.com/VeryMath/VeryMath-textbook-copilot" data-vm-tilt>
         <span class="vm-work-media vm-work-media-artwork">
           <img src="/assets/img/textbook-learning.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
         </span>
@@ -188,25 +189,27 @@ title: VeryMath
       <div>
         <p class="vm-eyebrow">Repository Directory</p>
         <h2 class="vm-section-title" id="vm-tools-title"><span class="lang-en">AI4Math tool repositories</span><span class="lang-zh">AI4Math 工具仓库</span></h2>
-        <p class="vm-lead">
-          <span class="lang-en">Explore VeryMath's public repositories by research task, from paper reading and computation to formalization, automated research, writing, and long-running project workspaces.</span>
-          <span class="lang-zh">按研究任务浏览 VeryMath 的公开仓库：从论文阅读、数学计算到形式化验证、自动化研究、论文写作和长期项目工作区。</span>
-        </p>
       </div>
       <a class="vm-text-link" href="https://github.com/orgs/VeryMath/repositories"><span class="lang-en">All repositories</span><span class="lang-zh">浏览全部仓库</span><span class="vm-arrow" aria-hidden="true">↗</span></a>
     </div>
     <ul class="vm-repo-list">
       {% for repo in site.data.repositories %}
-      <li class="vm-repo vm-project" data-vm-reveal>
-        <h3 class="vm-repo-title"><a href="{{ repo.url | escape }}">{{ repo.name | escape }}</a></h3>
-        <p class="vm-repo-summary"><span class="lang-en">{{ repo.summary_en | escape }}</span><span class="lang-zh">{{ repo.summary_zh | escape }}</span></p>
-        <ul class="vm-repo-tags">
-          {% for tag in repo.tags %}
-          {% if tag.en == tag.zh %}<li>{{ tag.en | escape }}</li>{% else %}<li><span class="lang-en">{{ tag.en | escape }}</span><span class="lang-zh">{{ tag.zh | escape }}</span></li>{% endif %}
-          {% endfor %}
-        </ul>
-        <p class="vm-repo-best"><span class="lang-en">{{ repo.best_en | escape }}</span><span class="lang-zh">{{ repo.best_zh | escape }}</span></p>
-        <a class="vm-repo-open" href="{{ repo.url | escape }}"><span class="lang-en">Open Repo</span><span class="lang-zh">打开仓库</span><span class="vm-visually-hidden">: {{ repo.name | escape }}</span><span class="vm-arrow" aria-hidden="true">→</span></a>
+      <li class="vm-repo vm-project">
+        <a class="vm-repo-open" href="{{ repo.url | escape }}" aria-labelledby="vm-task-{{ forloop.index }} vm-repo-{{ forloop.index }}">
+          <div class="vm-repo-task" id="vm-task-{{ forloop.index }}">
+            <span class="lang-en">{{ repo.task_en | escape }}</span><span class="lang-zh">{{ repo.task_zh | escape }}</span>
+            <span class="vm-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="vm-repo-meta">
+            <h3 class="vm-repo-title" id="vm-repo-{{ forloop.index }}">{{ repo.name | escape }}</h3>
+            <ul class="vm-repo-tags">
+              {% for tag in repo.tags %}
+              {% if tag.en == tag.zh %}<li>{{ tag.en | escape }}</li>{% else %}<li><span class="lang-en">{{ tag.en | escape }}</span><span class="lang-zh">{{ tag.zh | escape }}</span></li>{% endif %}
+              {% endfor %}
+            </ul>
+          </div>
+          <p class="vm-repo-summary"><span class="lang-en">{{ repo.summary_en | escape }}</span><span class="lang-zh">{{ repo.summary_zh | escape }}</span></p>
+        </a>
       </li>
       {% endfor %}
     </ul>
@@ -215,11 +218,8 @@ title: VeryMath
 
 <section class="vm-section vm-news" id="news" aria-labelledby="vm-news-title">
   <div class="vm-container">
-    <div class="vm-section-head" data-vm-reveal>
-      <p class="vm-eyebrow">News</p>
+    <div class="vm-news-feature">
       <h2 class="vm-section-title" id="vm-news-title"><span class="lang-en">Latest updates</span><span class="lang-zh">最新动态</span></h2>
-    </div>
-    <div class="vm-news-list">
       <article class="vm-announcement" id="workbuddy-expert">
         <div class="vm-announcement-date">
           <span>2026.11</span>
@@ -248,146 +248,156 @@ title: VeryMath
           </div>
         </div>
       </article>
-
-      <article class="vm-announcement" id="textbook-copilot-app">
-        <div class="vm-announcement-date">
-          <span>2026.09</span>
-          <strong><span class="lang-en">Desktop App</span><span class="lang-zh">桌面应用</span></strong>
-        </div>
+    </div>
+    <div class="vm-news-archive">
+      <details class="vm-announcement" id="textbook-copilot-app">
+        <summary>
+          <h3>
+            <span class="vm-announcement-date">
+              <span>2026.09</span>
+              <strong><span class="lang-en">Desktop App</span><span class="lang-zh">桌面应用</span></strong>
+            </span>
+            <span class="vm-announcement-title">
+              <span class="lang-en">Textbook Copilot for Windows and macOS</span>
+              <span class="lang-zh">VeryMath 智慧教材桌面应用上线</span>
+            </span>
+          </h3>
+        </summary>
         <div class="vm-announcement-body">
           <p class="vm-announcement-kicker">VeryMath Textbook Copilot</p>
-          <h3 class="vm-announcement-title">
-            <span class="lang-en">The VeryMath Textbook Copilot desktop app is now available.</span>
-            <span class="lang-zh">VeryMath 智慧教材桌面 App 已上线。</span>
-          </h3>
           <p class="vm-announcement-text">
             <span class="lang-en">A desktop app is now available on Windows and macOS. Download it, install it, and start using it right away.</span>
             <span class="lang-zh">现已在 Windows 与 macOS 上推出桌面 App，下载安装，轻松使用。</span>
           </p>
-          <details class="vm-announcement-more">
-            <summary><span class="lang-en">What you can do</span><span class="lang-zh">能做什么</span></summary>
-            <div class="vm-announcement-scope">
+          <div class="vm-announcement-scope">
               <span class="lang-en">Use the built-in agent and your LLM API to parse textbooks, explain chapters, and generate quizzes, mind maps, knowledge graphs, and LaTeX slides. Slides require XeLaTeX; OCR requires Tesseract, language data, and Poppler.</span>
               <span class="lang-zh">通过内置 Agent 和你配置的 LLM API 完成教材解析、章节讲解、出题、思维导图、知识图谱和 LaTeX 课件。课件需要 XeLaTeX；OCR 需要 Tesseract、语言包和 Poppler。</span>
-            </div>
-          </details>
+          </div>
           <div class="vm-announcement-links">
             <a href="https://github.com/VeryMath/VeryMath-textbook-copilot/releases"><span class="lang-en">Download</span><span class="lang-zh">下载安装包</span></a>
             <a href="https://github.com/VeryMath/VeryMath-textbook-copilot"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a>
           </div>
         </div>
-      </article>
+      </details>
 
-      <article class="vm-announcement" id="handbook">
-        <div class="vm-announcement-date">
-          <span>2026.09</span>
-          <strong><span class="lang-en">Documentation</span><span class="lang-zh">文档</span></strong>
-        </div>
+      <details class="vm-announcement" id="handbook">
+        <summary>
+          <h3>
+            <span class="vm-announcement-date">
+              <span>2026.09</span>
+              <strong><span class="lang-en">Documentation</span><span class="lang-zh">文档</span></strong>
+            </span>
+            <span class="vm-announcement-title">
+              <span class="lang-en">The VeryMath handbook is available in Chinese and English</span>
+              <span class="lang-zh">VeryMath 工具安装与使用手册中英文版上线</span>
+            </span>
+          </h3>
+        </summary>
         <div class="vm-announcement-body">
           <p class="vm-announcement-kicker">VeryMath Handbook</p>
-          <h3 class="vm-announcement-title">
-            <span class="lang-en">The bilingual handbook for VeryMath tool installation and usage is now online.</span>
-            <span class="lang-zh">VeryMath 工具安装与使用方法 · 中英文手册正式上线。</span>
-          </h3>
           <p class="vm-announcement-text">
             <span class="lang-en">Install Skills by talking to your coding agent, learn how standalone tools such as Textbook Copilot and Co-Mathematician work, and follow links to each repository’s detailed documentation.</span>
             <span class="lang-zh">通过 Coding Agent 安装 Skill、了解智慧教材与 Co-Mathematician 等独立程序，并跳转各仓库详细文档。</span>
           </p>
-          <details class="vm-announcement-more">
-            <summary><span class="lang-en">What's inside</span><span class="lang-zh">包含内容</span></summary>
-            <div class="vm-announcement-scope">
+          <div class="vm-announcement-scope">
               <span class="lang-en">VeryMath tool installation and usage, a general Skill-install template you can send to your agent, application overviews, and AI4Math repository navigation.</span>
               <span class="lang-zh">VeryMath 工具安装与使用方法、可发给 Agent 的 Skill 安装通用模板、应用程序简介，以及 AI4Math 系列仓库导航。</span>
-            </div>
-          </details>
+          </div>
           <div class="vm-announcement-links">
             <a href="/handbook/HANDBOOK.zh-CN.html"><span class="lang-en">Handbook (中文)</span><span class="lang-zh">使用手册（中文）</span></a>
             <a href="/handbook/HANDBOOK.html"><span class="lang-en">Handbook (English)</span><span class="lang-zh">Handbook (English)</span></a>
           </div>
         </div>
-      </article>
+      </details>
 
-      <article class="vm-announcement" id="optskills">
-        <div class="vm-announcement-date">
-          <span>2026.09</span>
-          <strong><span class="lang-en">Skill Integration</span><span class="lang-zh">Skill 接入</span></strong>
-        </div>
+      <details class="vm-announcement" id="optskills">
+        <summary>
+          <h3>
+            <span class="vm-announcement-date">
+              <span>2026.09</span>
+              <strong><span class="lang-en">Skill Integration</span><span class="lang-zh">Skill 接入</span></strong>
+            </span>
+            <span class="vm-announcement-title">
+              <span class="lang-en">OptSkills joins AI4Math-Optimization</span>
+              <span class="lang-zh">AI4Math-Optimization 接入 OptSkills</span>
+            </span>
+          </h3>
+        </summary>
         <div class="vm-announcement-body">
           <p class="vm-announcement-kicker">EMNLP 2026 Findings · OptSkills × VeryMath</p>
-          <h3 class="vm-announcement-title">
+          <p class="vm-announcement-text">
             <span class="lang-en">OptSkills is now part of AI4Math-Optimization, with 103 optimization problem archetypes.</span>
             <span class="lang-zh">OptSkills 现已加入 AI4Math-Optimization，内含 103 个优化问题原型。</span>
-          </h3>
+          </p>
           <p class="vm-announcement-text">
             <span class="lang-en">Describe an optimization problem in natural language. The Agent matches relevant problem archetypes, extracts the decision variables, objective, and constraints, selects a solver available in the current environment, and checks the solve status, objective value, and key constraints after solving.</span>
             <span class="lang-zh">用自然语言描述优化问题，Agent 会匹配相关问题原型，提取决策变量、目标函数和约束条件，选择当前环境中可用的求解器，并在求解后检查求解状态、目标值和关键约束。</span>
           </p>
-          <details class="vm-announcement-more">
-            <summary><span class="lang-en">Problem coverage</span><span class="lang-zh">覆盖方向</span></summary>
-            <div class="vm-announcement-scope">
+          <div class="vm-announcement-scope">
               <span class="lang-en">Assignment, network flow, routing, production scheduling, bin packing, set cover, and graph optimization.</span>
               <span class="lang-zh">指派、网络流、路径规划、生产调度、装箱、集合覆盖与图优化。</span>
-            </div>
-          </details>
+          </div>
           <div class="vm-announcement-links">
             <a href="https://github.com/VeryMath/AI4Math-Optimization/tree/main/skills/optskills"><span class="lang-en">OptSkills</span><span class="lang-zh">OptSkills</span></a>
             <a href="https://arxiv.org/pdf/2605.29829"><span class="lang-en">Paper</span><span class="lang-zh">论文</span></a>
           </div>
         </div>
-      </article>
+      </details>
 
-      <article class="vm-announcement" id="deepseek-harness">
-        <div class="vm-announcement-date">
-          <span>2026.08</span>
-          <strong><span class="lang-en">Skill Support</span><span class="lang-zh">技能支持</span></strong>
-        </div>
+      <details class="vm-announcement" id="deepseek-harness">
+        <summary>
+          <h3>
+            <span class="vm-announcement-date">
+              <span>2026.08</span>
+              <strong><span class="lang-en">Skill Support</span><span class="lang-zh">技能支持</span></strong>
+            </span>
+            <span class="vm-announcement-title">
+              <span class="lang-en">VeryMath Skills in DeepSeek Harness</span>
+              <span class="lang-zh">DeepSeek Harness 支持 VeryMath 科研 Skills</span>
+            </span>
+          </h3>
+        </summary>
         <div class="vm-announcement-body">
           <p class="vm-announcement-kicker">DeepSeek Harness × VeryMath</p>
-          <h3 class="vm-announcement-title">
-            <span class="lang-en">VeryMath mathematical research Skills can now be used directly in DeepSeek Harness.</span>
-            <span class="lang-zh">VeryMath 数学科研 Skills 现已可在 DeepSeek Harness 中直接使用。</span>
-          </h3>
           <p class="vm-announcement-text">
             <span class="lang-en">Once installed, the Agent automatically discovers the Skills and reads their SKILL.md files, references, scripts, and templates, then selects the matching mathematical research workflow for the task.</span>
             <span class="lang-zh">安装后，Agent 会自动发现这些 Skills，读取其中的 SKILL.md、参考资料、脚本和模板，并根据任务选择相应的数学科研流程。</span>
           </p>
-          <details class="vm-announcement-more">
-            <summary><span class="lang-en">What the Skills can support</span><span class="lang-zh">可支持的工作</span></summary>
-            <div class="vm-announcement-scope">
+          <div class="vm-announcement-scope">
               <span class="lang-en">Literature and background research, problem discovery, proof-blueprint design and review, mathematical verification and repair, nonlinear optimization, Lean formalization, and research-report preparation.</span>
               <span class="lang-zh">论文与背景检索、研究方向发现、证明蓝图设计与审查、数学验证与修复、非线性优化、Lean 形式化以及研究报告整理。</span>
-            </div>
-          </details>
+          </div>
           <div class="vm-announcement-links">
             <a href="https://github.com/VeryMath"><span class="lang-en">VeryMath on GitHub</span><span class="lang-zh">VeryMath GitHub</span></a>
             <a href="https://github.com/VeryMath/AI4Math-Auto-Research"><span class="lang-en">Auto-Research Skills</span><span class="lang-zh">自动科研 Skills</span></a>
             <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a>
           </div>
         </div>
-      </article>
+      </details>
 
-      <article class="vm-announcement" id="danus">
-        <div class="vm-announcement-date">
-          <span>2026.08</span>
-          <strong><span class="lang-en">Runtime Support</span><span class="lang-zh">运行支持</span></strong>
-        </div>
+      <details class="vm-announcement" id="danus">
+        <summary>
+          <h3>
+            <span class="vm-announcement-date">
+              <span>2026.08</span>
+              <strong><span class="lang-en">Runtime Support</span><span class="lang-zh">运行支持</span></strong>
+            </span>
+            <span class="vm-announcement-title">
+              <span class="lang-en">Danus runs in OpenCode and DeepSeek Harness</span>
+              <span class="lang-zh">Danus 支持 OpenCode 和 DeepSeek Harness</span>
+            </span>
+          </h3>
+        </summary>
         <div class="vm-announcement-body">
           <p class="vm-announcement-kicker">Danus × OpenCode × DeepSeek Harness</p>
-          <h3 class="vm-announcement-title">
-            <span class="lang-en">Danus now runs through OpenCode and DeepSeek Harness.</span>
-            <span class="lang-zh">Danus 现已支持通过 OpenCode 和 DeepSeek Harness 运行。</span>
-          </h3>
           <p class="vm-announcement-text">
             <span class="lang-en">The two VeryMath Skills install the matching Danus adaptation, prepare its environment, and remember the installation path. New projects and conversations can then find the same Danus deployment and continue its research workflow.</span>
             <span class="lang-zh">VeryMath 提供的两个 Skills 会安装对应的 Danus 适配、准备运行环境并记录安装路径。以后更换项目或新建对话时，Agent 仍能找到同一套 Danus 并继续研究流程。</span>
           </p>
-          <details class="vm-announcement-more">
-            <summary><span class="lang-en">Research workflow</span><span class="lang-zh">研究流程</span></summary>
-            <div class="vm-announcement-scope">
+          <div class="vm-announcement-scope">
               <span class="lang-en">Research planning, parallel workers, mathematical verification, fact-graph memory, scheduled progress checks, recovery, summaries, and LaTeX paper generation.</span>
               <span class="lang-zh">研究规划、并行 workers、数学验证、事实图记忆、定时进展检查、任务恢复、研究总结和 LaTeX 论文生成。</span>
-            </div>
-          </details>
+          </div>
           <div class="vm-announcement-links">
             <a href="https://github.com/VeryMath/AI4Math-Auto-Research/tree/main/skills/danus-helper"><span class="lang-en">Danus for OpenCode</span><span class="lang-zh">OpenCode 版 Danus</span></a>
             <a href="https://github.com/VeryMath/AI4Math-Auto-Research/tree/main/skills/danus-helper-dsh"><span class="lang-en">Danus for DeepSeek Harness</span><span class="lang-zh">DeepSeek Harness 版 Danus</span></a>
@@ -395,30 +405,31 @@ title: VeryMath
             <a href="https://github.com/VeryMath/AI4Math-Auto-Research/blob/main/docs/danus-closed-graph-example.md"><span class="lang-en">Research Example</span><span class="lang-zh">研究示例</span></a>
           </div>
         </div>
-      </article>
+      </details>
 
-      <article class="vm-announcement" id="rethlas-archon">
-        <div class="vm-announcement-date">
-          <span>2026.08</span>
-          <strong><span class="lang-en">Platform Adaptation</span><span class="lang-zh">平台适配</span></strong>
-        </div>
+      <details class="vm-announcement" id="rethlas-archon">
+        <summary>
+          <h3>
+            <span class="vm-announcement-date">
+              <span>2026.08</span>
+              <strong><span class="lang-en">Platform Adaptation</span><span class="lang-zh">平台适配</span></strong>
+            </span>
+            <span class="vm-announcement-title">
+              <span class="lang-en">Rethlas and Archon in OpenCode</span>
+              <span class="lang-zh">Rethlas 与 Archon 接入 OpenCode</span>
+            </span>
+          </h3>
+        </summary>
         <div class="vm-announcement-body">
           <p class="vm-announcement-kicker">Rethlas &amp; Archon × OpenCode</p>
-          <h3 class="vm-announcement-title">
-            <span class="lang-en">Rethlas and Archon are now available through OpenCode.</span>
-            <span class="lang-zh">Rethlas 与 Archon 现已支持在 OpenCode 中使用。</span>
-          </h3>
           <p class="vm-announcement-text">
             <span class="lang-en">VeryMath provides OpenCode Skills for installing and configuring both projects. The Skills reuse the provider and model configured in OpenCode, remember each installation path, and make the same setup available to new projects and conversations.</span>
             <span class="lang-zh">VeryMath 为两个项目提供了 OpenCode Skills，负责安装、适配和环境配置。Skills 会沿用 OpenCode 中已有的 provider 与 model，记录项目安装路径，并让新项目和新对话继续使用同一套配置。</span>
           </p>
-          <details class="vm-announcement-more">
-            <summary><span class="lang-en">Research scope</span><span class="lang-zh">适用任务</span></summary>
-            <div class="vm-announcement-scope">
+          <div class="vm-announcement-scope">
               <span class="lang-en">Natural-language proof generation and review with Rethlas; Lean 4 project planning, formalization, and code review with Archon.</span>
               <span class="lang-zh">使用 Rethlas 生成和审查自然语言数学证明；使用 Archon 规划 Lean 4 形式化项目、编写证明并审查代码。</span>
-            </div>
-          </details>
+          </div>
           <div class="vm-announcement-links">
             <a href="https://github.com/VeryMath/AI4Math-Auto-Research/tree/main/skills/rethlas-helper">rethlas-helper</a>
             <a href="https://github.com/VeryMath/AI4Math-Auto-Research/blob/main/docs/rethlas-helper-setup.md"><span class="lang-en">Rethlas Guide</span><span class="lang-zh">Rethlas 安装说明</span></a>
@@ -426,26 +437,28 @@ title: VeryMath
             <a href="https://github.com/VeryMath/AI4Math-Auto-Research/blob/main/docs/archon-helper-setup.md"><span class="lang-en">Archon Guide</span><span class="lang-zh">Archon 安装说明</span></a>
           </div>
         </div>
-      </article>
+      </details>
 
-      <article class="vm-announcement" id="course-summer-2026">
-        <div class="vm-announcement-date">
-          <span>2026.07</span>
-          <strong><span class="lang-en">Course Release</span><span class="lang-zh">课程成果</span></strong>
-        </div>
+      <details class="vm-announcement" id="course-summer-2026">
+        <summary>
+          <h3>
+            <span class="vm-announcement-date">
+              <span>2026.07</span>
+              <strong><span class="lang-en">Course Release</span><span class="lang-zh">课程成果</span></strong>
+            </span>
+            <span class="vm-announcement-title">
+              <span class="lang-en">Seven research contributions from the summer course</span>
+              <span class="lang-zh">暑期课程的 7 项科研成果已纳入 VeryMath</span>
+            </span>
+          </h3>
+        </summary>
         <div class="vm-announcement-body">
           <p class="vm-announcement-kicker">AI-Enabled Research Practice (Mathematics) · Summer 2026</p>
-          <h3 class="vm-announcement-title">
-            <span class="lang-en">Seven student research contributions are now part of VeryMath.</span>
-            <span class="lang-zh">暑期课程的 7 项科研成果已纳入 VeryMath。</span>
-          </h3>
           <p class="vm-announcement-text">
             <span class="lang-en">Students contributed tools and reference materials for mathematical terminology, paper reading, research communication, and open-problem workflows. Each contribution is maintained in the existing repository that best matches its function.</span>
             <span class="lang-zh">同学们围绕数学术语、论文阅读、科研表达与开放问题研究贡献了工具和参考资料，现已按功能归入最合适的 VeryMath 现有仓库。</span>
           </p>
-          <details class="vm-announcement-more">
-            <summary><span class="lang-en">Course contributions</span><span class="lang-zh">课程成果</span></summary>
-            <div class="vm-announcement-scope">
+          <div class="vm-announcement-scope">
               <div class="vm-update-repositories">
                 <div class="vm-update-repository">
                   <h4><a href="https://github.com/VeryMath/AI4Math-MathTool">AI4Math-MathTool</a></h4>
@@ -496,91 +509,73 @@ title: VeryMath
                   </ul>
                 </div>
               </div>
-            </div>
-          </details>
+          </div>
         </div>
-      </article>
+      </details>
 
-      <article class="vm-announcement" id="inno-agent">
-        <div class="vm-announcement-date">
-          <span>2026.07</span>
-          <strong><span class="lang-en">Integration</span><span class="lang-zh">接入</span></strong>
-        </div>
+      <details class="vm-announcement" id="inno-agent">
+        <summary>
+          <h3>
+            <span class="vm-announcement-date">
+              <span>2026.07</span>
+              <strong><span class="lang-en">Integration</span><span class="lang-zh">接入</span></strong>
+            </span>
+            <span class="vm-announcement-title">
+              <span class="lang-en">VeryMath agents in Inno Agent</span>
+              <span class="lang-zh">VeryMath 轻量智能体接入 Inno Agent</span>
+            </span>
+          </h3>
+        </summary>
         <div class="vm-announcement-body">
           <p class="vm-announcement-kicker">Inno Agent × VeryMath</p>
-          <h3 class="vm-announcement-title">
-            <span class="lang-en">VeryMath lightweight agents are now available through Inno Agent.</span>
-            <span class="lang-zh">VeryMath 轻量智能体已接入 Inno Agent。</span>
-          </h3>
           <p class="vm-announcement-text">
             <span class="lang-en">Seven VeryMath AI4Math agents have completed first-stage integration with Inno Agent, covering online service access, local installation packages, and the default project resource hub.</span>
             <span class="lang-zh">VeryMath 的 7 个 AI4Math 轻量智能体已完成与 Inno Agent 的首阶段接入，覆盖线上服务、本地安装包与默认项目资源库。</span>
           </p>
-          <details class="vm-announcement-more">
-            <summary><span class="lang-en">Integration scope</span><span class="lang-zh">接入范围</span></summary>
-            <div class="vm-announcement-scope">
+          <div class="vm-announcement-scope">
               <span class="lang-en">Lean formalization, mathematical optimization, paper writing, paper reading, automated research, computational mathematics, and evolving-agent workflows.</span>
               <span class="lang-zh">Lean 形式化、数学优化、论文写作、论文阅读、自动科研、计算数学与进化 Agent 工作流。</span>
-            </div>
-          </details>
+          </div>
           <div class="vm-announcement-links">
             <a href="https://www.innoagent.tech"><span class="lang-en">Online Service</span><span class="lang-zh">线上服务</span></a>
             <a href="https://github.com/hhyqhh/inno-agent"><span class="lang-en">Project Repository</span><span class="lang-zh">项目地址</span></a>
             <a href="https://github.com/Chloris-Blaxk/inno-agent-hub"><span class="lang-en">Resource Hub</span><span class="lang-zh">资源地址</span></a>
           </div>
         </div>
-      </article>
+      </details>
     </div>
   </div>
 </section>
 
 <section class="vm-section vm-learn" id="learn" aria-labelledby="vm-learn-title">
   <div class="vm-container">
-    <div class="vm-section-head" data-vm-reveal>
-      <p class="vm-eyebrow">Learning</p>
-      <h2 class="vm-section-title" id="vm-learn-title"><span class="lang-en">Learn and get started</span><span class="lang-zh">学习与入门</span></h2>
-    </div>
-    <ul class="vm-learn-list" data-vm-reveal>
+    <h2 class="vm-section-title vm-section-title-small" id="vm-learn-title"><span class="lang-en">Getting started</span><span class="lang-zh">学习与入门</span></h2>
+    <ul class="vm-learn-list">
       <li class="vm-learn-item">
-        <h3><span class="lang-en">Handbook</span><span class="lang-zh">使用手册</span></h3>
-        <p><span class="lang-en">VeryMath tool installation and usage, a general Skill-install template you can send to your agent, application overviews, and AI4Math repository navigation.</span><span class="lang-zh">VeryMath 工具安装与使用方法、可发给 Agent 的 Skill 安装通用模板、应用程序简介，以及 AI4Math 系列仓库导航。</span></p>
+        <h3><span class="lang-en">Install a Skill</span><span class="lang-zh">安装与使用 Skill</span></h3>
+        <p><span class="lang-en">Find setup instructions and a prompt for your coding agent in the handbook.</span><span class="lang-zh">从手册中获取安装说明和可直接发给 Agent 的指令。</span></p>
         <div class="vm-learn-links">
-          <a class="vm-text-link" href="/handbook/HANDBOOK.zh-CN.html">使用手册（中文）<span class="vm-arrow" aria-hidden="true">→</span></a>
-          <a class="vm-text-link" href="/handbook/HANDBOOK.html">Handbook (English)<span class="vm-arrow" aria-hidden="true">→</span></a>
+          <a class="vm-text-link" lang="zh-CN" href="/handbook/HANDBOOK.zh-CN.html">中文手册<span class="vm-arrow" aria-hidden="true">→</span></a>
+          <a class="vm-text-link" lang="en" href="/handbook/HANDBOOK.html">English handbook<span class="vm-arrow" aria-hidden="true">→</span></a>
         </div>
       </li>
       <li class="vm-learn-item">
-        <h3><span class="lang-en">Textbook Copilot</span><span class="lang-zh">智慧教材</span></h3>
-        <p><span class="lang-en">A desktop app is now available on Windows and macOS. Download it, install it, and start using it right away.</span><span class="lang-zh">现已在 Windows 与 macOS 上推出桌面 App，下载安装，轻松使用。</span></p>
+        <h3><span class="lang-en">Study with Textbook Copilot</span><span class="lang-zh">使用智慧教材</span></h3>
+        <p><span class="lang-en">Read a chapter and generate practice questions on Windows or macOS.</span><span class="lang-zh">在 Windows 或 macOS 上阅读教材、生成习题和课件。</span></p>
         <div class="vm-learn-links">
           <a class="vm-text-link" href="https://github.com/VeryMath/VeryMath-textbook-copilot/releases"><span class="lang-en">Download</span><span class="lang-zh">下载安装包</span><span class="vm-arrow" aria-hidden="true">↗</span></a>
           <a class="vm-text-link" href="https://github.com/VeryMath/VeryMath-textbook-copilot"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span><span class="vm-arrow" aria-hidden="true">↗</span></a>
         </div>
       </li>
       <li class="vm-learn-item">
-        <h3><span class="lang-en">Courses &amp; Resources</span><span class="lang-zh">课程与学习资源</span></h3>
-        <p><span class="lang-en">AI-Enabled Research Practice (Mathematics) · Summer 2026: seven student research contributions are now maintained in VeryMath repositories.</span><span class="lang-zh">AI 赋能科研实践（数学）· 2026 暑期课程：7 项学生科研成果已纳入 VeryMath 仓库。</span></p>
+        <h3><span class="lang-en">Explore student research</span><span class="lang-zh">研读课程成果</span></h3>
+        <p><span class="lang-en">Explore seven student projects from the 2026 summer course on AI for mathematics.</span><span class="lang-zh">查看 2026 暑期课程「AI 赋能科研实践（数学）」的七项学生成果。</span></p>
         <div class="vm-learn-links">
-          <a class="vm-text-link" href="#course-summer-2026"><span class="lang-en">Course contributions</span><span class="lang-zh">课程成果</span><span class="vm-arrow" aria-hidden="true">→</span></a>
+          <a class="vm-text-link" href="#course-summer-2026"><span class="lang-en">View projects</span><span class="lang-zh">查看七项成果</span><span class="vm-arrow" aria-hidden="true">→</span></a>
         </div>
       </li>
     </ul>
 
-    <h3 class="vm-subhead" data-vm-reveal><span class="lang-en">Choose a Starting Point</span><span class="lang-zh">选择入口</span></h3>
-    <ul class="vm-route-list" data-vm-reveal>
-      <li class="vm-route">
-        <h4><span class="lang-en">Read, Compute, Formalize</span><span class="lang-zh">阅读、计算、形式化</span></h4>
-        <p><span class="lang-en">Start with the AI4Math skill repository closest to the immediate task: paper reading, optimization, computational mathematics, Lean, SageMath, or paper writing.</span><span class="lang-zh">从最接近当前任务的 AI4Math 技能仓库开始：论文阅读、优化、计算数学、Lean、SageMath 或论文写作。</span></p>
-      </li>
-      <li class="vm-route">
-        <h4><span class="lang-en">Run a Research Project</span><span class="lang-zh">运行研究项目</span></h4>
-        <p><span class="lang-en">Use <a href="https://github.com/VeryMath/co-mathematician">co-mathematician</a> when the work needs tracked goals, multiple workstreams, reviewer gates, and a final working paper.</span><span class="lang-zh">当研究需要可追踪目标、多条工作流、评审门控和最终工作论文时，使用 <a href="https://github.com/VeryMath/co-mathematician">co-mathematician</a>。</span></p>
-      </li>
-      <li class="vm-route">
-        <h4><span class="lang-en">Browse Everything</span><span class="lang-zh">浏览全部仓库</span></h4>
-        <p><span class="lang-en">Use the <a href="https://github.com/orgs/VeryMath/repositories">VeryMath repository list</a> to see the full set of public repositories and future additions.</span><span class="lang-zh">访问 <a href="https://github.com/orgs/VeryMath/repositories">VeryMath 仓库列表</a> 查看全部公开仓库和未来新增项目。</span></p>
-      </li>
-    </ul>
   </div>
 </section>
 

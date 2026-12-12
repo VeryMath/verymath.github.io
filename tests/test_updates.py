@@ -1,7 +1,7 @@
 import subprocess
 import unittest
 
-from test_contributors import DOMParser, ROOT, descendants, find_one
+from test_contributors import DOMParser, ROOT, descendants, find_one, localized_text
 
 
 EXPECTED_NEWEST_UPDATES = [
@@ -111,6 +111,33 @@ class HomepageUpdateTests(unittest.TestCase):
         )
         self.assertEqual(star_count.text(), "—")
         self.assertEqual(star_count.attrs.get("aria-label"), "Star count loading")
+
+    def test_repository_list_has_one_link_per_task(self):
+        directory = find_one(self.document, lambda node: node.attrs.get("id") == "tools")
+        entries = [node for node in descendants(directory) if "vm-project" in node.classes]
+        self.assertTrue(entries)
+        for entry in entries:
+            link = find_one(entry, lambda node: node.tag == "a")
+            repo = find_one(entry, lambda node: node.tag == "h3")
+            self.assertEqual(link.attrs["href"], "https://github.com/VeryMath/" + repo.text())
+            for lang in ("en", "zh"):
+                self.assertTrue(localized_text(entry, "vm-repo-task", lang))
+                self.assertTrue(localized_text(entry, "vm-repo-summary", lang))
+
+    def test_previous_updates_keep_their_anchors_and_expand_individually(self):
+        self.assertEqual(self.announcements[0].tag, "article")
+        for announcement in self.announcements[1:]:
+            with self.subTest(update=announcement.attrs["id"]):
+                self.assertEqual(announcement.tag, "details")
+                self.assertNotIn("open", announcement.attrs)
+                summary = find_one(announcement, lambda node: node.tag == "summary")
+                self.assertTrue(localized_text(summary, "vm-announcement-title", "zh"))
+                self.assertTrue(localized_text(summary, "vm-announcement-title", "en"))
+        course = find_one(self.document, lambda node: node.attrs.get("id") == "course-summer-2026")
+        self.assertEqual(course.tag, "details")
+        self.assertTrue(any(
+            node.attrs.get("href") == "#course-summer-2026" for node in descendants(self.document)
+        ))
 
     def test_updates_are_separate_and_newest_first(self):
         self.assertEqual(self.render_result.returncode, 0, self.render_result.stderr)

@@ -17,6 +17,13 @@
     const nodeLayer = graph.querySelector(".vm-network-nodes");
     if (!card || !nodeLayer) throw new Error("Knowledge network requires its card and node layer");
 
+    // 能力列表和网络节点共用仓库名称，切换语言时仍能找到对应项。
+    const links = new Map();
+    card.querySelectorAll(".vm-work-capability").forEach((link) => {
+      const key = repositories.get(link.pathname.split("/").pop());
+      if (key) links.set(link, key);
+    });
+
     const traceLayer = document.createElementNS(svgNamespace, "g");
     traceLayer.setAttribute("class", "vm-network-traces");
     traceLayer.setAttribute("aria-hidden", "true");
@@ -55,6 +62,7 @@
     function render() {
       const active = pointerNode || focusedNode;
       graph.classList.toggle("has-active-node", Boolean(active));
+      links.forEach((key, link) => link.classList.toggle("is-network-active", key === active));
 
       const connectedEdges = edges.filter(
         (edge) => active && (edge.dataset.from === active || edge.dataset.to === active),
@@ -104,16 +112,19 @@
       render();
     }
 
-    nodes.forEach((node, key) => {
-      node.addEventListener("pointerenter", (event) => {
+    function trackPointer(element, key) {
+      element.addEventListener("pointerenter", (event) => {
         if (event.pointerType === "touch" || !hoverQuery.matches) return;
         pointerNode = key;
         render();
       });
-      node.addEventListener("pointerleave", () => {
+      element.addEventListener("pointerleave", () => {
         if (pointerNode === key) clearPointer();
       });
-    });
+    }
+
+    nodes.forEach(trackPointer);
+    links.forEach((key, link) => trackPointer(link, key));
 
     graph.addEventListener("pointerleave", clearPointer);
     graph.addEventListener("pointercancel", clearPointer);
@@ -121,20 +132,14 @@
       if (event.pointerType === "touch") clearPointer();
     });
 
-    function keyForLink(target) {
-      const link = target.closest(".vm-work-capability");
-      if (!link || !card.contains(link)) return null;
-      return repositories.get(new URL(link.href).pathname.split("/").pop()) || null;
-    }
-
     card.addEventListener("focusin", (event) => {
       pointerNode = null;
-      focusedNode = keyForLink(event.target);
+      focusedNode = links.get(event.target) || null;
       render();
     });
 
     card.addEventListener("focusout", (event) => {
-      focusedNode = event.relatedTarget instanceof Element ? keyForLink(event.relatedTarget) : null;
+      focusedNode = links.get(event.relatedTarget) || null;
       render();
     });
 

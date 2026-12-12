@@ -186,6 +186,12 @@
     sections.forEach((section) => spy.observe(section));
   }
 
+  // 浏览器在首次加载时会先提供地址中的片段，再应用 :target。
+  function openLinkedUpdate() {
+    const update = document.getElementById(location.hash.slice(1));
+    if (update?.matches("details.vm-announcement")) update.open = true;
+  }
+
   /* ---------------------------------------------------------------------- */
   /* Institution marquee                                                     */
   /* ---------------------------------------------------------------------- */
@@ -215,7 +221,6 @@
         const clone = group.cloneNode(true);
         clone.setAttribute("aria-hidden", "true");
         clone.setAttribute("data-vm-marquee-clone", "");
-        clone.inert = true;
         clone.querySelectorAll("a, button").forEach((node) => node.setAttribute("tabindex", "-1"));
         track.appendChild(clone);
       }
@@ -252,10 +257,16 @@
       hover = false;
       sync();
     });
+    // 重复项可直接打开原链接，键盘焦点由第一组机构名称承接。
+    viewport.addEventListener("mousedown", (event) => {
+      if (event.button === 0 && event.target.closest("[data-vm-marquee-clone] a")) {
+        event.preventDefault();
+      }
+    });
     viewport.addEventListener("focusin", (event) => {
       focus = true;
-      // Bring the focused (original, non-clone) item fully into view.
-      if (VM.motion.enabled()) {
+      // 只有键盘操作需要移入完整的链接，鼠标按下时保持原位。
+      if (VM.motion.enabled() && event.target.matches(":focus-visible")) {
         const item = event.target.closest(".vm-marquee-item") || event.target;
         const left = item.offsetLeft;
         const right = left + item.offsetWidth;
@@ -434,6 +445,13 @@
   setLanguage(initialLang);
   applyMotion();
   initNavigation();
+  openLinkedUpdate();
+  window.addEventListener("hashchange", openLinkedUpdate);
+  document.querySelectorAll(".vm-learn-links a[href^='#']").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (link.hash === location.hash) openLinkedUpdate();
+    });
+  });
   document.querySelectorAll("[data-vm-marquee]").forEach(initMarquee);
   initReveal();
   initWorkflowMotion();
