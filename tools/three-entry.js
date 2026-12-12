@@ -17,6 +17,7 @@ export {
   Mesh,
   MeshBasicMaterial,
   PerspectiveCamera,
+  Raycaster,
   Scene,
   ShaderMaterial,
   SphereGeometry,

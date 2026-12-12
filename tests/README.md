@@ -32,11 +32,14 @@ Then, with the same temporary Playwright install as above:
 ```bash
 NODE_PATH="$VM_PLAYWRIGHT_DIR/node_modules" VERYMATH_SITE_URL=http://127.0.0.1:4010/ \
   node tests/verify_homepage_motion_browser.cjs
+NODE_PATH="$VM_PLAYWRIGHT_DIR/node_modules" VERYMATH_SITE_URL=http://127.0.0.1:4010/ \
+  node tests/verify_hero_browser.cjs
 ```
 
 This checks the WebGL hero (two or more flowing-light loops, continuous node motion, faded loop seam,
-±5°/±3° pointer parallax with recovery, projected labels), the institution marquee (speed, hover and
-automatic pause on hover or focus, resuming on leave, no manual pause button, recalculation after language switch and resize, inert clones), media-only project tilt,
+hover tilt, pointer parallax with recovery, projected labels, mouse and touch selection, keyboard
+controls, descending trajectories and linked contour projections), the institution marquee (speed, hover and
+automatic pause on hover or focus, resuming on leave, no manual pause button, recalculation after language switch and resize, clickable copies outside the tab order), media-only project tilt,
 the six-step workflow loop, pausing off-screen and in background tabs, the absence of a site-wide motion toggle,
 `prefers-reduced-motion` including live changes,
 the keyboard mobile menu, touch navigation, and the static SVG mode (`?vm-visual=static`).

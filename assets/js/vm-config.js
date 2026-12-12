@@ -10,10 +10,12 @@ window.VM_CONFIG = Object.freeze({
   hero: Object.freeze({
     maxYawDeg: 5,
     maxPitchDeg: 3,
+    overviewDeg: 22,
+    overviewSmoothingMs: 340,
     pointerSmoothingMs: 110,
     maxPixelRatio: 1.75,
-    meshResolution: 72,
-    gridLines: 36,
+    meshResolution: 120,
+    gridLines: 42,
     contourResolution: 120,
     contourLevels: 11,
     revealMs: 1200,
@@ -21,7 +23,7 @@ window.VM_CONFIG = Object.freeze({
     holdMs: 1000,
     fadeInMs: 350,
     fadeOutMs: 450,
-    trailFraction: 0.1,
+    trailFraction: 0.14,
   }),
   marquee: Object.freeze({
     speedPxPerSec: 24,
