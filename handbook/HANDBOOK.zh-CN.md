@@ -17,7 +17,7 @@ VeryMath 是一套给 Coding Agent 用的数学工具集合，主要包括下面
 
 ## 一、如何安装一个 Skill
 
-所有 AI4Math Skill 的安装方式都一样：**打开你的 Coding Agent，把一段话发给它，让它自己完成克隆、安装和验证**。不需要你手动敲命令或配路径。
+把下面的请求发给 Coding Agent，填写仓库地址和所需的包目录。多数包位于 `skills/<包名>/`，SageMath 使用仓库根目录下的 `sagemath-skill/`。
 
 支持的 agent 包括 Codex、Claude Code、OpenCode、Cursor 等任何能读写本地文件、执行终端命令的 Coding Agent。
 
@@ -35,12 +35,12 @@ VeryMath 是一套给 Coding Agent 用的数学工具集合，主要包括下面
 - skills/<包名2>
 
 步骤：
-1. 把仓库克隆或更新到本地。
-2. 读 README.md、SKILL.md，以及每个目标 Skill 的入口文件。
-3. 如果当前环境支持本地 Skill 发现，把每个含 SKILL.md 的目录装到本环境的 skills 目录。
-4. 如果某个 Skill 依赖同级的支撑目录，保持它们在原位。
-5. 验证安装后的 Skill 能被发现。
-6. 告诉我安装路径、是否需要重启，并给我一条测试指令。
+1. 保留完整 Git 仓库。已有副本时先检查本地修改和任务版本，更新前征求同意。
+2. 阅读仓库 README 和目标包的 SKILL.md，核对 scripts/skill-version.json 中的路径和依赖。
+3. 仅将选定的入口目录链接到当前 Agent 的 skills 目录，保留包内模块和同级依赖。
+4. 检查链接指向的源文件和仓库中的 scripts/check_skill_version.py。
+5. 分别报告入口能否发现、版本能否核验、运行依赖是否可用。未检查的项目请明确标注。
+6. 给出安装路径、是否需要新会话以及一道附有检查方法的小题。
 ```
 
 Agent 会自己判断当前环境的 skills 目录该放在哪里（Codex 是 `~/.codex/skills`，Claude Code 是 `~/.claude/skills`，OpenCode 是 `~/.config/opencode/skills`，其他 agent 各有配置），你不用关心。
@@ -59,12 +59,10 @@ Agent 会自己判断当前环境的 skills 目录该放在哪里（Codex 是 `~
 Skill 路径：skills/math-paper-reading
 
 步骤：
-1. 把仓库克隆或更新到本地。
-2. 读 README.md、SKILL.md，以及 skills/math-paper-reading/ 的入口文件。
-3. 如果当前环境支持本地 Skill 发现，把含 SKILL.md 的该目录装到本环境的 skills 目录。
-4. 如果该 Skill 依赖同级的支撑目录，保持它们在原位。
-5. 验证安装后的 Skill 能被发现。
-6. 告诉我安装路径、是否需要重启，并给我一条测试指令。
+1. 克隆完整仓库或使用已有副本，保留本地修改和进行中任务的版本。
+2. 阅读 README.md 和 skills/math-paper-reading/SKILL.md。
+3. 将 skills/math-paper-reading 链接到当前 Agent 的技能目录，确认源文件和版本检查程序可访问。
+4. 报告安装路径、依赖、版本检查结果以及是否需要新会话。
 ```
 
 **Agent 会做：** 克隆仓库 → 读 `skills/math-paper-reading/SKILL.md` → 把该目录装进本机 skills 目录 → 回报路径。
@@ -72,11 +70,14 @@ Skill 路径：skills/math-paper-reading
 **验证安装：** 新开一个会话，发一条点名调用的指令：
 
 ```text
-用 math-paper-reading 说明：接到一篇 PDF 数学论文时，你的第一步工作流是什么？
-先不要真的去读文件，只按 Skill 里的规定概述流程。
+请用 math-paper-reading，报告加载的 SKILL.md 路径和任务版本检查结果。
+读取包内 examples/gowers2024_marton_structure.json，根据每个实体的 dependencies，
+列出直接使用 Lemma cond-dist-fact 的实体，并指出能否据此确定全文的所有依赖。
 ```
 
-如果 agent 的回答明显来自刚安装的 `SKILL.md`（步骤、术语和仓库文档一致），而不是泛泛而谈，说明装好了。
+在新会话的技能列表中确认入口，再检查版本记录和答案。示例局部图中的直接使用者为 `Lemma first-useful` 和 `Lemma lem:abstract`。该图未覆盖全文。
+
+版本检查需要 Python 3.10+ 和 Git。任务记录目录应在安装仓库之外。单独复制包或解压普通 ZIP 时，可能仍能读取说明，来源版本应标为无法核验。
 
 当然，日常使用时不必每次点名 Skill；agent 会根据你的任务自行匹配已安装的相关 Skill。
 
@@ -85,8 +86,8 @@ Skill 路径：skills/math-paper-reading
 同样是一句话：
 
 ```text
-更新我本机安装的 AI4Math Skill：拉取各仓库最新的 main 分支，同步已安装的 Skill 目录，
-告诉我哪些有变化。
+检查本机 AI4Math Skill 的可用更新。列出变更、本地修改和进行中任务使用的版本。
+保留已经固定的版本，等我确认后再更新其他副本。
 ```
 
 ```text
@@ -262,14 +263,14 @@ Python 部分只负责初始化文件、追加消息、创建工作流、检查�
 | 包                               | 用途                                   |
 | ------------------------------- | ------------------------------------ |
 | `optskills`                     | 103 张已发布的 OptSkills 问题原型卡，可独立用于建模和求解 |
-| `mixed-integer-programming`     | 含 0-1、整数、连续决策变量的 MILP/MIP 建模         |
-| `second-order-cone-programming` | SOCP 建模与基于 cvxpy 的锥优化求解              |
+| `mip-solver` | 含 0-1、整数、连续决策变量的 MILP/MIP 建模 |
+| `socp-solver` | SOCP 建模与基于 CVXPY 的锥优化求解 |
 | `osqp-solver`                   | 连续凸 QP 的 OSQP 建模、重复求解、状态门控与独立验证      |
-| `cdopt-optimization`            | CDOpt 与流形约束优化的建模、校验、runner 生成与证据报告   |
-| `or-solver`                     | 指定求解器的依赖、安装、许可证、环境变量与故障排查            |
+| `cdopt-solver` | CDOpt 与流形约束优化的建模、校验、runner 生成与证据报告 |
+| `solver-setup` | 指定求解器的依赖、安装、许可证、环境变量与故障排查 |
 
 
-分工是：你或建模 Skill 选定求解器，`or-solver` 负责把那个求解器配好。
+你或建模 Skill 选定求解器后，`solver-setup` 负责配置。已有安装请参考[旧版迁移说明](https://github.com/VeryMath/AI4Math-Optimization/blob/main/README.zh-CN.md#旧版-skill-迁移)。
 
 详细文档 → [AI4Math-Optimization](https://github.com/VeryMath/AI4Math-Optimization)
 

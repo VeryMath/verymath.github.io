@@ -17,7 +17,7 @@ VeryMath is a collection of mathematical tooling for coding agents, in two main 
 
 ## 1. Installing a Skill
 
-Every AI4Math Skill installs the same way: **open your coding agent and send it a message asking it to do the install**. You do not run commands or configure paths yourself.
+Send the request below to your coding agent with the repository URL and package paths. Most packages use `skills/<package>/`. SageMath uses `sagemath-skill/` at the repository root.
 
 This works with Codex, Claude Code, OpenCode, Cursor, or any coding agent that can read and write local files and run terminal commands.
 
@@ -35,12 +35,12 @@ Skill paths:
 - skills/<package-2>
 
 Steps:
-1. Clone or update the repository locally.
-2. Read README.md, SKILL.md, and each target Skill entrypoint.
-3. If this environment supports local Skill discovery, link each directory that contains SKILL.md into the local skills directory.
-4. Keep shared sibling support directories in place when a Skill depends on them.
-5. Verify that the installed Skills are discoverable.
-6. Tell me the installed paths, whether a restart is needed, and give me one test prompt.
+1. Keep the full Git checkout. Check local edits and pinned tasks before requesting approval to update it.
+2. Read the repository README and each selected SKILL.md. Check paths and dependencies in scripts/skill-version.json.
+3. Link only the selected entrypoints into the agent's skills directory. Preserve internal modules and sibling dependencies.
+4. Verify the source paths and access to scripts/check_skill_version.py.
+5. Report discovery, version verification and runtime readiness separately. Mark anything untested.
+6. Give the installed paths, restart requirements and one small task with an answer check.
 ```
 
 The agent figures out where your environment keeps its skills directory (`~/.codex/skills` for Codex, `~/.claude/skills` for Claude Code, `~/.config/opencode/skills` for OpenCode, elsewhere for others). You do not need to know.
@@ -59,12 +59,10 @@ Branch: main
 Skill path: skills/math-paper-reading
 
 Steps:
-1. Clone or update the repository locally.
-2. Read README.md, SKILL.md, and the entry files under skills/math-paper-reading/.
-3. If this environment supports local Skill discovery, install the directory that contains SKILL.md into the local skills directory.
-4. Keep shared sibling support directories in place if this Skill depends on them.
-5. Verify that the installed Skill is discoverable.
-6. Tell me the installed path, whether a restart is needed, and give me one test prompt.
+1. Clone or reuse the full repository. Preserve local changes and versions pinned by active tasks.
+2. Read README.md and skills/math-paper-reading/SKILL.md.
+3. Link skills/math-paper-reading into the agent's skills directory. Verify the source and version checker are accessible.
+4. Report the installed path, dependencies, version check and restart requirements.
 ```
 
 **The agent:** clones the repository, reads `skills/math-paper-reading/SKILL.md`, installs that directory into your local skills directory, and reports the path.
@@ -72,11 +70,14 @@ Steps:
 **Verify install:** in a fresh session with a prompt that names the skill:
 
 ```text
-Using math-paper-reading, what is your first workflow step when given a PDF math paper?
-Do not read a file yet; outline the process exactly as the Skill specifies.
+Use math-paper-reading. Report the loaded SKILL.md path and the task version check.
+Read examples/gowers2024_marton_structure.json in the package. Use the dependencies
+arrays to identify the direct users of Lemma cond-dist-fact and explain the scope of the graph.
 ```
 
-If the answer clearly reflects the installed `SKILL.md` (steps and terminology match the repo docs) rather than a generic summary, the install worked.
+Confirm discovery in the new session, then check the version record and the answer. The two direct users are `Lemma first-useful` and `Lemma lem:abstract`. The example graph covers part of the paper.
+
+Version checks require Python 3.10+ and Git. Use a task record directory outside the checkout. A copied package or ZIP may still be readable. Report its source version as unverified.
 
 In daily use you do not need to name a Skill every time; the agent matches the relevant installed Skill from your task on its own.
 
@@ -85,8 +86,8 @@ In daily use you do not need to name a Skill every time; the agent matches the r
 Also one message:
 
 ```text
-Update the AI4Math Skills installed on this machine: pull the latest main branch
-for each repository, sync the installed Skill directories, and tell me what changed.
+Check for AI4Math Skill updates. Report available changes, local edits and versions used by active tasks.
+Preserve pinned versions and wait for approval before updating other checkouts.
 ```
 
 ```text
@@ -253,13 +254,13 @@ Modeling mathematical programs, selecting and configuring solvers, and reporting
 | Package | Use it for |
 | --- | --- |
 | `optskills` | 103 released OptSkills problem-archetype cards, usable on their own for modeling and solving |
-| `mixed-integer-programming` | MILP/MIP with binary, integer, and continuous decision variables |
-| `second-order-cone-programming` | SOCP modeling and cvxpy-based conic solver workflows |
+| `mip-solver` | MILP/MIP with binary, integer, and continuous decision variables |
+| `socp-solver` | SOCP modeling and CVXPY solver workflows |
 | `osqp-solver` | OSQP modeling, repeated solves, status gates, independent verification for continuous convex QPs |
-| `cdopt-optimization` | CDOpt and manifold-constrained optimization: modeling, validation, runner generation, evidence reports |
-| `or-solver` | Dependencies, installation, licenses, environment variables, and setup troubleshooting for a chosen solver |
+| `cdopt-solver` | CDOpt and manifold-constrained optimization, modeling, validation, runner generation and evidence reports |
+| `solver-setup` | Dependencies, installation, licenses, environment variables, and setup troubleshooting for a chosen solver |
 
-The division of labor: you or the modeling Skill choose the solver; `or-solver` configures that solver.
+You or the modeling Skill choose the solver. `solver-setup` configures it. See the [migration instructions](https://github.com/VeryMath/AI4Math-Optimization/blob/main/README.md#migrating-existing-installations) for older installations.
 
 Full documentation → [AI4Math-Optimization](https://github.com/VeryMath/AI4Math-Optimization)
 
