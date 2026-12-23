@@ -190,7 +190,9 @@ title: VeryMath
         <p class="vm-eyebrow">Repository Directory</p>
         <h2 class="vm-section-title" id="vm-tools-title"><span class="lang-en">AI4Math tool repositories</span><span class="lang-zh">AI4Math 工具仓库</span></h2>
       </div>
-      <a class="vm-text-link" href="https://github.com/orgs/VeryMath/repositories"><span class="lang-en">All repositories</span><span class="lang-zh">浏览全部仓库</span><span class="vm-arrow" aria-hidden="true">↗</span></a>
+      {% assign skill_total = 0 %}
+      {% for group in site.data.skill_groups %}{% assign skill_total = skill_total | plus: group.skills.size %}{% endfor %}
+      <a class="vm-text-link" href="/skills/"><span class="lang-en">View all {{ skill_total }} Skills</span><span class="lang-zh">查看全部 {{ skill_total }} 个 Skill</span><span class="vm-arrow" aria-hidden="true">→</span></a>
     </div>
     <ul class="vm-repo-list">
       {% for repo in site.data.repositories %}
@@ -203,6 +205,11 @@ title: VeryMath
           <div class="vm-repo-meta">
             <h3 class="vm-repo-title" id="vm-repo-{{ forloop.index }}">{{ repo.name | escape }}</h3>
             <ul class="vm-repo-tags">
+              {% for group in site.data.skill_groups %}
+              {% if group.repo == repo.name %}
+              <li><span class="lang-en">{{ group.skills.size }} skill{% if group.skills.size != 1 %}s{% endif %}</span><span class="lang-zh">{{ group.skills.size }} 个技能</span></li>
+              {% endif %}
+              {% endfor %}
               {% for tag in repo.tags %}
               {% if tag.en == tag.zh %}<li>{{ tag.en | escape }}</li>{% else %}<li><span class="lang-en">{{ tag.en | escape }}</span><span class="lang-zh">{{ tag.zh | escape }}</span></li>{% endif %}
               {% endfor %}

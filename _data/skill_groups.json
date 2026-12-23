@@ -1,0 +1,317 @@
+[
+  {
+    "id": "reading", "repo": "AI4Math-Paper-Reading", "zh": "论文阅读", "en": "Paper reading",
+    "skills": [
+      {
+        "id": "math-paper-reading", "zh": "数学论文精读", "en": "Read a math paper",
+        "use_zh": "梳理主定理、引理和证明路径，标出每条依赖在原文中的位置。",
+        "use_en": "Trace a theorem through its supporting lemmas and locate each dependency in the paper.",
+        "keywords": "PDF 文献 依赖图 PFR theorem proof", "example": "examples/source-checks.md"
+      },
+      {
+        "id": "theorem-retrieval", "zh": "定理检索", "en": "Find a theorem",
+        "use_zh": "从论文索引找回定理原文，逐项检查假设能否用于当前问题。",
+        "use_en": "Find a statement in indexed papers and check each hypothesis against your problem.",
+        "keywords": "引理 搜索 假设 lemma search", "example": "README@lang.md"
+      },
+      {
+        "id": "paper-to-skill", "zh": "论文方法提取", "en": "Extract reusable methods",
+        "use_zh": "将论文中的证明方法整理成卡片，核对迁移到新问题时需要补充的条件。",
+        "use_en": "Extract proof methods into reusable cards and check their assumptions in a new setting.",
+        "keywords": "跨论文 方法迁移 SkillCard transfer ODE Wasserstein", "example": "method-transfer.md"
+      },
+      {
+        "id": "after-ocr", "zh": "公式识别校对", "en": "Review OCR output",
+        "use_zh": "对照扫描原文，校对识别后的公式、上下标和符号，保留疑点。",
+        "use_en": "Compare OCR text with the scan, correct mathematical notation and flag uncertain symbols.",
+        "keywords": "OCR 扫描 PDF Markdown LaTeX 纠错"
+      },
+      {
+        "id": "graph-theory-paper-reading", "zh": "图论论文阅读", "en": "Read graph theory papers",
+        "use_zh": "从图论论文提取定义和证明树，生成可编译的 LaTeX 阅读报告。",
+        "use_en": "Build a proof tree from a graph theory paper and prepare a LaTeX reading report.",
+        "keywords": "图论 文献 证明树 graph theory"
+      }
+    ]
+  },
+  {
+    "id": "optimization", "repo": "AI4Math-Optimization", "zh": "数学优化", "en": "Optimization",
+    "skills": [
+      {
+        "id": "optskills", "zh": "运筹优化建模", "en": "Model an optimization problem",
+        "use_zh": "从 103 种问题原型中选择模型，提取变量、目标与约束并核查解。",
+        "use_en": "Match a task to one of 103 model templates, specify constraints and check the solution.",
+        "keywords": "线性规划 LP 指派 网络流 路由 排程 assignment routing", "example": "assignment-problem-example@lang.md"
+      },
+      {
+        "id": "optimization-derivation", "zh": "优化问题推导", "en": "Derive optimality conditions",
+        "use_zh": "推导对偶问题、KKT 条件和近端算子，代回原问题检查候选解。",
+        "use_en": "Derive duals, KKT conditions and proximal maps, then check the original problem.",
+        "keywords": "拉格朗日 最优性 prox duality Lagrangian", "example": "README@lang.md"
+      },
+      {
+        "id": "convergence-analysis", "zh": "收敛性分析", "en": "Analyze convergence",
+        "use_zh": "分析迭代算法的收敛速度和步长范围，检查参数边界上的反例。",
+        "use_en": "Study convergence rates and step sizes, including counterexamples at the endpoints.",
+        "keywords": "ADMM DRS 梯度下降 Lyapunov 迭代算法 gradient descent", "example": "README@lang.md"
+      },
+      {
+        "id": "mip-solver", "zh": "混合整数规划", "en": "Mixed-integer programming",
+        "use_zh": "建立含整数或二元变量的模型，核查可行解、最优界和求解差距。",
+        "use_en": "Model integer and binary decisions and check feasibility, bounds and the optimality gap.",
+        "keywords": "MILP MIP 背包 整数规划 0-1 knapsack", "example": "examples.md"
+      },
+      {
+        "id": "socp-solver", "zh": "二阶锥规划", "en": "Second-order cone programming",
+        "use_zh": "把范数或概率约束写成锥约束，用 CVXPY 建模并检查求解状态。",
+        "use_en": "Express norm or chance constraints as cones and check solver status in CVXPY.",
+        "keywords": "SOCP Group Lasso 鲁棒优化 portfolio", "example": "examples.md"
+      },
+      {
+        "id": "osqp-solver", "zh": "凸二次规划", "en": "Convex quadratic programming",
+        "use_zh": "使用 OSQP 求解连续凸二次规划，验证最优性或不可行证书。",
+        "use_en": "Solve continuous convex QPs with OSQP and verify a solution or an infeasibility certificate.",
+        "keywords": "QP KKT ADMM 不可行", "example": "README@lang.md"
+      },
+      {
+        "id": "cdopt-solver", "zh": "流形约束优化", "en": "Manifold optimization",
+        "use_zh": "用 CDOpt 建立流形约束模型，生成求解程序并复核约束误差。",
+        "use_en": "Formulate manifold constraints with CDOpt, generate a solver script and measure violations.",
+        "keywords": "低秩 字典学习 矩阵 manifold", "example": "references/example_prompts.md"
+      },
+      {
+        "id": "solver-setup", "zh": "求解器配置", "en": "Set up a solver",
+        "use_zh": "为选定的求解器检查依赖、环境变量和许可证，定位运行故障。",
+        "use_en": "Check dependencies, environment variables and licensing for a selected solver.",
+        "keywords": "安装 COPT Gurobi MOSEK license", "example": "examples.md"
+      }
+    ]
+  },
+  {
+    "id": "computing", "repo": "AI4Math-Computational-Mathematics", "zh": "计算数学", "en": "Scientific computing",
+    "skills": [
+      {
+        "id": "scientific-computing-reproduction", "zh": "科学计算复现", "en": "Reproduce numerical results",
+        "use_zh": "复现论文代码，分析残差、比较调参结果并绘制迭代轨迹。",
+        "use_en": "Reproduce research code, inspect residuals, compare parameters and plot iterates.",
+        "keywords": "ADMM Lasso MATLAB Python 实验 复现 可视化 等高线 visualization", "example": "example/boyd_admm_lasso_20260513/README.md"
+      },
+      {
+        "id": "algorithm-to-code", "zh": "算法代码生成", "en": "Translate equations into code",
+        "use_zh": "将迭代公式转为数值程序，逐步核对变量、更新顺序和停止条件。",
+        "use_en": "Translate update equations into code and test the iteration order and stopping rule.",
+        "keywords": "Python MATLAB ISTA NumPy Lasso pseudocode", "example": "README@lang.md"
+      },
+      {
+        "id": "numerical-linear-algebra", "zh": "数值线性代数", "en": "Numerical linear algebra",
+        "use_zh": "检查矩阵分解、数值秩与条件数，分析输入扰动对解的影响。",
+        "use_en": "Check factorizations, numerical rank and conditioning, then measure sensitivity to perturbations.",
+        "keywords": "矩阵 SVD QR 奇异值 最小二乘 matrix", "example": "README@lang.md"
+      },
+      {
+        "id": "pde-solver", "zh": "PDE 数值求解", "en": "Solve and verify PDEs",
+        "use_zh": "离散微分方程，检查边界条件，用网格加密估计误差阶。",
+        "use_en": "Discretize a PDE, verify the boundary data and estimate the convergence order by refinement.",
+        "keywords": "Poisson 泊松方程 有限差分 边值问题 网格", "example": "README@lang.md"
+      },
+      {
+        "id": "least-squares", "zh": "最小二乘拟合", "en": "Least squares fitting",
+        "use_zh": "拟合线性、非线性或带约束的模型，检查残差与参数不确定性。",
+        "use_en": "Fit linear, nonlinear or constrained models and assess residuals and parameter uncertainty.",
+        "keywords": "回归 曲线拟合 regression SciPy", "example": "examples.md"
+      },
+      {
+        "id": "invariant-computation", "zh": "数学不变量计算", "en": "Compute invariants",
+        "use_zh": "选择代数、几何或拓扑不变量，核查计算条件与结果。",
+        "use_en": "Compute algebraic, geometric or topological invariants and check the hypotheses.",
+        "keywords": "同调 贝蒂数 Betti TDA 拓扑 homology"
+      }
+    ]
+  },
+  {
+    "id": "proof", "repo": "AI4Math-Lean-Agents", "zh": "Lean 形式化", "en": "Lean formalization",
+    "skills": [
+      {
+        "id": "lean-setup", "zh": "Lean 环境配置", "en": "Set up Lean",
+        "use_zh": "检查 Lean 4、elan 和 Lake，配置 Mathlib 项目并编译首个定理。",
+        "use_en": "Check Lean 4, elan and Lake, set up a Mathlib project and compile a first theorem.",
+        "keywords": "安装 形式化 证明 环境配置", "repo_example": "examples/lean-setup-add-zero@lang.md"
+      },
+      {
+        "id": "lean-formalization", "zh": "定理形式化与证明", "en": "Formalize a theorem",
+        "use_zh": "把自然语言命题转为 Lean，检索 Mathlib 引理，补全证明并核对命题。",
+        "use_en": "Translate a statement into Lean, find Mathlib lemmas, complete the proof and check its meaning.",
+        "keywords": "sorry 形式化 定理检索 引理 proof repair informal", "example": "references/statement-checks.md"
+      }
+    ]
+  },
+  {
+    "id": "research", "repo": "AI4Math-Auto-Research", "zh": "自动科研", "en": "Automated research",
+    "skills": [
+      {
+        "id": "discover-math-problems", "zh": "数学问题发现", "en": "Formulate research questions",
+        "use_zh": "从研究方向提出候选问题，明确量词、前提和可检验的猜想。",
+        "use_en": "Turn a research direction into precise questions, hypotheses and testable conjectures.",
+        "keywords": "选题 开放问题 conjecture", "example": "README@lang.md"
+      },
+      {
+        "id": "proof-blueprint-review", "zh": "证明方案审查", "en": "Review a proof plan",
+        "use_zh": "整理证明依赖，定位缺失的推导，区分已证明结论和待证事项。",
+        "use_en": "Trace proof dependencies and identify missing steps and outstanding obligations.",
+        "keywords": "证明蓝图 定理 漏洞 verification", "example": "README@lang.md"
+      },
+      {
+        "id": "experiment-design", "zh": "实验设计", "en": "Design an experiment",
+        "use_zh": "设计对照组与消融实验，约定计算预算和指标，分析配对结果。",
+        "use_en": "Design controls and ablations, set budgets and metrics, and analyze paired outcomes.",
+        "keywords": "ADMM 统计检验 配对 评测 ablation benchmark", "example": "README@lang.md"
+      },
+      {
+        "id": "research-evaluation", "zh": "研究成果评审", "en": "Audit research claims",
+        "use_zh": "从原始记录独立复算，逐条判断研究结论是否有证据支持。",
+        "use_en": "Recompute results from source data and assess the evidence for each claim.",
+        "keywords": "ADMM Lasso 实验复核 独立验证 evidence", "example": "README@lang.md"
+      },
+      {
+        "id": "open-problem-research-pipeline", "zh": "开放问题研究", "en": "Study an open problem",
+        "use_zh": "围绕一个或多个问题调研文献、分析方法并整理候选证明框架。",
+        "use_en": "Survey literature, compare methods and outline potential proofs for one or more open questions.",
+        "keywords": "qskill 猜想 公开问题 文献检索", "example": "skills/qskill/examples.md"
+      },
+      {
+        "id": "graph-theory-researcher", "zh": "图论问题研究", "en": "Investigate graph problems",
+        "use_zh": "从图论论文中选择问题，开展有限搜索并记录证明或反例。",
+        "use_en": "Select a graph problem from a paper, run a bounded search and document proofs or counterexamples.",
+        "keywords": "图论 Hamilton 极值图论 反例", "example": "tests/scenarios.md"
+      },
+      {
+        "id": "agent-laboratory-workflow", "zh": "自动化研究实验", "en": "Run Agent Laboratory",
+        "use_zh": "配置 Agent Laboratory，限定任务预算，检查运行状态并恢复中断的任务。",
+        "use_en": "Set up Agent Laboratory, bound a run, inspect progress and recover interrupted work.",
+        "keywords": "Agent Laboratory 自动实验 recovery"
+      },
+      {
+        "id": "rethlas-helper", "zh": "Rethlas 自然语言证明", "en": "Prove with Rethlas",
+        "use_zh": "在 OpenCode 中配置 Rethlas，生成和检查自然语言数学证明。",
+        "use_en": "Set up Rethlas in OpenCode to generate and review mathematical proofs in natural language.",
+        "keywords": "Egorov 叶戈洛夫 OpenCode", "repo_example": "docs/rethlas-egorov-example.md"
+      },
+      {
+        "id": "archon-helper", "zh": "Archon 形式化研究", "en": "Formalize with Archon",
+        "use_zh": "在 OpenCode 中配置 Archon，组织 Lean 证明任务并审查代码。",
+        "use_en": "Configure Archon in OpenCode, plan a Lean proof project and review its code.",
+        "keywords": "Banach 不动点 Lean OpenCode", "repo_example": "docs/archon-banach-fixed-point-example.md"
+      },
+      {
+        "id": "danus-helper", "zh": "Danus · OpenCode", "en": "Danus in OpenCode",
+        "use_zh": "用 OpenCode 驱动 Danus，分配研究任务、跟踪进度并汇总论证。",
+        "use_en": "Use OpenCode to run Danus, coordinate research tasks and review the resulting arguments.",
+        "keywords": "闭图像定理 多智能体 OpenCode", "repo_example": "docs/danus-closed-graph-example.md"
+      },
+      {
+        "id": "danus-helper-dsh", "zh": "Danus · DeepSeek Harness", "en": "Danus in DeepSeek Harness",
+        "use_zh": "在 DeepSeek Harness 中部署 Danus，恢复研究会话并检查证明进展。",
+        "use_en": "Run Danus in DeepSeek Harness, resume research sessions and inspect proof progress.",
+        "keywords": "DSH DeepSeek 多智能体"
+      }
+    ]
+  },
+  {
+    "id": "evolving", "repo": "AI4Math-Evolving", "zh": "演化搜索", "en": "Evolutionary search",
+    "skills": [
+      {
+        "id": "openevolve-experiment-workflow", "zh": "OpenEvolve 演化实验", "en": "Run OpenEvolve experiments",
+        "use_zh": "设定评价函数和搜索预算，迭代改进候选算法并复核结果。",
+        "use_en": "Set an evaluator and search budget, iterate on candidate algorithms and verify results.",
+        "keywords": "ADMM 搜索 进化 自适应 调参", "example": "examples/admm-adaptive-rho-session/README.md"
+      },
+      {
+        "id": "counterexample-search", "zh": "数学反例搜索", "en": "Search for counterexamples",
+        "use_zh": "在给定范围内搜索反例，逐项核查题设并给出独立证明。",
+        "use_en": "Find a witness in a bounded search, check all premises and give an independent disproof.",
+        "keywords": "图论 Hamilton 割点 猜想", "example": "README@lang.md"
+      },
+      {
+        "id": "skill-evolution", "zh": "Skill 改进与评测", "en": "Evaluate Skill revisions",
+        "use_zh": "根据失败案例调整规则，用留出题比较新增通过、退步和误判。",
+        "use_en": "Refine a rule from failures and measure gains, regressions and false positives on held-out cases.",
+        "keywords": "技能演化 回归测试 评测 图论 benchmark", "example": "README@lang.md"
+      }
+    ]
+  },
+  {
+    "id": "writing", "repo": "AI4Math-Writing", "zh": "科研写作", "en": "Research writing",
+    "skills": [
+      {
+        "id": "paper-writing", "zh": "数学论文写作", "en": "Write a math paper",
+        "use_zh": "依据研究记录起草和修订论文，核查论断、证明、记号及 LaTeX 排版。",
+        "use_en": "Draft a paper from research notes and check claims, proofs, notation and LaTeX layout.",
+        "keywords": "投稿 撰写 证据 manuscript", "example": "README@lang.md"
+      },
+      {
+        "id": "math-paper-review", "zh": "数学论文审稿", "en": "Review a manuscript",
+        "use_zh": "定位关键推导和论证缺口，给出带原文位置、证据和复审条件的意见。",
+        "use_en": "Check key inferences and write a referee report with evidence and criteria for revision.",
+        "keywords": "评审 审稿人 referee", "example": "examples/report.md"
+      },
+      {
+        "id": "rebuttal-writing", "zh": "审稿意见回复", "en": "Respond to reviewers",
+        "use_zh": "逐条回应审稿意见，核对回复中的引文和修订稿位置。",
+        "use_en": "Prepare point-by-point replies and verify quoted passages against the revised manuscript.",
+        "keywords": "返修 rebuttal response", "example": "README@lang.md"
+      },
+      {
+        "id": "math-beamer", "zh": "数学学术报告", "en": "Prepare Beamer slides",
+        "use_zh": "将论文或笔记整理成 Beamer 讲稿，编译并逐页检查来源与排版。",
+        "use_en": "Create a Beamer talk from a paper or notes and check the sources and layout of each slide.",
+        "keywords": "PPT LaTeX 幻灯片 组会 课件", "example": "README@lang.md"
+      },
+      {
+        "id": "research-poster", "zh": "学术海报", "en": "Build a research poster",
+        "use_zh": "将研究结论和图表排成一页 LaTeX 海报，核对来源和印刷尺寸。",
+        "use_en": "Build a one-page LaTeX poster and verify the source map and print dimensions.",
+        "keywords": "会议 展板 A1 海报 PDF", "example": "README@lang.md"
+      }
+    ]
+  },
+  {
+    "id": "tools", "repo": "AI4Math-MathTool", "zh": "数学工具", "en": "Math tools",
+    "skills": [
+      {
+        "id": "math-glossary", "zh": "数学术语管理", "en": "Manage a math glossary",
+        "use_zh": "从文献整理双语数学术语，审校译名并维护可导出的词表。",
+        "use_en": "Build a bilingual glossary, review translations and export the terminology.",
+        "keywords": "词典 翻译 术语表 glossary"
+      },
+      {
+        "id": "math-formula-converter", "zh": "数学公式转换", "en": "Convert math notation",
+        "use_zh": "将 LaTeX 公式转为 SymPy 表达式和 MathML，检查转换前后是否一致。",
+        "use_en": "Convert LaTeX to SymPy and MathML and check the symbolic round trip.",
+        "keywords": "符号 转换 公式 LaTeX", "example": "README@lang.md", "review": true
+      },
+      {
+        "id": "math-reference-manager", "zh": "参考文献管理", "en": "Audit a bibliography",
+        "use_zh": "检查 BibTeX 引用键和 DOI，识别重复条目与元数据冲突。",
+        "use_en": "Check BibTeX keys and DOIs and identify duplicate records or conflicting metadata.",
+        "keywords": "文献去重 引文 bibliography", "example": "README@lang.md", "review": true
+      },
+      {
+        "id": "matlab-runner", "zh": "MATLAB 任务执行", "en": "Run MATLAB tasks",
+        "use_zh": "通过已配置的 MATLAB MCP 服务运行脚本，检查测试和数值结果。",
+        "use_en": "Run scripts through a configured MATLAB MCP server and check test and numerical results.",
+        "keywords": "MATLAB MCP 单元测试", "example": "examples/README.md", "review": true
+      }
+    ]
+  },
+  {
+    "id": "symbolic", "repo": "AI4Math-Sagemath-skill", "zh": "符号计算", "en": "Symbolic computation",
+    "skills": [
+      {
+        "id": "sagemath-skill", "zh": "SageMath 精确计算", "en": "Compute with SageMath",
+        "use_zh": "检索 SageMath 参考资料，运行精确计算，验证恒等式或枚举组合对象。",
+        "use_en": "Look up SageMath routines, verify symbolic identities and enumerate combinatorial objects.",
+        "keywords": "代数 组合枚举 符号验证 多项式 Galois Sage Python", "example": "references/exact-checks.md"
+      }
+    ]
+  }
+]

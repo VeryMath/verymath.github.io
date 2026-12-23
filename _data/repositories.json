@@ -2,12 +2,11 @@
   {
     "name": "AI4Math-MathTool",
     "url": "https://github.com/VeryMath/AI4Math-MathTool",
-    "task_en": "Mathematical terminology",
-    "task_zh": "数学术语管理",
-    "summary_en": "Build a bilingual glossary, review translations and export the terms.",
-    "summary_zh": "建立双语数学术语表，审校译名，导入或导出词条。",
+    "task_en": "Mathematical tools",
+    "task_zh": "数学工具",
+    "summary_en": "Manage terminology and references, convert formulas and run MATLAB tasks.",
+    "summary_zh": "管理术语与参考文献，转换公式，运行 MATLAB 任务。",
     "tags": [
-      { "en": "1 skill", "zh": "1 个技能" },
       { "en": "MIT License", "zh": "MIT License" }
     ]
   },
@@ -19,7 +18,6 @@
     "summary_en": "Trace proof dependencies, annotate the paper and turn its methods into reusable Skills.",
     "summary_zh": "梳理证明依赖，记录原文依据，将论文方法整理成可复用的 Skill。",
     "tags": [
-      { "en": "4 skills", "zh": "4 个技能" },
       { "en": "MIT License", "zh": "MIT License" }
     ]
   },
@@ -31,7 +29,6 @@
     "summary_en": "Formulate an optimization problem, choose a solver and check the solution against its constraints.",
     "summary_zh": "从问题描述建立优化模型，选择求解器并核查求解结果与约束。",
     "tags": [
-      { "en": "6 skills", "zh": "6 个技能" },
       { "en": "MIT License", "zh": "MIT License" }
     ]
   },
@@ -43,7 +40,6 @@
     "summary_en": "Run numerical experiments, check symbolic identities and compute mathematical invariants.",
     "summary_zh": "开展数值实验，核对符号推导，计算数学不变量。",
     "tags": [
-      { "en": "3 skills", "zh": "3 个技能" },
       { "en": "MIT License", "zh": "MIT License" }
     ]
   },
@@ -55,7 +51,6 @@
     "summary_en": "Set up Lean 4 and mathlib, formalize a theorem and repair proofs that fail to compile.",
     "summary_zh": "配置 Lean 4 和 mathlib，将定理形式化并修复证明中的错误。",
     "tags": [
-      { "en": "2 skills", "zh": "2 个技能" },
       { "en": "MIT License", "zh": "MIT License" }
     ]
   },
@@ -67,7 +62,6 @@
     "summary_en": "Use OpenEvolve to search for candidates and guide each iteration with evaluation results.",
     "summary_zh": "用 OpenEvolve 搜索候选方案，根据评估结果调整下一轮实验。",
     "tags": [
-      { "en": "1 skill", "zh": "1 个技能" },
       { "en": "MIT License", "zh": "MIT License" }
     ]
   },
@@ -79,7 +73,6 @@
     "summary_en": "Turn a research direction into specific questions, plan experiments and review proof outlines.",
     "summary_zh": "从研究方向提炼数学问题，安排实验并审查证明思路。",
     "tags": [
-      { "en": "9 skills", "zh": "9 个技能" },
       { "en": "MIT License", "zh": "MIT License" }
     ]
   },
@@ -91,7 +84,6 @@
     "summary_en": "Draft a paper from research notes, check proof gaps and review the LaTeX before submission.",
     "summary_zh": "根据研究记录撰写论文，检查证明缺口与投稿前的 LaTeX 排版。",
     "tags": [
-      { "en": "2 skills", "zh": "2 个技能" },
       { "en": "MIT License", "zh": "MIT License" }
     ]
   },
@@ -103,7 +95,6 @@
     "summary_en": "Write and run SageMath code to check examples in algebra, number theory and combinatorics.",
     "summary_zh": "编写并运行 SageMath 代码，检验代数、数论与组合数学中的例子。",
     "tags": [
-      { "en": "Computation", "zh": "计算" },
       { "en": "GPL", "zh": "GPL" }
     ]
   },

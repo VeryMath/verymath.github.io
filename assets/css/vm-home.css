@@ -10,7 +10,7 @@
 /* Latin glyphs of headings come from Source Serif 4; CJK from Noto Serif SC. */
 @font-face {
   font-family: "VM Serif Latin";
-  src: url("/assets/fonts/source-serif-4-vm-600.woff2") format("woff2");
+  src: url("../fonts/source-serif-4-vm-600.woff2") format("woff2");
   font-weight: 500 700;
   font-style: normal;
   font-display: swap;
@@ -19,7 +19,7 @@
 
 @font-face {
   font-family: "VM Serif SC";
-  src: url("/assets/fonts/noto-serif-sc-vm-600.woff2") format("woff2");
+  src: url("../fonts/noto-serif-sc-vm-600.woff2") format("woff2");
   font-weight: 500 700;
   font-style: normal;
   font-display: swap;
