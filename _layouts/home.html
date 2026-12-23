@@ -1,4 +1,4 @@
-<!doctype html>
+{% assign vm_home = '' %}{% assign vm_base = '' %}{% if page.directory %}{% assign vm_home = '../index.html' %}{% assign vm_base = '..' %}{% endif %}<!doctype html>
 <html lang="en" data-vm-lang="en" data-vm-motion="on">
   <head>
     <meta charset="utf-8">
@@ -9,7 +9,7 @@
     <meta property="og:description" content="{{ site.description | escape }}">
     <meta property="og:image" content="https://verymath.github.io/assets/img/VeryMathlogo.png">
     <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
-    <link rel="icon" type="image/png" href="/assets/img/VeryMathlogo.png">
+    <link rel="icon" type="image/png" href="{{ vm_base }}/assets/img/VeryMathlogo.png">
     <script>
       // Apply the saved language and the system motion setting before first paint.
       (function () {
@@ -22,17 +22,22 @@
         root.classList.add("vm-js");
       })();
     </script>
-    <link rel="preload" href="/assets/fonts/source-serif-4-vm-600.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/noto-serif-sc-vm-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ vm_base }}/assets/fonts/source-serif-4-vm-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ vm_base }}/assets/fonts/noto-serif-sc-vm-600.woff2" as="font" type="font/woff2" crossorigin>
     {% assign vm_asset_version = 'now' | date: '%s' %}
-    <link rel="stylesheet" href="/assets/css/vm-home.css?v={{ vm_asset_version }}">
+    <link rel="stylesheet" href="{{ vm_base }}/assets/css/vm-home.css?v={{ vm_asset_version }}">
+    <script src="{{ vm_base }}/assets/js/vm-config.js?v={{ vm_asset_version }}" defer></script>
+    <script src="{{ vm_base }}/assets/js/vm-home.js?v={{ vm_asset_version }}" defer></script>
+    {% if page.directory %}
+    <link rel="stylesheet" href="../assets/css/vm-skills.css?v={{ vm_asset_version }}">
+    <script src="../assets/js/vm-skills.js?v={{ vm_asset_version }}" defer></script>
+    {% else %}
     <link rel="stylesheet" href="/assets/css/vm-knowledge-network.css?v={{ vm_asset_version }}">
     <link rel="stylesheet" href="/assets/css/vm-artwork-overlay.css?v={{ vm_asset_version }}">
-    <script src="/assets/js/vm-config.js?v={{ vm_asset_version }}" defer></script>
-    <script src="/assets/js/vm-home.js?v={{ vm_asset_version }}" defer></script>
     <script src="/assets/js/vm-knowledge-network.js?v={{ vm_asset_version }}" defer></script>
     <script src="/assets/js/vm-artwork-overlay.js?v={{ vm_asset_version }}" defer></script>
     <script type="module" src="/assets/js/vm-hero-surface.js?v={{ vm_asset_version }}"></script>
+    {% endif %}
   </head>
   <body class="vm-body">
     <a class="vm-skip-link" href="#vm-main"><span class="lang-en">Skip to content</span><span class="lang-zh">跳到正文</span></a>
@@ -41,14 +46,14 @@
       <div class="vm-container vm-inst-bar">
         <div class="vm-inst-logos">
           <a class="vm-inst-link" href="https://math.ecnu.edu.cn/">
-            <img class="vm-inst-logo" src="/assets/img/ecnu-math-school-logo-1x.png"
-                 srcset="/assets/img/ecnu-math-school-logo-2x.png 2x, /assets/img/ecnu-math-school-logo-3x.png 3x"
+            <img class="vm-inst-logo" src="{{ vm_base }}/assets/img/ecnu-math-school-logo-1x.png"
+                 srcset="{{ vm_base }}/assets/img/ecnu-math-school-logo-2x.png 2x, {{ vm_base }}/assets/img/ecnu-math-school-logo-3x.png 3x"
                  width="289" height="38" alt="华东师范大学数学科学学院 School of Mathematical Sciences, East China Normal University">
           </a>
           <span class="vm-inst-divider" aria-hidden="true"></span>
           <a class="vm-inst-link" href="https://klmea.ecnu.edu.cn/">
-            <img class="vm-inst-logo" src="/assets/img/klmea-lab-title-1x.png"
-                 srcset="/assets/img/klmea-lab-title-2x.png 2x, /assets/img/klmea-lab-title-3x.png 3x"
+            <img class="vm-inst-logo" src="{{ vm_base }}/assets/img/klmea-lab-title-1x.png"
+                 srcset="{{ vm_base }}/assets/img/klmea-lab-title-2x.png 2x, {{ vm_base }}/assets/img/klmea-lab-title-3x.png 3x"
                  width="264" height="38" alt="数学与工程应用教育部重点实验室 Key Laboratory of Mathematics and Engineering Applications, Ministry of Education">
           </a>
         </div>
@@ -68,8 +73,8 @@
       <div class="vm-navbar">
         <div class="vm-container vm-nav-row">
           <div class="vm-brand-group">
-            <a class="vm-brand" href="/">
-              <img class="vm-logo" src="/assets/img/VeryMathlogo.png" width="400" height="400" alt="VeryMath logo">
+            <a class="vm-brand" href="{{ vm_home | default: '/' }}">
+              <img class="vm-logo" src="{{ vm_base }}/assets/img/VeryMathlogo.png" width="400" height="400" alt="VeryMath logo">
               <span class="vm-wordmark">VeryMath</span>
             </a>
             <a class="vm-star-control" href="https://github.com/VeryMath/verymath.github.io" target="_blank" rel="noopener noreferrer" aria-label="Star VeryMath on GitHub" data-label-en="Star VeryMath on GitHub" data-label-zh="在 GitHub 上 Star VeryMath">
@@ -87,11 +92,12 @@
 
           <nav class="vm-nav" id="vm-nav" aria-label="Main" data-label-en="Main" data-label-zh="主导航">
             <ul class="vm-nav-list">
-              <li><a class="vm-nav-link" href="#research" data-vm-nav="research"><span class="lang-en">Research</span><span class="lang-zh">研究</span></a></li>
-              <li><a class="vm-nav-link" href="#tools" data-vm-nav="tools"><span class="lang-en">Tools</span><span class="lang-zh">工具</span></a></li>
-              <li><a class="vm-nav-link" href="#learn" data-vm-nav="learn"><span class="lang-en">Learn</span><span class="lang-zh">学习</span></a></li>
-              <li><a class="vm-nav-link" href="#news" data-vm-nav="news"><span class="lang-en">Updates</span><span class="lang-zh">动态</span></a></li>
-              <li><a class="vm-nav-link" href="#about" data-vm-nav="about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a></li>
+              <li><a class="vm-nav-link" href="{{ vm_home }}#research" data-vm-nav="research"><span class="lang-en">Research</span><span class="lang-zh">研究</span></a></li>
+              <li><a class="vm-nav-link" href="{{ vm_home }}#tools" data-vm-nav="tools"><span class="lang-en">Tools</span><span class="lang-zh">工具</span></a></li>
+              <li><a class="vm-nav-link" href="/skills/"{% if page.directory %} aria-current="page"{% endif %}><span class="lang-en">Skills</span><span class="lang-zh">技能总览</span></a></li>
+              <li><a class="vm-nav-link" href="{{ vm_home }}#learn" data-vm-nav="learn"><span class="lang-en">Learn</span><span class="lang-zh">学习</span></a></li>
+              <li><a class="vm-nav-link" href="{{ vm_home }}#news" data-vm-nav="news"><span class="lang-en">Updates</span><span class="lang-zh">动态</span></a></li>
+              <li><a class="vm-nav-link" href="{{ vm_home }}#about" data-vm-nav="about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a></li>
             </ul>
           </nav>
         </div>
@@ -105,15 +111,15 @@
     <footer class="vm-footer">
       <div class="vm-container vm-footer-row">
         <div class="vm-footer-brand">
-          <img class="vm-logo vm-logo-small" src="/assets/img/VeryMathlogo.png" width="400" height="400" alt="">
+          <img class="vm-logo vm-logo-small" src="{{ vm_base }}/assets/img/VeryMathlogo.png" width="400" height="400" alt="">
           <span class="vm-wordmark">VeryMath</span>
           <span class="vm-footer-tagline">AI for Mathematical Research</span>
         </div>
         <ul class="vm-footer-links">
-          <li><a href="/handbook/HANDBOOK.zh-CN.html">使用手册（中文）</a></li>
-          <li><a href="/handbook/HANDBOOK.html">Handbook (English)</a></li>
+          <li><a href="{{ vm_base }}/handbook/HANDBOOK.zh-CN.html">使用手册（中文）</a></li>
+          <li><a href="{{ vm_base }}/handbook/HANDBOOK.html">Handbook (English)</a></li>
           <li><a href="https://github.com/VeryMath">GitHub</a></li>
-          <li><a href="#join"><span class="lang-en">Get Involved</span><span class="lang-zh">参与贡献</span></a></li>
+          <li><a href="{{ vm_home }}#join"><span class="lang-en">Get Involved</span><span class="lang-zh">参与贡献</span></a></li>
           <li><a href="https://github.com/VeryMath/co-mathematician/issues"><span class="lang-en">Issues &amp; Contact</span><span class="lang-zh">议题与联系</span></a></li>
         </ul>
       </div>

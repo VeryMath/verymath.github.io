@@ -1,0 +1,141 @@
+---
+layout: home
+title: Skill Directory
+directory: true
+---
+{% assign groups = site.data.skill_groups %}
+{% assign total = 0 %}
+{% for group in groups %}{% assign total = total | plus: group.skills.size %}{% endfor %}
+<section class="vm-container vm-directory" aria-labelledby="vm-dir-title">
+  <header class="vm-dir-intro">
+    <div class="vm-dir-heading">
+      <h1 class="vm-section-title" id="vm-dir-title">
+        <span class="lang-zh">技能总览</span><span class="lang-en">Skill directory</span>
+      </h1>
+      <p class="vm-dir-summary">
+        <span class="lang-zh">{{ groups.size }} 个方向 · {{ total }} 个 Skill</span>
+        <span class="lang-en">{{ groups.size }} areas · {{ total }} Skills</span>
+      </p>
+    </div>
+    <div class="vm-dir-help">
+      <span class="vm-dir-hint"><span class="lang-zh">将复制的安装指令发给 Coding Agent</span><span class="lang-en">Send the copied prompt to your coding agent</span></span>
+      <a class="vm-text-link lang-zh" href="../handbook/HANDBOOK.zh-CN.html">安装指南<span class="vm-arrow" aria-hidden="true">→</span></a>
+      <a class="vm-text-link lang-en" href="../handbook/HANDBOOK.html">Installation guide<span class="vm-arrow" aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <div class="vm-dir-grid">
+    <aside class="vm-dir-filters" aria-labelledby="vm-dir-filter-title" hidden>
+      <h2 id="vm-dir-filter-title"><span class="lang-zh">研究方向</span><span class="lang-en">Research areas</span></h2>
+      <div class="vm-dir-areas" role="group" aria-labelledby="vm-dir-filter-title">
+        <button type="button" data-area="" aria-pressed="true">
+          <span class="lang-zh">全部方向</span><span class="lang-en">All areas</span><span class="vm-dir-count">{{ total }}</span>
+        </button>
+        {% for group in groups %}
+        <button type="button" data-area="{{ group.id }}" aria-pressed="false">
+          <span class="lang-zh">{{ group.zh }}</span><span class="lang-en">{{ group.en }}</span><span class="vm-dir-count">{{ group.skills.size }}</span>
+        </button>
+        {% endfor %}
+      </div>
+    </aside>
+
+    <div class="vm-dir-results">
+      <div class="vm-dir-toolbar" role="search" hidden>
+        <select class="vm-dir-select" aria-label="Research area" data-label-zh="研究方向" data-label-en="Research area">
+          <option value="" data-zh="全部方向" data-en="All areas">All areas</option>
+          {% for group in groups %}
+          <option value="{{ group.id }}" data-zh="{{ group.zh }}" data-en="{{ group.en }}">{{ group.en }}</option>
+          {% endfor %}
+        </select>
+        <label class="vm-dir-input">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></svg>
+          <span class="vm-visually-hidden"><span class="lang-zh">搜索技能名称或用途</span><span class="lang-en">Search by Skill name or purpose</span></span>
+          <input id="vm-dir-query" type="search" autocomplete="off" spellcheck="false" placeholder="Search by name or task" aria-controls="vm-dir-table">
+        </label>
+        <output class="vm-dir-found" for="vm-dir-query" aria-live="polite"></output>
+      </div>
+
+      <table id="vm-dir-table" class="vm-dir-table">
+        <caption class="vm-visually-hidden"><span class="lang-zh">各研究方向的技能、用途和安装方式</span><span class="lang-en">Skills by research area, purpose and installation</span></caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="lang-zh">技能名称</span><span class="lang-en">Skill</span></th>
+            <th scope="col"><span class="lang-zh">主要用途</span><span class="lang-en">Purpose</span></th>
+            <th scope="col"><span class="lang-zh">资料</span><span class="lang-en">Resources</span></th>
+            <th scope="col"><span class="lang-zh">安装</span><span class="lang-en">Install</span></th>
+          </tr>
+        </thead>
+        {% for group in groups %}
+        {% assign repo_url = 'https://github.com/VeryMath/' | append: group.repo %}
+        <tbody data-group="{{ group.id }}" data-repo="{{ group.repo }}" data-terms="{{ group.zh }} {{ group.en }}">
+          <tr class="vm-dir-group">
+            <th scope="rowgroup" colspan="4">
+              <div>
+                <span><span class="lang-zh">{{ group.zh }}</span><span class="lang-en">{{ group.en }}</span></span>
+                <a href="{{ repo_url }}">{{ group.repo }} <span aria-hidden="true">↗</span></a>
+              </div>
+            </th>
+          </tr>
+          {% for skill in group.skills %}
+          {% assign path = 'skills/' | append: skill.id %}
+          {% if group.id == 'symbolic' %}{% assign path = skill.id %}{% endif %}
+          {% assign resource = path | append: '/SKILL.md' %}
+          {% assign has_example = false %}
+          {% if skill contains 'example' %}
+            {% assign resource = path | append: '/' | append: skill.example %}
+            {% assign has_example = true %}
+          {% elsif skill contains 'repo_example' %}
+            {% assign resource = skill.repo_example %}
+            {% assign has_example = true %}
+          {% endif %}
+          {% assign review = false %}
+          {% if skill contains 'review' %}{% assign review = skill.review %}{% endif %}
+          <tr class="vm-dir-row" id="{{ skill.id }}" data-path="{{ path }}" data-keywords="{{ skill.keywords | escape }}"{% if review %} data-review{% endif %}>
+            <th scope="row">
+              <a class="vm-dir-name" href="{{ repo_url }}/tree/main/{{ path }}">
+                <span class="lang-zh">{{ skill.zh | escape }}</span><span class="lang-en">{{ skill.en | escape }}</span>{% if review %} <span class="vm-dir-review"><span class="lang-zh">评审中</span><span class="lang-en">In review</span></span>{% endif %}
+                <code>{{ skill.id }}</code>
+              </a>
+            </th>
+            <td class="vm-dir-use"><span class="lang-zh">{{ skill.use_zh | escape }}</span><span class="lang-en">{{ skill.use_en | escape }}</span></td>
+            <td class="vm-dir-resource">
+              <a class="lang-zh" href="{{ repo_url }}/blob/main/{{ resource | replace: '@lang', '.zh-CN' }}">{% if has_example %}查看示例{% else %}使用说明{% endif %}<span aria-hidden="true">↗</span></a>
+              <a class="lang-en" href="{{ repo_url }}/blob/main/{{ resource | replace: '@lang', '' }}">{% if has_example %}Example{% else %}Guide{% endif %}<span aria-hidden="true">↗</span></a>
+            </td>
+            <td class="vm-dir-action">
+              <button type="button" class="vm-dir-copy" hidden data-label-zh="复制 {{ skill.id }} 的安装指令" data-label-en="Copy install prompt for {{ skill.id }}">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.4"/><path d="M13 5V3.8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1V12a1 1 0 0 0 1 1h1"/></svg>
+                <span class="lang-zh">复制指令</span><span class="lang-en">Copy prompt</span>
+              </button>
+              <noscript><a href="{{ repo_url }}/blob/main/{{ path }}/SKILL.md">SKILL.md</a></noscript>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+        {% endfor %}
+      </table>
+      <div class="vm-dir-empty" hidden>
+        <p><span class="lang-zh">没有匹配的技能。试试其他关键词或研究方向。</span><span class="lang-en">No matches. Try a different term or research area.</span></p>
+        <button class="vm-text-link" type="button" data-reset><span class="lang-zh">清除筛选</span><span class="lang-en">Clear filters</span></button>
+      </div>
+      <div class="vm-dir-end">
+        <span class="lang-zh">标注“评审中”的技能尚未正式发布。</span>
+        <span class="lang-en">Skills marked “In review” have not been released yet.</span>
+        <a href="#vm-dir-title"><span class="lang-zh">回到顶部</span><span class="lang-en">Back to top</span> ↑</a>
+      </div>
+    </div>
+  </div>
+  <div class="vm-dir-message" role="status"></div>
+  <template id="vm-dir-manual">
+    <tr class="vm-dir-manual">
+      <td colspan="4">
+        <label>
+          <span class="lang-zh">浏览器未能写入剪贴板，请手动复制选中的指令。</span>
+          <span class="lang-en">The browser could not write to your clipboard. Copy the selected prompt below.</span>
+          <textarea readonly rows="6"></textarea>
+        </label>
+        <button class="vm-text-link" type="button"><span class="lang-zh">收起</span><span class="lang-en">Close</span></button>
+      </td>
+    </tr>
+  </template>
+</section>
