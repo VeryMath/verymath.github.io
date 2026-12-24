@@ -310,10 +310,12 @@ Python 部分只负责初始化文件、追加消息、创建工作流、检查�
 放独立数学工具和轻量 agent 适配器，每个包有自己的工作流、依赖溯源和测试。
 
 
-| 包               | 用途                                          | 状态              |
-| --------------- | ------------------------------------------- | --------------- |
-| `math-glossary` | 构建、评审、备份、导入导出和维护双语数学术语表                     | 已发布 v0.1.0（MIT） |
-| `matlab-runner` | 把明确的 MATLAB 任务经 MATLAB MCP 服务器执行，带测试与数值验证证据 | 评审中，未发布         |
+| 包 | 用途 |
+| --- | --- |
+| `math-glossary` | 构建、评审、备份、导入导出和维护双语数学术语表 |
+| `math-formula-converter` | 将 LaTeX 公式转为 SymPy 表达式和 MathML，并检查转换前后是否一致 |
+| `math-reference-manager` | 检查 BibTeX 引用键和 DOI，识别重复条目与元数据冲突 |
+| `matlab-runner` | 把明确的 MATLAB 任务经已配置的 MATLAB MCP 服务器执行，带测试与数值验证证据 |
 
 
 详细文档 → [AI4Math-MathTool](https://github.com/VeryMath/AI4Math-MathTool)

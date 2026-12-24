@@ -295,10 +295,12 @@ Full documentation → [AI4Math-Evolving](https://github.com/VeryMath/AI4Math-Ev
 
 Standalone mathematical tools and lightweight agent adapters. Each package keeps its own workflow, dependencies, provenance, and tests.
 
-| Package | Use it for | Status |
-| --- | --- | --- |
-| `math-glossary` | Build, review, back up, import, export, and maintain bilingual mathematical glossaries | Released as v0.1.0 (MIT) |
-| `matlab-runner` | Route explicit MATLAB tasks through a MATLAB MCP server with execution, testing, and numerical-validation evidence | Review candidate, unreleased |
+| Package | Use it for |
+| --- | --- |
+| `math-glossary` | Build, review, back up, import, export, and maintain bilingual mathematical glossaries |
+| `math-formula-converter` | Convert LaTeX to SymPy and MathML and check the symbolic round trip |
+| `math-reference-manager` | Check BibTeX keys and DOIs and identify duplicate records or conflicting metadata |
+| `matlab-runner` | Route explicit MATLAB tasks through a configured MATLAB MCP server with execution, testing, and numerical-validation evidence |
 
 Full documentation → [AI4Math-MathTool](https://github.com/VeryMath/AI4Math-MathTool)
 

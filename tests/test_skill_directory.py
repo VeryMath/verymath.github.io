@@ -44,8 +44,9 @@ class SkillDirectoryTests(unittest.TestCase):
             self.assertIn(f"{len(rows)} 个技能", link.text())
 
     def test_paths_language_and_review_status(self):
-        self.assertEqual({n.attrs["id"] for n in self.rows if "data-review" in n.attrs},
-                         {"math-formula-converter", "math-reference-manager", "matlab-runner"})
+        self.assertEqual({n.attrs["id"] for n in self.rows if "data-review" in n.attrs}, set())
+        self.assertFalse(any("评审中" in n.text() or "In review" in n.text()
+                             for n in descendants(self.page)))
         for row in self.rows:
             name = row.attrs["id"]
             path = name if name == "sagemath-skill" else f"skills/{name}"
