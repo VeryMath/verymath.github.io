@@ -287,19 +287,19 @@
         "id": "math-formula-converter", "zh": "数学公式转换", "en": "Convert math notation",
         "use_zh": "将 LaTeX 公式转为 SymPy 表达式和 MathML，检查转换前后是否一致。",
         "use_en": "Convert LaTeX to SymPy and MathML and check the symbolic round trip.",
-        "keywords": "符号 转换 公式 LaTeX", "example": "README@lang.md", "review": true
+        "keywords": "符号 转换 公式 LaTeX", "example": "README@lang.md"
       },
       {
         "id": "math-reference-manager", "zh": "参考文献管理", "en": "Audit a bibliography",
         "use_zh": "检查 BibTeX 引用键和 DOI，识别重复条目与元数据冲突。",
         "use_en": "Check BibTeX keys and DOIs and identify duplicate records or conflicting metadata.",
-        "keywords": "文献去重 引文 bibliography", "example": "README@lang.md", "review": true
+        "keywords": "文献去重 引文 bibliography", "example": "README@lang.md"
       },
       {
         "id": "matlab-runner", "zh": "MATLAB 任务执行", "en": "Run MATLAB tasks",
         "use_zh": "通过已配置的 MATLAB MCP 服务运行脚本，检查测试和数值结果。",
         "use_en": "Run scripts through a configured MATLAB MCP server and check test and numerical results.",
-        "keywords": "MATLAB MCP 单元测试", "example": "examples/README.md", "review": true
+        "keywords": "MATLAB MCP 单元测试", "example": "examples/README.md"
       }
     ]
   },
