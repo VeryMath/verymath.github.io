@@ -1,0 +1,19 @@
+{% assign language = include.language %}
+{% assign purpose = 'use_' | append: language %}
+{% for source in site.data.skill_sources.groups %}
+  {% assign group = site.data.skill_catalogs[source.id] %}
+  <details class="vm-handbook-group" id="{{ group.id }}">
+    <summary>{{ group[language] | escape }} · {{ group.skills.size }}</summary>
+    <p><a href="https://github.com/VeryMath/{{ group.repo }}">{{ group.repo }}</a></p>
+    <ul>
+    {% for skill in group.skills %}
+      {% assign package = source.packages[skill.id] %}
+      <li>
+        <a href="/skills/?q={{ skill.id }}#example-{{ skill.id }}">{{ skill[language] | escape }} · <code>{{ skill.id }}</code></a>
+        · {{ package.version | escape }} ({{ package.channel }})<br>
+        {{ skill[purpose] | escape }}
+      </li>
+    {% endfor %}
+    </ul>
+  </details>
+{% endfor %}

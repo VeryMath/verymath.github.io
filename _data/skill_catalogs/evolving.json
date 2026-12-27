@@ -1,0 +1,44 @@
+{
+  "schema_version": 1, "repo": "AI4Math-Evolving", "id": "evolving", "zh": "演化搜索", "en": "Evolutionary search",
+  "skills": [
+    {
+      "id": "openevolve-experiment-workflow", "zh": "OpenEvolve 演化实验", "en": "Run OpenEvolve experiments",
+      "use_zh": "设定评价函数和搜索预算，迭代改进候选算法并复核结果。",
+      "use_en": "Set an evaluator and search budget, iterate on candidate algorithms and verify results.",
+      "aliases": ["演化算法搜索", "OpenEvolve", "evolve an algorithm"], "tasks": ["explore", "verify"], "directions": ["optimization", "computation"],
+      "keywords": "ADMM 搜索 进化 自适应 调参",
+      "input_zh": "候选程序、评价规则、对照和运行预算。", "input_en": "Candidate program, evaluator, baseline and budget.",
+      "prompt_zh": "用包内 ADMM 自适应 ρ 的项目，先运行评价器测试并核查固定 ρ 的对照。列出一次候选试验的费用和停止条件。",
+      "prompt_en": "Using the bundled adaptive-ρ ADMM project, test the evaluator and inspect its fixed-ρ baseline. Specify cost and stopping conditions for one candidate trial.",
+      "check_zh": "核对错误策略的处罚、对照指标及预算，保留每个算例的变化。", "check_en": "Check penalties for invalid policies, baseline metrics and budget. Report changes by case.",
+      "exclude_zh": "将评价器通过测试写成搜索已改善算法。", "exclude_en": "Claiming gains from a passing evaluator test.",
+      "runtime_zh": "本地先检查 Python 项目。演化运行需要 OpenEvolve 和获准的模型服务，可能计费。", "runtime_en": "Start with local Python checks. Search requires OpenEvolve and an approved model service that may incur costs.", "example": "examples/admm-adaptive-rho-session/README.md"
+    },
+    {
+      "id": "counterexample-search", "zh": "数学反例搜索", "en": "Search for counterexamples",
+      "use_zh": "在给定范围内搜索反例，逐项核查题设并给出独立证明。",
+      "use_en": "Find a witness in a bounded search, check all premises and give an independent disproof.",
+      "aliases": ["请给反例", "找反例", "反例搜索", "构造反例", "find a counterexample"], "tasks": ["explore", "prove"], "directions": ["combinatorics", "analysis", "algebra", "dynamics"],
+      "keywords": "图论 Hamilton 割点 猜想 反驳 证伪 反例 函数反例 矩阵反例 迭代轨道 周期轨道 witness counterexample disprove",
+      "input_zh": "精确猜想、全部前提、搜索空间和上限。", "input_en": "Conjecture, all premises, search domain and bound.",
+      "prompt_zh": "连通简单图至少有三个顶点，且边数不少于顶点数，是否一定有 Hamilton 圈？搜索至四个顶点并独立证明。",
+      "prompt_en": "Must a connected simple graph with at least three vertices and at least as many edges as vertices be Hamiltonian? Search up to order four and justify your answer.",
+      "check_zh": "核对带悬挂边的三角形满足全部前提，再由一度顶点排除 Hamilton 圈。", "check_en": "Verify each premise on a triangle with a leaf, then use the degree-one vertex to rule out a Hamilton cycle.",
+      "exclude_zh": "未在有限范围内找到反例就宣布一般命题成立。", "exclude_en": "Concluding a universal statement from a failed bounded search.",
+      "runtime_zh": "图搜索示例需要 NetworkX 和同仓库的演化示例。", "runtime_en": "The graph example uses NetworkX and the sibling evolution example.", "example": "README@lang.md"
+    },
+    {
+      "id": "skill-evolution", "zh": "Skill 改进与评测", "en": "Evaluate Skill revisions",
+      "use_zh": "根据失败案例调整规则，用留出题比较新增通过、退步和误判。",
+      "use_en": "Refine a rule from failures and measure gains, regressions and false positives on held-out cases.",
+      "aliases": ["改进 Skill", "技能评测", "evaluate a skill"], "tasks": ["verify", "explore"], "directions": ["general", "computation", "combinatorics"],
+      "keywords": "技能演化 回归测试 评测 图论 benchmark",
+      "input_zh": "旧规则、失败实例、独立检验方法和留出题。", "input_en": "Original rule, failures, independent verifier and held-out cases.",
+      "prompt_zh": "在最多五个顶点的图上改进只检查叶节点的判定规则。用六个顶点的图复核新旧版本。",
+      "prompt_en": "Improve a leaf-only rule using graphs of order up to five. Evaluate old and new rules on graphs of order six.",
+      "check_zh": "独立枚举环，记录遗漏、退步、错误证书及测试范围。", "check_en": "Enumerate cycles independently. Record misses, regressions, false certificates and test coverage.",
+      "exclude_zh": "用规则的改进推断整个 Agent 的能力提升。", "exclude_en": "Extrapolating a rule improvement to overall agent performance.",
+      "runtime_zh": "示例需要 NetworkX 及同仓库的反例搜索和演化示例。", "runtime_en": "Requires NetworkX and the counterexample and evolution examples in this repository.", "example": "README@lang.md"
+    }
+  ]
+}

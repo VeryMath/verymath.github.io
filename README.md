@@ -43,7 +43,7 @@ Our aim is to make mathematical work **reusable, verifiable, and collaborative**
 | AI4Math Skills | Research workspace | Learning & teaching |
 | --- | --- | --- |
 | **[AI4Math Skills](https://verymath.github.io/#research)** — task-oriented workflows for paper reading, modeling, experiments, formal proofs, and research writing. | **[co-mathematician](https://github.com/VeryMath/co-mathematician)** — a repository-backed workspace for research goals, parallel workstreams, reviews, and working papers. | **[Textbook Copilot](https://github.com/VeryMath/VeryMath-textbook-copilot)** — a Windows/macOS application for reading textbooks and generating explanations, exercises, knowledge graphs, and slides. |
-| [Browse the Skill directory](https://verymath.github.io/#tools) | [Explore the project](https://github.com/VeryMath/co-mathematician) | [Download a desktop release](https://github.com/VeryMath/VeryMath-textbook-copilot/releases) |
+| [Browse the Skill directory](https://verymath.github.io/skills/) | [Explore the project](https://github.com/VeryMath/co-mathematician) | [Download a desktop release](https://github.com/VeryMath/VeryMath-textbook-copilot/releases) |
 
 <table>
   <tr>
@@ -82,37 +82,29 @@ Additional tools: [SageMath Skill](https://github.com/VeryMath/AI4Math-Sagemath-
 
 ### 1. Pick a research task
 
-Visit the **[Research & Tools directory](https://verymath.github.io/#research)** or choose a repository above. If you are new to the ecosystem, paper reading is a useful starting point.
+Describe your task in the [Skill directory](https://verymath.github.io/skills/). Filter by field or repository. Open a suggested example to see its inputs, verification criteria, limitations and dependencies. Switch between learning and research explanations without changing the checks.
 
 ### 2. Install a Skill using your coding agent
 
-VeryMath Skills are designed for coding agents such as **Codex, Claude Code, OpenCode, and Cursor** that can read local files and execute terminal commands. Send the following request to an agent with access to your working environment:
+Use **Copy prompt** beside the selected entry. The directory supplies the repository, current package ID, path, version and channel. Send the prompt to a coding agent with local file and terminal access. Check existing task records and local edits before proceeding.
 
 ```text
-Please install VeryMath's math-paper-reading Skill.
-
-Repository: https://github.com/VeryMath/AI4Math-Paper-Reading
-Branch: main
-Skill directory: skills/math-paper-reading
-
-1. Clone or update the repository.
-2. Read the repository README and the Skill's SKILL.md.
-3. Install or link the Skill using this agent's supported Skill directory.
-4. Preserve any required supporting files.
-5. Verify that the agent can discover the installed Skill.
-6. Report the installation path and give me a small test task.
+Keep the full Git checkout and shared dependencies. Check the selected version
+against scripts/skill-version.json and record the resolved SKILL.md path.
+Ask before adopting previews, upgrading an existing task or adding dependencies.
+Report discovery, version checks, example execution and evidence separately.
 ```
 
 Then test it with a mathematical paper you are studying, for example:
 
 ```text
-Use math-paper-reading to analyze this paper.
+Use the selected reading Skill to analyze this paper.
 List the main theorem, its assumptions, the lemmas it depends on,
 and any proof steps that need closer verification.
 Keep claims tied to the source.
 ```
 
-For agent-specific paths, prerequisites, and the full installation guide, see the **[English handbook](https://verymath.github.io/handbook/HANDBOOK.html)** or **[中文手册](https://verymath.github.io/handbook/HANDBOOK.zh-CN.html)**.
+For installation, read-only update checks, project locks and recovery, see the **[English handbook](https://verymath.github.io/handbook/HANDBOOK.html)** or **[中文手册](https://verymath.github.io/handbook/HANDBOOK.zh-CN.html)**.
 
 > Skills guide the agent's work; some require separate software such as Lean 4, SageMath, or optimization solvers. Review environment changes and keep credentials outside repositories.
 
@@ -175,7 +167,7 @@ The [test instructions](tests/README.md) cover local Jekyll builds and browser m
 - **长期数学项目**：使用 [co-mathematician](https://github.com/VeryMath/co-mathematician) 维护研究问题、任务、证据和审查记录。
 - **教材学习与教学**：使用 [VeryMath Textbook Copilot](https://github.com/VeryMath/VeryMath-textbook-copilot)，支持 Windows 与 macOS。
 
-**快速体验**：打开你使用的 Coding Agent，告诉它安装 [AI4Math-Paper-Reading](https://github.com/VeryMath/AI4Math-Paper-Reading) 的 `skills/math-paper-reading`，并要求它阅读 `SKILL.md`、完成安装检查，再对一篇数学论文生成带来源依据的定理依赖分析。完整操作参考[中文使用手册](https://verymath.github.io/handbook/HANDBOOK.zh-CN.html)。
+在[技能总览](https://verymath.github.io/skills/)描述数学任务，按方向查看示例与验收条件。选择入口后，把安装指令发给 Coding Agent，核对来源提交、实际加载路径、依赖和运行结果。预览版本需先确认。更新时保留项目已有的选择，先查变化再决定是否采用。参见[中文使用手册](https://verymath.github.io/handbook/HANDBOOK.zh-CN.html)。
 
 欢迎通过 [Issues](https://github.com/VeryMath/verymath.github.io/issues) 提出网站建议，也欢迎前往[全部项目](https://github.com/orgs/VeryMath/repositories)参与 Skill、工具和科研流程的建设。
 

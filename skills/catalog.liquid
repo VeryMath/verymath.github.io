@@ -1,0 +1,18 @@
+---
+layout: null
+permalink: /skills/catalog.json
+---
+{
+  "schema_version": 1,
+  "checked_on": {{ site.data.skill_sources.checked_on | jsonify }},
+  "maintenance_checks": {{ site.data.skill_checks | jsonify }},
+  "topics": {{ site.data.skill_topics | jsonify }},
+  "groups": [
+    {% for source in site.data.skill_sources.groups %}
+    {
+      "catalog": {{ site.data.skill_catalogs[source.id] | jsonify }},
+      "source": {{ source | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}

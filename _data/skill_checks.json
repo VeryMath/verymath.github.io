@@ -1,0 +1,27 @@
+{
+  "checked_on": "2026-12-27",
+  "kind": "declared_commands",
+  "commits": {
+    "reading":"b6014d16b8eba719550ce151e5216a998ccb13dd",
+    "computing":"2b170384c37f5661ffa9176e3b14fc084919f170",
+    "research":"a3dcf42119ce35ca5716a96b68c5ea236801c42f",
+    "optimization":"0238cfe153bed4aa277b463d18ac128b06513da0",
+    "proof":"7afe028e40ad1025f82e7f614c295cc8536386cc",
+    "writing":"37784c467cb8d108cfe8a7aa20669c79bbc17872",
+    "tools":"f77f5b099e5f7a89ae6882f97537e885390b829b",
+    "evolving":"28cd64b34d525d36d8e032ab9b6920227908c79c",
+    "symbolic":"1ce2c48bbf7431d72c36268e737c0a5b6a1bbad9"
+  },
+  "records": {
+    "416e0be15653365c65341fb4f0fc4954a00c8c81567191e39ec749a56f8d06d3":["certified-computation","example-lab","model-formulation","research-compendium","research-primer","result-comparison","statistical-inference"],
+    "dec70694759ebfa3ee26fce49480f47eebcc02887cd97e0f46167cd2a7441bb5":["discover-math-problems","experiment-design","graph-theory-researcher","open-problem-research-pipeline","proof-blueprint-review","research-evaluation"],
+    "7a9132acc88f3b1180c6baf0c98ed5ba7892e8f817204994f0cdd3576956c55d":["algorithm-to-code","invariant-computation","numerical-linear-algebra","pde-solver","scientific-computing-reproduction"],
+    "0ea5d0dbdcb7517c28875adbfe8f93ec5c48a155b29806286450ae3d055b1007":["counterexample-search","openevolve-experiment-workflow","skill-evolution"],
+    "23ef83d6bd9f8b1960774ab0303750b348e84dff52e09e755f11ce9a50d0bfbb":["lean-formalization","lean-setup"],
+    "42244bd535844a8a6336505cf12ce3ba6d4ec235943feb9c1383a383f4e07050":["math-formula-converter","math-reference-manager","matlab-runner"],
+    "065162fe8c9d0e346a887bdfc06fc6788ae8d05f7bd85173c46398b693648c2f":["cdopt-solver","convergence-analysis","mip-solver","optimization-derivation","optskills","osqp-solver","socp-solver","solver-setup"],
+    "fe890fcc9c984a23a23922839a9c9e39dbd8dc4053f9619df13bcfd1fb2d36e7":["after-ocr","graph-theory-paper-reading","math-paper-reading","paper-to-skill","theorem-retrieval"],
+    "431ec44d3c1fa9173b624876a49410a1ff4b9ccc9d2ca92f60834e7f7e17c292":["sagemath-skill"],
+    "6895e590dcbd0f7bc2dcebde2ed329c1c1f466f59b59a0352f870a627c58e4b0":["math-beamer","math-paper-review","paper-writing","rebuttal-writing"]
+  }
+}

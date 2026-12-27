@@ -1,0 +1,7 @@
+{% assign language = include.language %}
+{% assign hint = 'hint_' | append: language %}
+<ul class="vm-handbook-tasks">
+{% for task in site.data.skill_topics.tasks %}
+  <li><a href="/skills/?task={{ task.id }}">{{ task[language] | escape }}</a> · {{ task[hint] | escape }}</li>
+{% endfor %}
+</ul>

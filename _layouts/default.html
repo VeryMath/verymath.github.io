@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ page.lang | default: 'en' | escape }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,10 +26,17 @@
       }
 
       .main-content {
-        width: min(1160px, calc(100% - 32px));
+        width: min(880px, calc(100% - 32px));
         margin: 0 auto;
         padding: 28px 0 56px;
+        line-height: 1.65;
+        overflow-wrap: anywhere;
       }
+      .main-content pre { overflow: auto; background: white; border: 1px solid #dfe6f2; padding: 12px; }
+      .main-content code { font-size: 0.94em; }
+      .main-content summary { cursor: pointer; font-weight: 600; padding-block: 8px; }
+      .main-content details { border-top: 1px solid #dfe6f2; }
+      .main-content li { margin-bottom: 6px; }
 
       .site-footer {
         width: min(1160px, calc(100% - 32px));

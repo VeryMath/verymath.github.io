@@ -1,0 +1,96 @@
+{
+  "schema_version": 1, "repo": "AI4Math-Paper-Reading", "id": "reading", "zh": "论文阅读", "en": "Paper reading",
+  "skills": [
+    {
+      "id": "research-primer", "zh": "研究入门", "en": "Research primer",
+      "use_zh": "从一个问题出发，解释关键定义，给出先修路线、正反例和一道手算练习。",
+      "use_en": "Learn the prerequisites for a question through definitions, contrasting examples and a short exercise.",
+      "aliases": ["数学入门", "先修知识", "从零开始", "getting started"], "tasks": ["understand"], "directions": ["general", "analysis"],
+      "keywords": "读懂一个问题 直观解释 连续函数 一致收敛 逐点收敛 学习路线 intuition prerequisites uniform convergence",
+      "input_zh": "一个问题、你已经学过的内容和学习目标。", "input_en": "A question, what you already know and your learning goal.",
+      "prompt_zh": "我学过函数极限。请用 [0,1] 上的 xⁿ 说明连续函数的逐点极限是否连续，再给一道一致收敛的练习。",
+      "prompt_en": "I know limits. Use xⁿ on [0,1] to examine continuity of pointwise limits and give me a uniform convergence exercise.",
+      "check_zh": "分别计算 x<1 和 x=1 处的极限。把区间换成 [0,1/2]，再检查最大误差。", "check_en": "Evaluate the limit for x<1 and x=1. Check the maximum error again on [0,1/2].",
+      "exclude_zh": "只列书目，或省略定义域就断言极限连续。", "exclude_en": "A reading list alone, or a continuity claim with no domain.",
+      "runtime_zh": "可以手算。", "runtime_en": "Can be worked by hand.", "example": "README@lang.md"
+    },
+    {
+      "id": "math-paper-reading", "zh": "数学论文精读", "en": "Read a math paper",
+      "use_zh": "梳理主定理、引理和证明路径，标出每条依赖在原文中的位置。",
+      "use_en": "Trace a theorem through its supporting lemmas and locate each dependency in the paper.",
+      "aliases": ["读懂一篇数学论文", "阅读论文", "paper reading"], "tasks": ["understand", "compare"], "directions": ["general", "combinatorics", "probability"],
+      "keywords": "PDF 文献 依赖图 PFR theorem proof",
+      "input_zh": "论文原文和想理解的定理。", "input_en": "The source paper and the theorem you want to understand.",
+      "prompt_zh": "阅读包内 pfr2-submit.tex，列出 de-prop 直接引用的结果，追踪 cond-dist-fact 在哪一步出现。",
+      "prompt_en": "Read the bundled pfr2-submit.tex, list direct dependencies of de-prop and trace where cond-dist-fact enters.",
+      "check_zh": "逐条核对引用位置，把证明中直接使用的引理与经其他引理使用的结果分开。", "check_en": "Check each citation in the proof and separate direct dependencies from indirect ones.",
+      "exclude_zh": "把依赖图无环当作证明已核验。", "exclude_en": "Treating an acyclic dependency graph as proof of correctness.",
+      "runtime_zh": "示例可直接阅读 TeX 原文。", "runtime_en": "The example can be read as TeX source.", "example": "examples/source-checks.md"
+    },
+    {
+      "id": "theorem-retrieval", "zh": "定理检索", "en": "Find a theorem",
+      "use_zh": "从论文索引找回定理原文，逐项检查假设能否用于当前问题。",
+      "use_en": "Find a statement in indexed papers and check each hypothesis against your problem.",
+      "aliases": ["查定理", "检索引理", "theorem search"], "tasks": ["compare", "prove"], "directions": ["general", "algebra", "probability"],
+      "keywords": "引理 搜索 假设 原文 定位 适用条件 lemma search hypotheses",
+      "input_zh": "定理名称或标签、论文索引和拟应用的对象。", "input_en": "A theorem name or label, an indexed paper and a target application.",
+      "prompt_zh": "从仓库的 Gowers 索引找出 cond-dist-fact，判断原文能否直接用于任意非交换群。",
+      "prompt_en": "Find cond-dist-fact in the bundled Gowers index. Can the original statement be used directly for any nonabelian group?",
+      "check_zh": "给出 TeX 位置、变量对应和原文要求的交换性。", "check_en": "Locate the TeX statement, map the variables and check the abelian group assumption.",
+      "exclude_zh": "仅凭名称匹配就套用定理。", "exclude_en": "Applying a theorem on the strength of a title match.",
+      "runtime_zh": "示例需要 Python 3 和同仓库的论文索引。", "runtime_en": "The example needs Python 3 and the paper index from the same repository.", "example": "README@lang.md"
+    },
+    {
+      "id": "result-comparison", "zh": "已知结果比较", "en": "Compare known results",
+      "use_zh": "统一两条结论的符号与量词，检查蕴含关系、适用范围和仍需查证的条件。",
+      "use_en": "Reconcile notation and quantifiers, then check implication, scope and unresolved assumptions.",
+      "aliases": ["比较定理", "已有结果", "结论强弱", "compare theorems"], "tasks": ["compare", "discover"], "directions": ["general", "analysis", "dynamics"],
+      "keywords": "等价 不可比较 首创 已知结果 文献对比 常数 prior work novelty equivalence implication",
+      "input_zh": "候选结论、相关原文及检索范围。", "input_en": "A proposed result, source statements and search scope.",
+      "prompt_zh": "比较同一起点的绝对连续轨道在 [0,1] 和 [0,T] 上的终点误差界。速度差分别按积分二范数与均方根计算。",
+      "prompt_en": "Compare endpoint error bounds for absolutely continuous paths with a common start on [0,1] and [0,T]. Use both the integral L² norm and RMS velocity errors.",
+      "check_zh": "保留 T>0，分别推导 √T 与 T 两个系数，用常速度差核对等号。", "check_en": "Keep T>0, derive the √T and T factors and test equality with a constant velocity difference.",
+      "exclude_zh": "根据措辞不同或有限检索就声称首次发现。", "exclude_en": "Claiming priority from wording differences or a limited search.",
+      "runtime_zh": "示例可以手算，文献判断还需原文。", "runtime_en": "The example uses pencil and paper. Literature claims require the sources.", "example": "README@lang.md"
+    },
+    {
+      "id": "paper-to-skill", "zh": "论文方法提取", "en": "Extract reusable methods",
+      "use_zh": "将论文中的证明方法整理成卡片，核对迁移到新问题时需要补充的条件。",
+      "use_en": "Extract proof methods into reusable cards and check their assumptions in a new setting.",
+      "aliases": ["论文转技能", "提取证明方法", "method transfer"], "tasks": ["discover", "compare", "share"], "directions": ["general", "analysis", "dynamics"],
+      "keywords": "跨论文 方法迁移 SkillCard transfer ODE Wasserstein",
+      "input_zh": "方法出处、原始假设及拟迁移的新问题。", "input_en": "The original method, its hypotheses and a new target problem.",
+      "prompt_zh": "用仓库的 ODE 方法卡，将终点误差估计迁移到 T=4。以 X(t)=0、Y(t)=0.2t 检查两种归一化方式。",
+      "prompt_en": "Transfer the repository ODE card to T=4. Check both normalizations on X(t)=0 and Y(t)=0.2t.",
+      "check_zh": "核对终点差 0.8、速度差积分二范数 0.4、均方根 0.2，标出首次需要新增假设的步骤。", "check_en": "Check the endpoint gap 0.8, L² error 0.4 and RMS error 0.2. Identify the first step needing a new hypothesis.",
+      "exclude_zh": "直接沿用单位时间的常数。", "exclude_en": "Carrying the unit-time constant over unchanged.",
+      "runtime_zh": "示例脚本需要 Python 3。", "runtime_en": "The example script requires Python 3.", "example": "method-transfer.md"
+    },
+    {
+      "id": "after-ocr", "zh": "公式识别校对", "en": "Review OCR output",
+      "use_zh": "对照扫描原文，校对识别后的公式、上下标和符号，保留疑点。",
+      "use_en": "Compare OCR text with the scan, correct mathematical notation and flag uncertain symbols.",
+      "aliases": ["校对 OCR", "扫描件校对", "OCR correction"], "tasks": ["understand", "verify"], "directions": ["general"],
+      "keywords": "OCR 扫描 PDF Markdown LaTeX 纠错",
+      "input_zh": "有权使用的原页、页码和对应的 OCR 文本。", "input_en": "An authorized scan with page number and its OCR transcript.",
+      "prompt_zh": "逐符号核对所附原页与 OCR 文本中的第一条求和公式。记录上下限、下标和无法辨认的位置，保留原稿。",
+      "prompt_en": "Check the first sum in the attached scan against the OCR text. Keep the original and report bounds, subscripts and unreadable symbols.",
+      "check_zh": "每处改动要能定位到页码和对应符号，疑点单列。", "check_en": "Map every edit to a page and symbol. List uncertain readings separately.",
+      "exclude_zh": "原页缺失时根据上下文猜测并直接改写公式。", "exclude_en": "Guessing a correction without the source page.",
+      "runtime_zh": "需要能读取原页的工具。", "runtime_en": "Requires access to the source page in a suitable reader."
+    },
+    {
+      "id": "graph-theory-paper-reading", "zh": "图论论文阅读", "en": "Read graph theory papers",
+      "use_zh": "从图论论文提取定义和证明树，生成可编译的 LaTeX 阅读报告。",
+      "use_en": "Build a proof tree from a graph theory paper and prepare a LaTeX reading report.",
+      "aliases": ["读懂一篇图论论文", "读图论论文", "read a graph theory paper"], "tasks": ["understand", "compare"], "directions": ["combinatorics"],
+      "keywords": "图论 文献 证明树 graph theory",
+      "input_zh": "图论论文原文、目标命题和报告语言。", "input_en": "A graph theory paper, a target statement and a report language.",
+      "prompt_zh": "阅读同仓库 math-paper-reading/examples/paper/behrens.tex，说明构造 cons:paw 在 paw_unique 的证明中如何使用。",
+      "prompt_en": "Read math-paper-reading/examples/paper/behrens.tex in the same collection. Trace the use of cons:paw in the proof of paw_unique.",
+      "check_zh": "核对构造、定理标签和引用行，单列可能的笔误及其依据。", "check_en": "Verify the construction, theorem labels and source lines. Support any suspected typo with evidence.",
+      "exclude_zh": "仅凭 LaTeX 编译成功就认可证明。", "exclude_en": "Accepting a proof because the LaTeX compiles.",
+      "runtime_zh": "阅读可用 TeX 原文，编译报告需要 LaTeX。", "runtime_en": "Read the TeX source directly. Building the report requires LaTeX."
+    }
+  ]
+}

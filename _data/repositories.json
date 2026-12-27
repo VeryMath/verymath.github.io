@@ -15,8 +15,8 @@
     "url": "https://github.com/VeryMath/AI4Math-Paper-Reading",
     "task_en": "Paper reading",
     "task_zh": "文献与论文研究",
-    "summary_en": "Trace proof dependencies, annotate the paper and turn its methods into reusable Skills.",
-    "summary_zh": "梳理证明依赖，记录原文依据，将论文方法整理成可复用的 Skill。",
+    "summary_en": "Learn the prerequisites, trace a proof to its sources and compare known results.",
+    "summary_zh": "补充先修知识，梳理证明依赖，追溯原文并比较已有结果。",
     "tags": [
       { "en": "MIT License", "zh": "MIT License" }
     ]
@@ -37,8 +37,8 @@
     "url": "https://github.com/VeryMath/AI4Math-Computational-Mathematics",
     "task_en": "Computational experiments",
     "task_zh": "数学计算与实验",
-    "summary_en": "Run numerical experiments, check symbolic identities and compute mathematical invariants.",
-    "summary_zh": "开展数值实验，核对符号推导，计算数学不变量。",
+    "summary_en": "Build examples and models, audit inference and verify numerical results.",
+    "summary_zh": "构造例子，建立模型，核查统计推断和数值结果。",
     "tags": [
       { "en": "MIT License", "zh": "MIT License" }
     ]
@@ -81,8 +81,8 @@
     "url": "https://github.com/VeryMath/AI4Math-Writing",
     "task_en": "Research writing",
     "task_zh": "科研写作与表达",
-    "summary_en": "Draft a paper from research notes, check proof gaps and review the LaTeX before submission.",
-    "summary_zh": "根据研究记录撰写论文，检查证明缺口与投稿前的 LaTeX 排版。",
+    "summary_en": "Write and review papers, respond to reviewers and prepare reproducible research materials.",
+    "summary_zh": "撰写和审阅论文，回复审稿意见，整理可分发的复现材料。",
     "tags": [
       { "en": "MIT License", "zh": "MIT License" }
     ]

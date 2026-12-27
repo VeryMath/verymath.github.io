@@ -191,9 +191,22 @@ title: VeryMath
         <h2 class="vm-section-title" id="vm-tools-title"><span class="lang-en">AI4Math tool repositories</span><span class="lang-zh">AI4Math 工具仓库</span></h2>
       </div>
       {% assign skill_total = 0 %}
-      {% for group in site.data.skill_groups %}{% assign skill_total = skill_total | plus: group.skills.size %}{% endfor %}
+      {% for source in site.data.skill_sources.groups %}{% assign group = site.data.skill_catalogs[source.id] %}{% assign skill_total = skill_total | plus: group.skills.size %}{% endfor %}
       <a class="vm-text-link" href="/skills/"><span class="lang-en">View all {{ skill_total }} Skills</span><span class="lang-zh">查看全部 {{ skill_total }} 个 Skill</span><span class="vm-arrow" aria-hidden="true">→</span></a>
     </div>
+    <nav class="vm-task-links" aria-labelledby="vm-tasks-title">
+      <h3 id="vm-tasks-title"><span class="lang-en">Start with a task</span><span class="lang-zh">按数学任务查找</span></h3>
+      <ul>
+        {% for task in site.data.skill_topics.tasks %}
+        <li><a href="/skills/?task={{ task.id }}"><span class="lang-en">{{ task.en | escape }}</span><span class="lang-zh">{{ task.zh | escape }}</span></a></li>
+        {% endfor %}
+      </ul>
+      <form action="/skills/" method="get" role="search">
+        <label for="vm-task-query"><span class="lang-en">Describe your task</span><span class="lang-zh">用一句话描述任务</span></label>
+        <input type="search" name="q" id="vm-task-query" maxlength="240" required>
+        <button type="submit"><span class="lang-en">Find Skills</span><span class="lang-zh">查找 Skill</span></button>
+      </form>
+    </nav>
     <ul class="vm-repo-list">
       {% for repo in site.data.repositories %}
       <li class="vm-repo vm-project">
@@ -205,7 +218,8 @@ title: VeryMath
           <div class="vm-repo-meta">
             <h3 class="vm-repo-title" id="vm-repo-{{ forloop.index }}">{{ repo.name | escape }}</h3>
             <ul class="vm-repo-tags">
-              {% for group in site.data.skill_groups %}
+              {% for source in site.data.skill_sources.groups %}
+              {% assign group = site.data.skill_catalogs[source.id] %}
               {% if group.repo == repo.name %}
               <li><span class="lang-en">{{ group.skills.size }} skill{% if group.skills.size != 1 %}s{% endif %}</span><span class="lang-zh">{{ group.skills.size }} 个技能</span></li>
               {% endif %}

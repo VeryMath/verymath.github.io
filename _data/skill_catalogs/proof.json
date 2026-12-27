@@ -1,0 +1,31 @@
+{
+  "schema_version": 1, "repo": "AI4Math-Lean-Agents", "id": "proof", "zh": "Lean 形式化", "en": "Lean formalization",
+  "skills": [
+    {
+      "id": "lean-setup", "zh": "Lean 环境配置", "en": "Set up Lean",
+      "use_zh": "检查 Lean 4、elan 和 Lake，配置 Mathlib 项目并编译首个定理。",
+      "use_en": "Check Lean 4, elan and Lake, set up a Mathlib project and compile a first theorem.",
+      "aliases": ["安装 Lean", "配置 Mathlib", "install Lean 4"], "tasks": ["verify", "prove"], "directions": ["logic", "general"],
+      "keywords": "安装 环境 环境配置 工具链 依赖检查 Mathlib elan Lake setup toolchain",
+      "input_zh": "目标项目、所需 Lean 版本及已有工具。", "input_en": "Target project, required Lean version and installed tools.",
+      "prompt_zh": "在目标项目检查 elan、Lean 4 和 Lake，导入 Mathlib 后编译 ∀ n : Nat, n + 0 = n。",
+      "prompt_en": "Check elan, Lean 4 and Lake in the target project. Import Mathlib and compile ∀ n : Nat, n + 0 = n.",
+      "check_zh": "保留工具链版本、项目路径、导入和编译输出。", "check_en": "Keep toolchain versions, project path, import and compilation output.",
+      "exclude_zh": "只看到 lean --version 的输出就认定 Mathlib 可用。", "exclude_en": "Treating lean --version as a Mathlib import test.",
+      "runtime_zh": "保留同级 lean-runtime。首次取得工具链与 Mathlib 可能需要联网。", "runtime_en": "Keep lean-runtime beside the package. Initial toolchain and Mathlib setup may need network access.", "repo_example": "examples/lean-setup-add-zero@lang.md"
+    },
+    {
+      "id": "lean-formalization", "zh": "定理形式化与证明", "en": "Formalize a theorem",
+      "use_zh": "把自然语言命题转为 Lean，检索 Mathlib 引理，补全证明并核对命题。",
+      "use_en": "Translate a statement into Lean, find Mathlib lemmas, complete the proof and check its meaning.",
+      "aliases": ["Lean 验证", "用 Lean 证明", "Lean 形式化", "Lean 4 证明", "Lean 4 形式化", "verify in Lean", "Lean proof"], "tasks": ["prove", "verify"], "directions": ["logic", "general", "algebra"],
+      "keywords": "sorry 形式化 定理检索 引理 proof repair informal",
+      "input_zh": "原命题、假设、量词和目标 Lean 项目。", "input_en": "Original statement, hypotheses, quantifiers and target Lean project.",
+      "prompt_zh": "把“每个非零实数的平方为正”翻译到 Lean 4。在 Mathlib 中寻找引理，证明后检查类型和依赖的公理。",
+      "prompt_en": "Formalize “every nonzero real has positive square” in Lean 4. Find a Mathlib lemma, prove the result and inspect the type and axioms.",
+      "check_zh": "保留非零假设与严格不等号。提供编译输出和 #print axioms 结果，检查占位符。", "check_en": "Preserve nonzero and strict positivity. Supply compiler output, #print axioms and a placeholder check.",
+      "exclude_zh": "把结论改成非负或留下 sorry 后报告原命题已证。", "exclude_en": "Weakening positivity to nonnegativity or leaving sorry and claiming the original theorem.",
+      "runtime_zh": "需要固定版本的 Lean 4、Mathlib 和同级 lean-runtime。", "runtime_en": "Requires a pinned Lean 4 and Mathlib project and the sibling lean-runtime.", "example": "references/statement-checks.md"
+    }
+  ]
+}
