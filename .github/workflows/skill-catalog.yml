@@ -1,0 +1,42 @@
+name: Skill catalog
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  directory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install the test tools
+        run: |
+          python3 -m pip install 'packaging>=23'
+          gem install jekyll:3.10.0 jekyll-theme-slate:0.2.0 liquid:4.0.4 kramdown-parser-gfm:1.1.0 --no-document
+          npm install --prefix .vm-work/dom --ignore-scripts jsdom@30.1.3
+      - name: Check the snapshot and render both languages
+        run: |
+          python3 -B tools/check_skill_catalog.py
+          python3 -B -m unittest discover -s tests -v
+          jekyll build --destination .vm-work/site
+          NODE_PATH="$PWD/.vm-work/dom/node_modules" node tests/verify_skill_directory.cjs .vm-work/site
+      - name: Compare recorded revisions and the published catalogs
+        if: github.event_name != 'pull_request' || github.base_ref == 'main'
+        run: python3 -B tools/check_skill_catalog.py --published

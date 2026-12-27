@@ -1,0 +1,44 @@
+{
+  "tasks": [
+    {"id":"understand","zh":"读懂一个问题","en":"Understand a question","hint_zh":"从定义、正反例和一道练习开始。","hint_en":"Start with a definition, examples and an exercise."},
+    {"id":"discover","zh":"找一项能做的研究","en":"Find a research problem","hint_zh":"写清问题的范围，找出第一个能检验的情形。","hint_en":"Set the scope and find a first testable case."},
+    {"id":"compare","zh":"确定已有结果","en":"Check prior results","hint_zh":"核对出处、量词和常数，再判断定理能否使用。","hint_en":"Check sources, quantifiers and constants before applying a theorem."},
+    {"id":"explore","zh":"探索规律与构造","en":"Explore constructions","hint_zh":"保留正例、边界情形和搜索范围。","hint_en":"Keep examples, edge cases and the extent of the search."},
+    {"id":"prove","zh":"发展与审查证明","en":"Develop or review a proof","hint_zh":"保留原命题，区分已证引理和仍需论证的步骤。","hint_en":"Preserve the statement and separate proved lemmas from open steps."},
+    {"id":"model","zh":"把现象变成模型","en":"Model a phenomenon","hint_zh":"列明可测量量、单位和能区分不同解释的观测。","hint_en":"List observables, units and measurements that can distinguish explanations."},
+    {"id":"verify","zh":"计算和独立验证","en":"Compute and verify","hint_zh":"核对原始输入、条件、误差和可以独立复查的结果。","hint_en":"Check inputs, assumptions, errors and independently verifiable results."},
+    {"id":"share","zh":"交流、复现与延伸","en":"Share and reproduce","hint_zh":"给每条结论标注证据、适用范围和复核方法。","hint_en":"Map each claim to evidence, scope and a way to verify it."}
+  ],
+  "featured": {
+    "understand": ["research-primer", "math-paper-reading", "math-glossary"],
+    "discover": ["discover-math-problems", "open-problem-research-pipeline", "paper-to-skill"],
+    "compare": ["result-comparison", "theorem-retrieval", "math-reference-manager"],
+    "explore": ["example-lab", "counterexample-search", "sagemath-skill"],
+    "prove": ["proof-blueprint-review", "theorem-retrieval", "lean-formalization"],
+    "model": ["model-formulation", "statistical-inference", "optskills"],
+    "verify": ["certified-computation", "scientific-computing-reproduction", "research-evaluation"],
+    "share": ["research-compendium", "paper-writing", "rebuttal-writing"]
+  },
+  "directions": [
+    {"id":"general","zh":"跨方向通用","en":"Cross-disciplinary"},
+    {"id":"analysis","zh":"分析","en":"Analysis"},
+    {"id":"algebra","zh":"代数","en":"Algebra"},
+    {"id":"number-theory","zh":"数论","en":"Number theory"},
+    {"id":"geometry","zh":"几何","en":"Geometry"},
+    {"id":"topology","zh":"拓扑","en":"Topology"},
+    {"id":"combinatorics","zh":"组合与图论","en":"Combinatorics and graph theory"},
+    {"id":"probability","zh":"概率","en":"Probability"},
+    {"id":"statistics","zh":"统计","en":"Statistics"},
+    {"id":"optimization","zh":"优化","en":"Optimization"},
+    {"id":"computation","zh":"计算数学","en":"Scientific computing"},
+    {"id":"dynamics","zh":"动力系统","en":"Dynamical systems"},
+    {"id":"modeling","zh":"数理建模","en":"Mathematical modeling"},
+    {"id":"logic","zh":"逻辑与形式化","en":"Logic and formalization"}
+  ],
+  "impact": {
+    "none":{"zh":"未声明结果变化","en":"No result change declared"},
+    "implementation":{"zh":"程序或方法有改动","en":"Implementation or method changed"},
+    "mathematical":{"zh":"可能改变数学结论","en":"May affect mathematical conclusions"},
+    "unknown":{"zh":"影响待核对","en":"Impact unknown"}
+  }
+}

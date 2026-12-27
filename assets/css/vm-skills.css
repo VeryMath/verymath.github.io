@@ -6,7 +6,7 @@
 }
 
 .vm-directory [hidden] { display: none !important; }
-.vm-directory :is(h1, tr[id]) { scroll-margin-top: 136px; }
+.vm-directory :is(h1, tr[id], details[id]) { scroll-margin-top: 136px; }
 .vm-dir-intro,
 .vm-dir-group th > div,
 .vm-dir-end {
@@ -30,6 +30,12 @@
   line-height: 1.45;
 }
 .vm-dir-help .vm-text-link { font-size: 14px; padding-bottom: 2px; }
+.vm-dir-stamp {
+  margin: -4px 0 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--vm-muted);
+}
 .vm-dir-ready .vm-dir-grid {
   scroll-margin-top: 82px;
   display: grid;
@@ -92,7 +98,9 @@
   background: var(--vm-bg);
 }
 .vm-dir-input,
-.vm-dir-select {
+.vm-dir-select,
+.vm-dir-options select,
+.vm-dir-mode button {
   min-height: var(--dir-control);
   border: 1px solid #bfc5c4;
   border-radius: 6px;
@@ -101,6 +109,35 @@
   background: var(--vm-surface);
   color: var(--vm-ink);
 }
+.vm-dir-options,
+.vm-dir-guide {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block: 0 10px;
+}
+.vm-dir-options select { min-width: 0; max-width: 100%; flex: 1 1 180px; }
+.vm-dir-mode { display: inline-flex; }
+.vm-dir-mode button:first-child { border-radius: 6px 0 0 6px; }
+.vm-dir-mode button:last-child { border-radius: 0 6px 6px 0; margin-left: -1px; }
+.vm-dir-mode button[aria-pressed="true"] {
+  color: var(--vm-accent);
+  font-weight: 650;
+  background: var(--vm-accent-soft);
+  border-color: var(--vm-accent);
+  z-index: 1;
+}
+.vm-directory[data-mode="research"] .vm-learn,
+.vm-directory:not([data-mode="research"]) .vm-research { display: none; }
+.vm-directory button.vm-text-link {
+  padding: 3px 0;
+  border: 0;
+  font: 550 14px/1.45 var(--vm-font-sans);
+  background: transparent;
+}
+.vm-dir-guide { justify-content: space-between; gap: 6px 16px; }
+.vm-dir-guide p { margin: 0; font-size: 14px; color: var(--vm-muted); }
 .vm-dir-input {
   display: flex;
   align-items: center;
@@ -184,16 +221,32 @@
   color: var(--vm-muted);
   font: 400 12px/1.35 var(--vm-font-mono);
 }
-.vm-dir-review {
-  display: inline-block;
-  vertical-align: 1px;
-  border-radius: 3px;
-  padding: 1px 5px;
-  font: 500 12px/1.25 var(--vm-font-sans);
-  background: #f7ead1;
-  color: #77470d;
-}
 .vm-dir-use { color: #334956; overflow-wrap: anywhere; }
+.vm-dir-why { margin-top: 4px; color: var(--vm-accent); font-weight: 550; }
+.vm-dir-needs { margin-top: 3px; }
+.vm-dir-example summary {
+  width: fit-content;
+  margin-top: 3px;
+  color: var(--vm-accent);
+  font-size: 13px;
+  cursor: pointer;
+}
+.vm-dir-example summary:hover { text-decoration: underline; }
+.vm-dir-sample {
+  margin: 8px 0;
+  border-inline-start: 2px solid var(--vm-accent);
+  padding-inline-start: 12px;
+  line-height: 1.55;
+}
+.vm-dir-sample p { margin: 0 0 5px; }
+.vm-dir-sample dl { margin: 6px 0; }
+.vm-dir-sample dt { margin-top: 7px; font-weight: 650; }
+.vm-dir-sample dd { margin: 0; }
+.vm-dir-sample code { font: 400 12px/1.5 var(--vm-font-mono); white-space: normal; }
+.vm-dir-sample a { color: var(--vm-accent); }
+.vm-dir-field + .vm-dir-field::before { content: " · "; }
+.vm-dir-focus { color: var(--vm-muted); }
+.vm-dir-row:has(.vm-dir-example[open]) > * { vertical-align: top; }
 .vm-dir-action, .vm-dir-resource { text-align: center; }
 .vm-dir-resource a, .vm-dir-copy {
   display: inline-flex;
@@ -264,7 +317,7 @@
   .vm-dir-ready .vm-dir-grid { display: block; }
   .vm-dir-filters, .vm-dir-hint { display: none; }
   .vm-dir-select { display: block; width: min(34%, 210px); min-width: 0; }
-  .vm-dir-input, .vm-dir-select { font-size: 16px; }
+  .vm-dir-input, .vm-dir-select, .vm-dir-options select { font-size: 16px; }
 }
 @media (max-width: 767px) {
   .vm-directory { padding-block: 14px 24px; }
@@ -274,6 +327,11 @@
   .vm-dir-summary { font-size: 13px; }
   .vm-dir-help .vm-text-link { font-size: 13px; }
   .vm-dir-toolbar { top: 64px; gap: 8px; }
+  .vm-dir-options { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .vm-dir-options [data-reset] { justify-self: end; }
+  .vm-dir-options select { padding-inline: 6px; }
+  .vm-dir-stamp { font-size: 12px; }
+  .vm-dir-example summary { padding-block: 6px; font-size: 14px; }
   .vm-dir-select { width: clamp(110px, 35%, 185px); padding-inline: 6px; }
   .vm-dir-input { padding-inline: 9px; gap: 8px; }
   .vm-dir-found { font-size: 12px; }
@@ -304,11 +362,11 @@
   .vm-dir-found { font-size: 11.5px; }
 }
 @media (pointer: coarse) {
-  .vm-dir-areas button, .vm-dir-resource a, .vm-dir-copy { min-height: 44px; }
+  .vm-dir-areas button, .vm-dir-resource a, .vm-dir-copy, .vm-dir-mode button, .vm-directory button.vm-text-link { min-height: 44px; }
 }
 @media print {
-  .vm-header, .vm-footer, .vm-dir-toolbar, .vm-dir-filters, .vm-dir-help,
-  .vm-dir-action, .vm-dir-table thead th:last-child { display: none; }
+  .vm-header, .vm-footer, .vm-dir-toolbar, .vm-dir-filters, .vm-dir-help, .vm-dir-options, .vm-dir-guide,
+  .vm-dir-action, .vm-dir-table thead th:last-child, .vm-directory button { display: none; }
   .vm-dir-ready .vm-dir-grid { display: block; }
   .vm-dir-row { break-inside: avoid; }
 }

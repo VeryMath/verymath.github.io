@@ -1270,6 +1270,33 @@ html[data-vm-motion="on"] .vm-flow-running .vm-flow-step:not(:last-child)::after
   margin-bottom: clamp(20px, 2.5vw, 34px);
 }
 
+.vm-task-links {
+  margin: 0 0 24px;
+  font-size: 15px;
+}
+.vm-task-links h3 { margin: 0 0 8px; font-size: 17px; }
+.vm-task-links ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  padding: 0;
+  margin: 0 0 14px;
+}
+.vm-task-links a { color: var(--vm-accent); text-underline-offset: 4px; }
+.vm-task-links form { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.vm-task-links :is(input, button) {
+  color: var(--vm-ink);
+  font: inherit;
+  border: 1px solid #bfc5c4;
+  background: var(--vm-surface);
+  padding: 6px 12px;
+  border-radius: 6px;
+  min-height: 40px;
+}
+.vm-task-links input { flex: 1 1 16em; min-width: 0; max-width: 32em; }
+.vm-task-links button { background: var(--vm-accent); color: var(--vm-surface); cursor: pointer; }
+
 .vm-repo-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

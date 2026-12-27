@@ -1,0 +1,109 @@
+{
+  "schema_version": 1, "repo": "AI4Math-Optimization", "id": "optimization", "zh": "数学优化", "en": "Optimization",
+  "skills": [
+    {
+      "id": "optskills", "zh": "运筹优化建模", "en": "Model an optimization problem",
+      "use_zh": "从 103 种问题原型中选择模型，提取变量、目标与约束并核查解。",
+      "use_en": "Match a task to one of 103 model templates, specify constraints and check the solution.",
+      "aliases": ["运筹学建模", "优化建模", "operations research"], "tasks": ["model", "verify"], "directions": ["optimization", "modeling", "combinatorics"],
+      "keywords": "线性规划 LP 指派 网络流 路由 排程 assignment routing",
+      "input_zh": "业务规则、成本或收益、可用资源与限制。", "input_en": "Decision rules, costs or benefits, resources and constraints.",
+      "prompt_zh": "使用示例 AP_easy_1 的成本矩阵，给五项任务各分配一台不同的服务器，最小化总成本。记录所用原型卡。",
+      "prompt_en": "Use the cost matrix in AP_easy_1. Minimize total cost by assigning five jobs to distinct servers. Record the template card.",
+      "check_zh": "逐行、逐列核对一一指派，复算总成本 84，记录求解状态和卡片版本。", "check_en": "Check each row and column, recompute cost 84 and record the solver status and card version.",
+      "exclude_zh": "仅凭模型名称匹配就接受指派结果。", "exclude_en": "Accepting the assignment from the model name alone.",
+      "runtime_zh": "需要随包提供的原型卡，数值求解还需可用的求解器。", "runtime_en": "Uses bundled cards. Solving also requires a supported solver.", "example": "assignment-problem-example@lang.md"
+    },
+    {
+      "id": "optimization-derivation", "zh": "优化问题推导", "en": "Derive optimality conditions",
+      "use_zh": "推导对偶问题、KKT 条件和近端算子，代回原问题检查候选解。",
+      "use_en": "Derive duals, KKT conditions and proximal maps, then check the original problem.",
+      "aliases": ["对偶推导", "推导 KKT", "derive a dual"], "tasks": ["prove", "model"], "directions": ["optimization", "analysis"],
+      "keywords": "拉格朗日 最优性 prox duality Lagrangian",
+      "input_zh": "目标函数、变量域和约束。", "input_en": "Objective, variable domains and constraints.",
+      "prompt_zh": "求 x+y=1 下 (x²+2y²)/2 的最小值。从拉格朗日函数推导对偶，核对两个目标值。",
+      "prompt_en": "Minimize (x²+2y²)/2 under x+y=1. Derive the Lagrange dual and compare objective values.",
+      "check_zh": "核对解 (2/3,1/3)、驻点条件以及原始与对偶值 1/3。", "check_en": "Check (2/3,1/3), stationarity and the common primal and dual value 1/3.",
+      "exclude_zh": "没有检查约束资格条件就断言 KKT 必要。", "exclude_en": "Asserting KKT necessity without checking a constraint qualification.",
+      "runtime_zh": "可手算，示例程序需要 SymPy。", "runtime_en": "Can be done by hand. The script requires SymPy.", "example": "README@lang.md"
+    },
+    {
+      "id": "convergence-analysis", "zh": "收敛性分析", "en": "Analyze convergence",
+      "use_zh": "分析迭代算法的收敛速度和步长范围，检查参数边界上的反例。",
+      "use_en": "Study convergence rates and step sizes, including counterexamples at the endpoints.",
+      "aliases": ["算法收敛", "收敛速度", "convergence rate"], "tasks": ["prove", "explore"], "directions": ["optimization", "analysis", "dynamics"],
+      "keywords": "ADMM DRS 梯度下降 Lyapunov 迭代算法 gradient descent",
+      "input_zh": "迭代顺序、参数范围、初值和目标结论。", "input_en": "Update order, parameters, initial states and the desired claim.",
+      "prompt_zh": "对 (x²+4y²)/2 做常步长梯度下降。求任意初值都收敛到零的步长区间，并检查两个端点。",
+      "prompt_en": "Run fixed-step gradient descent on (x²+4y²)/2. Find all steps giving convergence to zero from every start and check both endpoints.",
+      "check_zh": "检查两个特征值的绝对值。应得 0<h<1/2，h=1/2 时从 (0,1) 出现二周期。", "check_en": "Check both eigenvalue moduli. Expect 0<h<1/2 and a two-cycle from (0,1) at h=1/2.",
+      "exclude_zh": "根据一次迭代实验推广到任意初值。", "exclude_en": "Generalizing from a run with a single initial point.",
+      "runtime_zh": "可手算，示例程序需要 SymPy。", "runtime_en": "Can be done by hand. The script requires SymPy.", "example": "README@lang.md"
+    },
+    {
+      "id": "mip-solver", "zh": "混合整数规划", "en": "Mixed-integer programming",
+      "use_zh": "建立含整数或二元变量的模型，核查可行解、最优界和求解差距。",
+      "use_en": "Model integer and binary decisions and check feasibility, bounds and the optimality gap.",
+      "aliases": ["mixed-integer-programming", "整数规划求解", "binary optimization"], "tasks": ["model", "verify"], "directions": ["optimization", "modeling", "combinatorics"],
+      "keywords": "MILP MIP 背包 整数规划 0-1 knapsack",
+      "input_zh": "整数变量、线性目标和资源约束。", "input_en": "Integer decisions, a linear objective and resource limits.",
+      "prompt_zh": "求解容量为 6 的 0-1 背包，重量为 (4,3,2,2)，价值为 (8,6,5,4)，给出最优界。",
+      "prompt_en": "Solve a 0-1 knapsack of capacity 6 with weights (4,3,2,2) and values (8,6,5,4). Give an optimality bound.",
+      "check_zh": "选择第 1、3 项可得 13。分别检查选择和不选择第 1 项时的上界。", "check_en": "Items 1 and 3 give 13. Bound the objective with and without item 1.",
+      "exclude_zh": "停止时没有最优性依据就把可行解写成最优解。", "exclude_en": "Calling an incumbent optimal without a bound or proof.",
+      "runtime_zh": "示例使用 SciPy、NumPy 和 HiGHS。", "runtime_en": "The example uses SciPy, NumPy and HiGHS.", "example": "examples.md"
+    },
+    {
+      "id": "socp-solver", "zh": "二阶锥规划", "en": "Second-order cone programming",
+      "use_zh": "把范数或概率约束写成锥约束，用 CVXPY 建模并检查求解状态。",
+      "use_en": "Express norm or chance constraints as cones and check solver status in CVXPY.",
+      "aliases": ["second-order-cone-programming", "锥规划", "cone optimization"], "tasks": ["model", "verify"], "directions": ["optimization", "modeling", "probability"],
+      "keywords": "SOCP Group Lasso 鲁棒优化 portfolio",
+      "input_zh": "目标、范数约束和变量的符号限制。", "input_en": "An objective, norm constraints and variable sign restrictions.",
+      "prompt_zh": "用 CVXPY 最小化 x+2y+3z，要求变量非负、x+y+z≤10 且 ‖(x,y)‖₂≤z+1。",
+      "prompt_en": "Use CVXPY to minimize x+2y+3z for nonnegative variables with x+y+z≤10 and ‖(x,y)‖₂≤z+1.",
+      "check_zh": "直接代入原点验证可行，再由目标非负得到最优值 0。", "check_en": "Verify feasibility at zero. Nonnegativity of the objective proves the value 0.",
+      "exclude_zh": "求解器报告不可行时仍读取变量作为解。", "exclude_en": "Reading decision values as a solution after an infeasibility report.",
+      "runtime_zh": "需要 CVXPY 和支持二阶锥的求解器，示例中的 COPT 需检查许可。", "runtime_en": "Requires CVXPY and a conic solver. Check licensing for COPT in the example.", "example": "examples.md"
+    },
+    {
+      "id": "osqp-solver", "zh": "凸二次规划", "en": "Convex quadratic programming",
+      "use_zh": "使用 OSQP 求解连续凸二次规划，验证最优性或不可行证书。",
+      "use_en": "Solve continuous convex QPs with OSQP and verify a solution or an infeasibility certificate.",
+      "aliases": ["OSQP", "连续凸 QP", "solve a convex QP"], "tasks": ["verify", "model"], "directions": ["optimization", "computation"],
+      "keywords": "QP KKT ADMM 不可行",
+      "input_zh": "半正定二次项、线性项、约束矩阵与上下界。", "input_en": "A positive semidefinite quadratic term, linear term, constraint matrix and bounds.",
+      "prompt_zh": "用 OSQP 运行 references/feasible-example.json，复算目标与约束，再检查包内两个不可行示例的证书。",
+      "prompt_en": "Run references/feasible-example.json with OSQP. Recompute constraints and objective, then verify the two bundled infeasibility certificates.",
+      "check_zh": "核对可行解约为 (0.3,0.7)，给出驻点误差和容差，分别检查原始与对偶证书。", "check_en": "Expect approximately (0.3,0.7). Report stationarity error and tolerances and check primal and dual certificates separately.",
+      "exclude_zh": "将输入结构检查当作求解成功。", "exclude_en": "Reporting a successful solve from input validation alone.",
+      "runtime_zh": "需要 OSQP、NumPy 和 SciPy。", "runtime_en": "Requires OSQP, NumPy and SciPy.", "example": "README@lang.md"
+    },
+    {
+      "id": "cdopt-solver", "zh": "流形约束优化", "en": "Manifold optimization",
+      "use_zh": "用 CDOpt 建立流形约束模型，生成求解程序并复核约束误差。",
+      "use_en": "Formulate manifold constraints with CDOpt, generate a solver script and measure violations.",
+      "aliases": ["cdopt-optimization", "CDOpt", "manifold constraints"], "tasks": ["model", "verify"], "directions": ["optimization", "geometry"],
+      "keywords": "低秩 字典学习 矩阵 manifold",
+      "input_zh": "目标函数、流形及初始点。", "input_en": "An objective, a manifold and an initial point.",
+      "prompt_zh": "用 CDOpt 建模，在 x²+y²=1 上最小化 x²+2y²。从归一化的 (1,1) 开始，复核原约束。",
+      "prompt_en": "Model minimization of x²+2y² on x²+y²=1 with CDOpt. Start from normalized (1,1) and recheck the original constraint.",
+      "check_zh": "在圆上目标等于 1+y²。检查约束、切向梯度和目标下界 1。", "check_en": "On the circle the cost is 1+y². Check feasibility, tangent gradient and the lower bound 1.",
+      "exclude_zh": "仅用局部驻点宣称全局最优。", "exclude_en": "Inferring global optimality from stationarity alone.",
+      "runtime_zh": "程序运行需要 CDOpt 和所选数值后端。", "runtime_en": "Execution needs CDOpt and the chosen numerical backend.", "example": "references/example_prompts.md"
+    },
+    {
+      "id": "solver-setup", "zh": "求解器配置", "en": "Set up a solver",
+      "use_zh": "为选定的求解器检查依赖、环境变量和许可证，定位运行故障。",
+      "use_en": "Check dependencies, environment variables and licensing for a selected solver.",
+      "aliases": ["or-solver", "安装求解器", "solver installation"], "tasks": ["verify"], "directions": ["optimization", "computation"],
+      "keywords": "安装 COPT Gurobi MOSEK license",
+      "input_zh": "目标求解器、操作系统、解释器和错误信息。", "input_en": "Solver, operating system, interpreter and error output.",
+      "prompt_zh": "检查当前 Python 环境的 Gurobi 版本和许可。若可用，求 x≥1 时 x 的最小值，不改动环境。",
+      "prompt_en": "Check Gurobi version and licensing in this Python environment without changing it. If available, minimize x under x≥1.",
+      "check_zh": "分别报告导入、授权和小模型求解。可用时目标值应为 1。", "check_en": "Report import, license and solve separately. If available the objective should be 1.",
+      "exclude_zh": "把库能导入当作许可证和求解均已通过。", "exclude_en": "Assuming a successful import verifies licensing and solving.",
+      "runtime_zh": "取决于选定的求解器，商业许可单独核对。", "runtime_en": "Depends on the solver. Verify commercial licenses separately.", "example": "examples.md"
+    }
+  ]
+}

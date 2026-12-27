@@ -5,3 +5,6 @@ show_downloads: false
 exclude:
   - docs
   - tools
+  - tests
+  - Gemfile
+  - Gemfile.lock

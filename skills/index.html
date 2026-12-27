@@ -3,9 +3,15 @@ layout: home
 title: Skill Directory
 directory: true
 ---
-{% assign groups = site.data.skill_groups %}
+{% assign groups = site.data.skill_sources.groups %}
+{% assign topics = site.data.skill_topics %}
 {% assign total = 0 %}
-{% for group in groups %}{% assign total = total | plus: group.skills.size %}{% endfor %}
+{% assign candidate = false %}
+{% for source in groups %}
+  {% assign group = site.data.skill_catalogs[source.id] %}
+  {% assign total = total | plus: group.skills.size %}
+  {% unless source.revision %}{% assign candidate = true %}{% endunless %}
+{% endfor %}
 <section class="vm-container vm-directory" aria-labelledby="vm-dir-title">
   <header class="vm-dir-intro">
     <div class="vm-dir-heading">
@@ -13,8 +19,8 @@ directory: true
         <span class="lang-zh">技能总览</span><span class="lang-en">Skill directory</span>
       </h1>
       <p class="vm-dir-summary">
-        <span class="lang-zh">{{ groups.size }} 个方向 · {{ total }} 个 Skill</span>
-        <span class="lang-en">{{ groups.size }} areas · {{ total }} Skills</span>
+        <span class="lang-zh">{{ groups.size }} 个仓库 · {{ total }} 个 Skill</span>
+        <span class="lang-en">{{ groups.size }} repositories · {{ total }} Skills</span>
       </p>
     </div>
     <div class="vm-dir-help">
@@ -23,15 +29,21 @@ directory: true
       <a class="vm-text-link lang-en" href="../handbook/HANDBOOK.html">Installation guide<span class="vm-arrow" aria-hidden="true">→</span></a>
     </div>
   </header>
+  <p class="vm-dir-stamp">
+    <span class="lang-zh">目录核对日期 {{ site.data.skill_sources.checked_on }}。{% if candidate %}含尚未发布的候选版本，旧版资料指向原提交。{% endif %}示例列出预期结果，实际运行需单独核验。</span>
+    <span class="lang-en">Catalog checked {{ site.data.skill_sources.checked_on }}. {% if candidate %}Includes unpublished candidates. Existing guides link to their base commits. {% endif %}Examples show expected results. Verify each run separately.</span>
+    <a href="catalog.json"><span class="lang-zh">目录数据</span><span class="lang-en">Catalog data</span> (JSON)</a>
+  </p>
 
   <div class="vm-dir-grid">
     <aside class="vm-dir-filters" aria-labelledby="vm-dir-filter-title" hidden>
-      <h2 id="vm-dir-filter-title"><span class="lang-zh">研究方向</span><span class="lang-en">Research areas</span></h2>
+      <h2 id="vm-dir-filter-title"><span class="lang-zh">维护仓库</span><span class="lang-en">Repositories</span></h2>
       <div class="vm-dir-areas" role="group" aria-labelledby="vm-dir-filter-title">
         <button type="button" data-area="" aria-pressed="true">
-          <span class="lang-zh">全部方向</span><span class="lang-en">All areas</span><span class="vm-dir-count">{{ total }}</span>
+          <span class="lang-zh">全部仓库</span><span class="lang-en">All repositories</span><span class="vm-dir-count">{{ total }}</span>
         </button>
-        {% for group in groups %}
+        {% for source in groups %}
+        {% assign group = site.data.skill_catalogs[source.id] %}
         <button type="button" data-area="{{ group.id }}" aria-pressed="false">
           <span class="lang-zh">{{ group.zh }}</span><span class="lang-en">{{ group.en }}</span><span class="vm-dir-count">{{ group.skills.size }}</span>
         </button>
@@ -41,18 +53,42 @@ directory: true
 
     <div class="vm-dir-results">
       <div class="vm-dir-toolbar" role="search" hidden>
-        <select class="vm-dir-select" aria-label="Research area" data-label-zh="研究方向" data-label-en="Research area">
-          <option value="" data-zh="全部方向" data-en="All areas">All areas</option>
-          {% for group in groups %}
+        <select class="vm-dir-select" aria-label="Repository" data-label-zh="维护仓库" data-label-en="Repository">
+          <option value="" data-zh="全部仓库" data-en="All repositories">All repositories</option>
+          {% for source in groups %}
+          {% assign group = site.data.skill_catalogs[source.id] %}
           <option value="{{ group.id }}" data-zh="{{ group.zh }}" data-en="{{ group.en }}">{{ group.en }}</option>
           {% endfor %}
         </select>
         <label class="vm-dir-input">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></svg>
           <span class="vm-visually-hidden"><span class="lang-zh">搜索技能名称或用途</span><span class="lang-en">Search by Skill name or purpose</span></span>
-          <input id="vm-dir-query" type="search" autocomplete="off" spellcheck="false" placeholder="Search by name or task" aria-controls="vm-dir-table">
+          <input id="vm-dir-query" type="search" maxlength="240" autocomplete="off" spellcheck="false" placeholder="Describe your task or enter a Skill name" aria-controls="vm-dir-table">
         </label>
         <output class="vm-dir-found" for="vm-dir-query" aria-live="polite"></output>
+      </div>
+      <div class="vm-dir-options" hidden>
+        <select id="vm-dir-task" aria-label="Task" data-label-zh="数学任务" data-label-en="Task" aria-controls="vm-dir-table">
+          <option value="" data-zh="全部任务" data-en="All tasks">All tasks</option>
+          {% for task in topics.tasks %}
+          <option value="{{ task.id }}" data-zh="{{ task.zh | escape }}" data-en="{{ task.en | escape }}" data-featured="{{ topics.featured[task.id] | join: ' ' }}" data-hint-zh="{{ task.hint_zh | escape }}" data-hint-en="{{ task.hint_en | escape }}">{{ task.en | escape }}</option>
+          {% endfor %}
+        </select>
+        <select id="vm-dir-direction" aria-label="Mathematical field" data-label-zh="数学方向" data-label-en="Mathematical field" aria-controls="vm-dir-table">
+          <option value="" data-zh="全部数学方向" data-en="All fields">All fields</option>
+          {% for direction in topics.directions %}
+          <option value="{{ direction.id }}" data-zh="{{ direction.zh | escape }}" data-en="{{ direction.en | escape }}">{{ direction.en | escape }}</option>
+          {% endfor %}
+        </select>
+        <div class="vm-dir-mode" role="group" data-label-zh="解释方式" data-label-en="Explanation style">
+          <button type="button" data-mode="learn" aria-pressed="true"><span class="lang-zh">学习</span><span class="lang-en">Learn</span></button>
+          <button type="button" data-mode="research" aria-pressed="false"><span class="lang-zh">研究</span><span class="lang-en">Research</span></button>
+        </div>
+        <button class="vm-text-link" type="button" data-reset><span class="lang-zh">清除筛选</span><span class="lang-en">Clear filters</span></button>
+      </div>
+      <div class="vm-dir-guide" hidden>
+        <p></p>
+        <button type="button" class="vm-text-link" data-expand hidden></button>
       </div>
 
       <table id="vm-dir-table" class="vm-dir-table">
@@ -65,9 +101,11 @@ directory: true
             <th scope="col"><span class="lang-zh">安装</span><span class="lang-en">Install</span></th>
           </tr>
         </thead>
-        {% for group in groups %}
+        {% for source in groups %}
+        {% assign group = site.data.skill_catalogs[source.id] %}
         {% assign repo_url = 'https://github.com/VeryMath/' | append: group.repo %}
-        <tbody data-group="{{ group.id }}" data-repo="{{ group.repo }}" data-terms="{{ group.zh }} {{ group.en }}">
+        {% assign ref = source.revision | default: source.base %}
+        <tbody data-group="{{ group.id }}" data-repo="{{ group.repo }}" data-revision="{{ source.revision }}" data-terms="{{ group.zh | escape }} {{ group.en | escape }}">
           <tr class="vm-dir-group">
             <th scope="rowgroup" colspan="4">
               <div>
@@ -77,8 +115,9 @@ directory: true
             </th>
           </tr>
           {% for skill in group.skills %}
-          {% assign path = 'skills/' | append: skill.id %}
-          {% if group.id == 'symbolic' %}{% assign path = skill.id %}{% endif %}
+          {% assign package = source.packages[skill.id] %}
+          {% assign path = package.path %}
+          {% assign impact = topics.impact[package.result_impact] %}
           {% assign resource = path | append: '/SKILL.md' %}
           {% assign has_example = false %}
           {% if skill contains 'example' %}
@@ -88,26 +127,88 @@ directory: true
             {% assign resource = skill.repo_example %}
             {% assign has_example = true %}
           {% endif %}
-          {% assign review = false %}
-          {% if skill contains 'review' %}{% assign review = skill.review %}{% endif %}
-          <tr class="vm-dir-row" id="{{ skill.id }}" data-path="{{ path }}" data-keywords="{{ skill.keywords | escape }}"{% if review %} data-review{% endif %}>
+          {% assign available = true %}
+          {% if source.unpublished contains skill.id %}{% assign available = false %}{% endif %}
+          <tr class="vm-dir-row" id="{{ skill.id }}" data-path="{{ path | escape }}" data-version="{{ package.version | escape }}" data-channel="{{ package.channel }}" data-keywords="{{ skill.keywords | escape }}" data-aliases="{{ skill.aliases | join: '|' | escape }}" data-tasks="{{ skill.tasks | join: ' ' }}" data-directions="{{ skill.directions | join: ' ' }}">
             <th scope="row">
-              <a class="vm-dir-name" href="{{ repo_url }}/tree/main/{{ path }}">
-                <span class="lang-zh">{{ skill.zh | escape }}</span><span class="lang-en">{{ skill.en | escape }}</span>{% if review %} <span class="vm-dir-review"><span class="lang-zh">评审中</span><span class="lang-en">In review</span></span>{% endif %}
+              <a class="vm-dir-name" href="{% if available %}{{ repo_url }}/tree/{{ ref }}/{{ path }}{% else %}#example-{{ skill.id }}{% endif %}">
+                <span class="lang-zh">{{ skill.zh | escape }}</span><span class="lang-en">{{ skill.en | escape }}</span>
                 <code>{{ skill.id }}</code>
               </a>
             </th>
-            <td class="vm-dir-use"><span class="lang-zh">{{ skill.use_zh | escape }}</span><span class="lang-en">{{ skill.use_en | escape }}</span></td>
+            <td class="vm-dir-use">
+              <div class="vm-dir-purpose"><span class="lang-zh">{{ skill.use_zh | escape }}</span><span class="lang-en">{{ skill.use_en | escape }}</span></div>
+              <div class="vm-dir-why" hidden></div>
+              <div class="vm-dir-needs" hidden><strong><span class="lang-zh">请准备 </span><span class="lang-en">Bring </span></strong><span class="lang-zh">{{ skill.input_zh | escape }}</span><span class="lang-en">{{ skill.input_en | escape }}</span></div>
+              <details class="vm-dir-example" id="example-{{ skill.id }}">
+                <summary>
+                  <span class="lang-zh"><span class="vm-learn">试一道题</span><span class="vm-research">核查证据</span> · 版本与依赖</span>
+                  <span class="lang-en"><span class="vm-learn">Try an example</span><span class="vm-research">Check evidence</span> · Version and dependencies</span>
+                </summary>
+                <div class="vm-dir-sample">
+                  <p class="vm-dir-focus vm-learn"><span class="lang-zh">先用一个小例子解释要点，留一个能自行检查的步骤，再说明哪些条件不能省略。</span><span class="lang-en">Explain the idea with a small example. Leave me a step to check and show which conditions matter.</span></p>
+                  <p class="vm-dir-focus vm-research"><span class="lang-zh">列明假设、量词和出处。把推导或误差依据与未解决的问题分开记录。</span><span class="lang-en">State assumptions, quantifiers and sources. Record derivations or error bounds separately from open questions.</span></p>
+                  <p class="vm-dir-question"><span class="lang-zh">{{ skill.prompt_zh | escape }}</span><span class="lang-en">{{ skill.prompt_en | escape }}</span></p>
+                  <button type="button" class="vm-text-link" data-copy="example" hidden><span class="lang-zh">复制题目</span><span class="lang-en">Copy task</span></button>
+                  <dl>
+                    <dt><span class="lang-zh">起始材料</span><span class="lang-en">Inputs</span></dt>
+                    <dd class="vm-dir-inputs"><span class="lang-zh">{{ skill.input_zh | escape }}</span><span class="lang-en">{{ skill.input_en | escape }}</span></dd>
+                    <dt><span class="lang-zh">核验条件</span><span class="lang-en">How to check</span></dt>
+                    <dd class="vm-dir-check"><span class="lang-zh">{{ skill.check_zh | escape }}</span><span class="lang-en">{{ skill.check_en | escape }}</span></dd>
+                    <dt><span class="lang-zh">不能通过的情形</span><span class="lang-en">Reject this result</span></dt>
+                    <dd class="vm-dir-exclude"><span class="lang-zh">{{ skill.exclude_zh | escape }}</span><span class="lang-en">{{ skill.exclude_en | escape }}</span></dd>
+                    <dt><span class="lang-zh">数学方向</span><span class="lang-en">Fields</span></dt>
+                    <dd>{% for field in topics.directions %}{% if skill.directions contains field.id %}<span class="vm-dir-field"><span class="lang-zh">{{ field.zh | escape }}</span><span class="lang-en">{{ field.en | escape }}</span></span>{% endif %}{% endfor %}</dd>
+                    <dt><span class="lang-zh">运行条件</span><span class="lang-en">Runtime</span></dt>
+                    <dd class="vm-dir-runtime"><span class="lang-zh">{{ skill.runtime_zh | escape }}</span><span class="lang-en">{{ skill.runtime_en | escape }}</span></dd>
+                    <dt><span class="lang-zh">包版本与来源</span><span class="lang-en">Version and source</span></dt>
+                    <dd><code>{{ package.version | escape }}</code> · {{ package.channel }} · <span class="lang-zh">{{ impact.zh }}</span><span class="lang-en">{{ impact.en }}</span>
+                      <br><code>{{ path | escape }}/SKILL.md</code>
+                      <br>{% if source.revision %}<span class="lang-zh">目录来源</span><span class="lang-en">Source</span>{% else %}{% if source.candidate %}<span class="lang-zh">本地候选</span><span class="lang-en">Local candidate</span> <code>{{ source.candidate | slice: 0, 10 }}</code> · {% endif %}<span class="lang-zh">基础提交</span><span class="lang-en">Base</span>{% endif %}
+                      <a href="{{ repo_url }}/commit/{{ ref }}"><code>{{ ref | slice: 0, 10 }}</code></a>
+                      {% if package contains 'runtime' %}<br><a class="vm-dir-cards" href="https://github.com/{{ package.runtime.card_source }}/tree/{{ package.runtime.card_commit }}">OptSkills · {{ package.runtime.card_commit | slice: 0, 10 }}</a>{% endif %}
+                    </dd>
+                    {% if package.dependencies.size > 0 %}
+                    <dt><span class="lang-zh">仓库内依赖</span><span class="lang-en">Shared dependencies</span></dt>
+                    <dd class="vm-dir-dependencies">{% for dep in package.dependencies %}<code>{{ dep | escape }}</code>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd>
+                    {% endif %}
+                    <dt><span class="lang-zh">验证记录</span><span class="lang-en">Verification record</span></dt>
+                    {% assign checked = false %}
+                    {% for receipt in site.data.skill_checks.records %}{% if receipt[1] contains skill.id %}{% assign checked = receipt[0] %}{% endif %}{% endfor %}
+                    <dd class="vm-dir-verification" data-checked="{% if checked %}true{% else %}false{% endif %}">
+                      {% if checked %}
+                      <span class="lang-zh">{{ site.data.skill_checks.checked_on }} 已在本机执行并通过下列维护命令。核验范围仅限这些命令，数学复核与第三方复现另计。</span>
+                      <span class="lang-en">Local maintenance commands below passed on {{ site.data.skill_checks.checked_on }}. Mathematical review and independent replication require separate evidence.</span>
+                      <code title="{{ checked }}">{{ checked | slice: 0, 12 }}</code>
+                      {% else %}
+                      <span class="lang-zh">本轮未运行独立检查，请核对运行条件和原始证据。</span>
+                      <span class="lang-en">No individual check recorded in this run. Review runtime requirements and source evidence.</span>
+                      {% endif %}
+                    </dd>
+                    {% if package.checks.size > 0 %}
+                    <dt><span class="lang-zh">维护检查命令</span><span class="lang-en">Maintenance checks</span></dt>
+                    <dd>{% for check in package.checks %}<code>{{ check | escape }}</code>{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd>
+                    {% endif %}
+                  </dl>
+                  <button type="button" class="vm-text-link" data-copy="update" hidden><span class="lang-zh">复制只读更新检查指令</span><span class="lang-en">Copy read-only update check</span></button>
+                </div>
+              </details>
+            </td>
             <td class="vm-dir-resource">
-              <a class="lang-zh" href="{{ repo_url }}/blob/main/{{ resource | replace: '@lang', '.zh-CN' }}">{% if has_example %}查看示例{% else %}使用说明{% endif %}<span aria-hidden="true">↗</span></a>
-              <a class="lang-en" href="{{ repo_url }}/blob/main/{{ resource | replace: '@lang', '' }}">{% if has_example %}Example{% else %}Guide{% endif %}<span aria-hidden="true">↗</span></a>
+              {% if available %}
+              <a class="lang-zh" href="{{ repo_url }}/blob/{{ ref }}/{{ resource | replace: '@lang', '.zh-CN' }}">{% if has_example %}查看示例{% else %}使用说明{% endif %}<span aria-hidden="true">↗</span></a>
+              <a class="lang-en" href="{{ repo_url }}/blob/{{ ref }}/{{ resource | replace: '@lang', '' }}">{% if has_example %}Example{% else %}Guide{% endif %}<span aria-hidden="true">↗</span></a>
+              {% else %}
+              <a class="lang-zh" href="#example-{{ skill.id }}">预览题目</a>
+              <a class="lang-en" href="#example-{{ skill.id }}">Preview</a>
+              {% endif %}
             </td>
             <td class="vm-dir-action">
-              <button type="button" class="vm-dir-copy" hidden data-label-zh="复制 {{ skill.id }} 的安装指令" data-label-en="Copy install prompt for {{ skill.id }}">
+              <button type="button" class="vm-dir-copy" data-copy="install" hidden data-label-zh="复制 {{ skill.id }} 的安装指令" data-label-en="Copy install prompt for {{ skill.id }}">
                 <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.4"/><path d="M13 5V3.8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1V12a1 1 0 0 0 1 1h1"/></svg>
                 <span class="lang-zh">复制指令</span><span class="lang-en">Copy prompt</span>
               </button>
-              <noscript><a href="{{ repo_url }}/blob/main/{{ path }}/SKILL.md">SKILL.md</a></noscript>
+              <noscript>{% if available %}<a href="{{ repo_url }}/blob/{{ ref }}/{{ path }}/SKILL.md">SKILL.md</a>{% else %}<a href="{{ repo_url }}">{{ group.repo }}</a>{% endif %}</noscript>
             </td>
           </tr>
           {% endfor %}
@@ -115,7 +216,7 @@ directory: true
         {% endfor %}
       </table>
       <div class="vm-dir-empty" hidden>
-        <p><span class="lang-zh">没有匹配的技能。试试其他关键词或研究方向。</span><span class="lang-en">No matches. Try a different term or research area.</span></p>
+        <p><span class="lang-zh">在所选范围内没有合适的入口。保留原问题，试试只输入数学对象和想得到的结果。</span><span class="lang-en">No suitable Skill in this selection. Keep your question and search for the mathematical object and the result you need.</span></p>
         <button class="vm-text-link" type="button" data-reset><span class="lang-zh">清除筛选</span><span class="lang-en">Clear filters</span></button>
       </div>
       <div class="vm-dir-end">

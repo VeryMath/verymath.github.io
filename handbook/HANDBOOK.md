@@ -1,315 +1,117 @@
 ---
 layout: default
 title: VeryMath Handbook
+lang: en
 permalink: /handbook/HANDBOOK.html
 ---
 
 # VeryMath Handbook
 
-[中文说明](/handbook/HANDBOOK.zh-CN.html)
+[中文说明](/handbook/HANDBOOK.zh-CN.html) · [Skill directory](/skills/) · [Home](/)
 
-VeryMath is a collection of mathematical tooling for coding agents, in two main parts:
+Open the [Skill directory](/skills/) and describe the mathematics you want to do. For example, “I know limits and want to understand whether limits of continuous functions are continuous.” You can also enter an ID, a Chinese or English name, or a former name. The first three suggestions explain why they match, what to bring and what you can expect. Filter by mathematical field across repositories, or select a repository to browse its entries.
 
-- **Skill packages**: install them into your coding agent, and the agent invokes them automatically or when you name them.
-- **Standalone programs, such as agent harnesses**: tools you deploy and run yourself, with their own UI or CLI.
+Choose **Learn** for intuition, a small example and a case that fails. Choose **Research** for assumptions, sources, derivations and errors. The same checks apply in both modes. Expand an example to copy the task and read its limitations and runtime requirements. If understanding a concept is your goal, you can stop once you have checked the exercise.
 
----
+{% include skill-tasks.html language="en" %}
 
-## 1. Installing a Skill
+## Installation and first checks
 
-Every AI4Math Skill installs the same way: **open your coding agent and send it a message asking it to do the install**. You do not run commands or configure paths yourself.
+A Skill gives your coding agent instructions for a task. It can be used on its own. Select **Copy prompt** beside a Skill and send the text to an agent that can read local files and run commands. The prompt includes the repository, package ID, entry path, version and channel. A candidate with no published commit may be unavailable in the public repository. If the path or version is missing, stop and report the discrepancy.
 
-This works with Codex, Claude Code, OpenCode, Cursor, or any coding agent that can read and write local files and run terminal commands.
+1. Check project pins and local edits. For a new project, prefer a stable release with verification evidence. A preview requires explicit approval.
+2. Keep the full Git checkout, shared checker and sibling dependencies together. Register the chosen entry in a location supported by your agent. Internal modules are loaded through their parent. Review overwrites, extra installations, external services and costs before approving them.
+3. In a new session, check which ID and `SKILL.md` path your agent actually loads. Verify the version, runtime and license before running the example. Keep execution logs, mathematical checks and independent replication evidence separate.
 
-### General template
+For example, test the claim that the pointwise limit of continuous functions is continuous. Find the limit of xⁿ on [0,1] separately for x<1 and x=1, then repeat on [0,1/2]. Ask for the maximum or supremum error if the explanation overlooks the domain. This check can be done by hand.
 
-Send this to your agent, substituting the repository and the packages you want:
+## Version checks and updates
 
-```text
-Please install these AI4Math Skills for me.
+Use Python 3.10+ and Git from the target repository root. Set `ENTRY` to the absolute path of the selected `SKILL.md` and `TASK_DIR` to a record directory dedicated to this task outside the installation. Read the version instructions in the package first.
 
-Repository: <repository URL>
-Branch: main
-Skill paths:
-- skills/<package-1>
-- skills/<package-2>
+~~~bash
+python3 scripts/check_skill_version.py --skill "$ENTRY" --task-dir "$TASK_DIR"
+~~~
 
-Steps:
-1. Clone or update the repository locally.
-2. Read README.md, SKILL.md, and each target Skill entrypoint.
-3. If this environment supports local Skill discovery, link each directory that contains SKILL.md into the local skills directory.
-4. Keep shared sibling support directories in place when a Skill depends on them.
-5. Verify that the installed Skills are discoverable.
-6. Tell me the installed paths, whether a restart is needed, and give me one test prompt.
-```
+Inspect `status` and `pinned` in the JSON. Continue an existing task with its recorded version. On `task_version_changed`, stop using the changed files and restore the original version. Use `--offline` when disconnected and mark upstream status unknown. Use `--pin` only after confirming the selected local version when a choice is needed. Keep existing task records intact.
 
-The agent figures out where your environment keeps its skills directory (`~/.codex/skills` for Codex, `~/.claude/skills` for Claude Code, `~/.config/opencode/skills` for OpenCode, elsewhere for others). You do not need to know.
+Copy the directory’s **read-only update check** or compare two commits available in the checkout.
 
-### Worked example: `math-paper-reading`
+~~~bash
+python3 scripts/check_skill_version.py --report --base "$BASE" --head "$HEAD_COMMIT"
+~~~
 
-This walkthrough uses [`math-paper-reading`](https://github.com/VeryMath/AI4Math-Paper-Reading) from the AI4Math · Paper Reading repository (`skills/math-paper-reading/`).
+Separate catalog edits, method and dependency changes, checker changes and potential mathematical impact. Record affected projects, examples requiring a rerun and missing evidence. Adding an unrelated entry can leave existing tasks on their recorded selection.
 
-**You:**
+### Separate versions for different projects
 
-```text
-Please install the AI4Math math-paper-reading Skill for me.
+For `scripts/verymath.py` in [AI4Math-MathTool](https://github.com/VeryMath/AI4Math-MathTool), check the tool version and `scripts/requirements-versions.txt` first. Run these commands from that repository root. Set `PROJECT` to an existing project, `REPO` to a clean full checkout of the source repository and `ID` to a public Skill ID. Repeat `--repo` for multiple sources.
 
-Repository: https://github.com/VeryMath/AI4Math-Paper-Reading
-Branch: main
-Skill path: skills/math-paper-reading
+~~~bash
+python3 scripts/verymath.py plan --project "$PROJECT" --repo "$REPO" --skill "$ID"
+~~~
 
-Steps:
-1. Clone or update the repository locally.
-2. Read README.md, SKILL.md, and the entry files under skills/math-paper-reading/.
-3. If this environment supports local Skill discovery, install the directory that contains SKILL.md into the local skills directory.
-4. Keep shared sibling support directories in place if this Skill depends on them.
-5. Verify that the installed Skill is discoverable.
-6. Tell me the installed path, whether a restart is needed, and give me one test prompt.
-```
+The default is local. Select a specific commit with `--ref` or query upstream with `--upstream`. Add `--allow-preview` only after approving the preview. Review the changes and check commands, then set `PLAN` to the returned `plan` file path. Staging keeps candidates separate from the current version.
 
-**The agent:** clones the repository, reads `skills/math-paper-reading/SKILL.md`, installs that directory into your local skills directory, and reports the path.
+~~~bash
+python3 scripts/verymath.py stage --project "$PROJECT" --repo "$REPO" --plan "$PLAN"
+python3 scripts/verymath.py test --project "$PROJECT" --plan "$PLAN" --run-declared
+~~~
 
-**Verify install:** in a fresh session with a prompt that names the skill:
+Inspect `executed` and `unexecuted`. Check the original example, a known failure and a case held out during revision. A maintenance command may check only file structure. Supply a reviewed custom command with `--check "$ID" "$COMMAND"` in a separate test run. Attach environment details, input versions, seeds and tolerances with `--runtime`. Run the following only after deciding to adopt the selection.
 
-```text
-Using math-paper-reading, what is your first workflow step when given a PDF math paper?
-Do not read a file yet; outline the process exactly as the Skill specifies.
-```
+~~~bash
+python3 scripts/verymath.py apply --project "$PROJECT" --plan "$PLAN" --approve
+python3 scripts/verymath.py status --project "$PROJECT"
+~~~
 
-If the answer clearly reflects the installed `SKILL.md` (steps and terminology match the repo docs) rather than a generic summary, the install worked.
+The project root contains `verymath.lock.json`. Compare `entries` from `status` with the files loaded by your agent. Regenerate the plan if the project revision has changed. To record the current selection for a new task, use `start --project "$PROJECT" --task "$TASK"`. The following commands restore a recorded task.
 
-In daily use you do not need to name a Skill every time; the agent matches the relevant installed Skill from your task on its own.
+~~~bash
+python3 scripts/verymath.py restore --project "$PROJECT" --repo "$REPO" --task "$TASK"
+python3 scripts/verymath.py status --project "$PROJECT" --task "$TASK"
+~~~
 
-### Updating and removing
+If an object is missing, report it first. With permission to use the network, `--fetch` can retrieve the original commit. To uninstall an entry, check its resolved path and dependent tasks. Remove only the host registration and keep the repository, records and old results.
 
-Also one message:
+## Browse by repository
 
-```text
-Update the AI4Math Skills installed on this machine: pull the latest main branch
-for each repository, sync the installed Skill directories, and tell me what changed.
-```
+This index uses the same bilingual data as the directory. Catalog checked {{ site.data.skill_sources.checked_on }}. Expand a repository for versions and tasks, then open a linked example. Registration, runtime readiness, example execution, mathematical review, independent replication and publication each require separate evidence.
 
-```text
-Uninstall the <package> Skill: remove it from the local skills directory
-but keep the cloned repository.
-```
+{% include skill-index.html language="en" %}
 
-### Things to know
+## Research projects and textbook learning
 
-- **A Skill is instructions, not a runtime.** The SageMath Skill needs SageMath on your machine, the Lean Skills need Lean 4 and mathlib, the optimization Skills need their solvers. The Skills themselves usually guide the agent through installing these, but they ask for your approval first.
-- **Review anything that downloads, installs an environment, or creates a conda environment before approving it.**
-- **Account logins are yours to do.** Never hand an agent an API key to commit into a repository.
-- A restart may be needed before a newly installed Skill is discovered; the agent will tell you.
+### Co-Math
 
----
+[Co-Mathematician](https://github.com/VeryMath/co-mathematician) is optional for collaborative or long-running research. Your coding agent organizes proofs, computations, literature and review. Co-Math records goals, progress, sources and evidence. Keep open steps, failed attempts and independent reviews in the project. The working paper is at `workspace/final/working_paper.md`.
 
-## 2. Applications
+~~~text
+Install Co-Math from VeryMath/co-mathematician and create an independent project
+called “Limits of continuous functions”. Return its path and preserve the original
+question. Wait before starting the research.
+~~~
+
+Open the project in your agent. Once you confirm that the installed version supports `skill-source`, register an approved full repository with `REPO` set to its root. Verify project registration, host discovery and runtime readiness separately.
+
+~~~bash
+co-math skill-source add --repo "$REPO"
+co-math refresh-skills
+co-math suggest-skills --query "Turn this conjecture into a testable question"
+~~~
+
+See the [project guide](https://github.com/VeryMath/co-mathematician) and [Skill integration instructions](https://github.com/VeryMath/co-mathematician/blob/main/docs/skills-integration.md). Open the project directory in a new session and say “Continue this Co-Math project.”
 
 ### VeryMath Textbook Copilot
 
-A self-hosted course workspace. Read your textbook PDF on the left, talk to the Copilot on the right. Import your own textbook and configure an LLM API, then ask the built-in agent about chapters, request explanations, and generate exercises, mind maps, knowledge graphs, and LaTeX slides. Textbooks and course records are stored on your own machine (`~/.course-copilot/` by default). When you use a remote model service, the textbook excerpts, images, and conversation context needed for the current task are sent to the selected service using your own account.
+Import a textbook PDF into [VeryMath Textbook Copilot](https://github.com/VeryMath/VeryMath-textbook-copilot). Read chapters, ask questions, generate exercises and hints, explore knowledge graphs and prepare Beamer slides. You can attach handouts, solutions and references. Textbooks and course records default to `~/.course-copilot/` on your machine. Remote models receive excerpts, images and conversation context needed for the current task.
 
-**Core features**
+[Desktop installers](https://github.com/VeryMath/VeryMath-textbook-copilot/releases) are available for Apple Silicon macOS and Windows. Source deployments require Node.js 22.13 or later. Slide generation uses XeLaTeX, Beamer, ctex and CJK fonts. OCR uses Tesseract, the relevant language packs and Poppler.
 
-- Textbook parsing: turn selected pages or chapters into a readable digital textbook with body text, formulas, images, and outline
-- Explanations: layered treatment of concepts, theorems, algorithms, and worked examples, with figures where useful
-- Quiz generation: exercise cards with progressive hints and reference answers
-- Mind maps and knowledge graphs: hierarchical knowledge trees and concept networks, with nodes that jump back to the source page
-- Slides: compile chapters into 16:9 PDF decks via LaTeX Beamer
-- Free-form Q&A: no fixed template, organized around whatever you ask
-- Supporting materials: attach handouts, solutions, and references per textbook, with full-text search and OCR for scans
+~~~text
+Read skills/verymath-install/SKILL.md in VeryMath/VeryMath-textbook-copilot.
+Check my environment and list required installations. After approval, configure
+the course Skills, start the local service and return the address.
+~~~
 
-**Requirements:** Desktop installers for macOS (Apple Silicon) and Windows include the application runtime. Source deployment needs Node.js ≥ 22.13. Slide generation needs XeLaTeX, Beamer, ctex, and CJK fonts. OCR needs Tesseract (plus `chi_sim`/`chi_tra` for Chinese) and Poppler.
-
-**Installation** is again a single message to your agent:
-
-```text
-Pull https://github.com/VeryMath/VeryMath-textbook-copilot and follow
-skills/verymath-install/SKILL.md to deploy VeryMath Textbook Copilot on this machine:
-check and install the required dependencies, configure the built-in course Skills,
-start the workspace, and give me the URL.
-```
-
-The coding agent installs dependencies, configures the built-in course Skills, starts the service, and returns the address (production defaults to `http://127.0.0.1:4173`, bound to localhost only). In the browser, click "Import textbook" to select a PDF, then choose a model service Provider, enter your API key, and select a model under workspace settings.
-
-The bundled course Skills are `textbook-parse`, `explain`, `quiz`, `mindmap`, `knowledge-graph`, and `textbook-to-ppt`, plus `verymath-install` which performs the deployment.
-
-The built-in agent calls the configured LLM API. Supported services include Anthropic, OpenAI, Google, DeepSeek, and custom OpenAI-compatible endpoints; the current list appears in workspace settings. For a custom endpoint, enter its Base URL and model name as well as the API key.
-
-Desktop downloads for macOS (Apple Silicon) and Windows are available on the [Releases page](https://github.com/VeryMath/VeryMath-textbook-copilot/releases).
-
-Full documentation → [VeryMath-textbook-copilot](https://github.com/VeryMath/VeryMath-textbook-copilot) ｜ [User guide](https://github.com/VeryMath/VeryMath-textbook-copilot/blob/main/docs/user-guide.md) ｜ [Architecture](https://github.com/VeryMath/VeryMath-textbook-copilot/blob/main/docs/architecture.md) ｜ [Skill development](https://github.com/VeryMath/VeryMath-textbook-copilot/blob/main/docs/skill-development.md)
-
----
-
-### Co-Mathematician
-
-Turns a mathematical research conversation into a file-backed project. The formula is "coding agent + repo filesystem + gates + reviewer loop = research workspace": the agent's main thread acts as Project Coordinator, the research question, goals, status, and messages live in `workspace/project/`, proof, computation, literature, and review work each become their own workstream, and the final paper is rendered only from reviewed reports.
-
-The Python harness does not run agents. It initializes files, appends messages, creates approved workstreams, checks gates, and renders the working paper. Your coding agent does the work.
-
-**How it works**
-
-- A goal must be marked `approved` before it can receive workstreams; draft goals are not executable
-- Workstream kinds are `proof`, `computation`, `literature`, and `review`
-- Each report carries provenance for important claims, explicit uncertainty, failed explorations, and independent reviewer output under `reviews/`
-- `workspace/final/working_paper.md` is a working paper, not a chat summary
-- AI4Math domain Skills can be installed into a project's `.agents/skills/`, and the Coordinator suggests and hands off to them as needed
-
-**Installation**, again through your agent:
-
-```text
-Install Co-Math from https://github.com/VeryMath/co-mathematician.git,
-set ~/CoMathProjects as the projects directory, and create a project named
-Muon Convergence. Return its path but do not start the research yet.
-```
-
-Then open that project directory in your coding agent and say "Continue this Co-Math project." Day to day, manage projects with `co-math list / resume / next / archive / reopen`.
-
-Full documentation → [co-mathematician](https://github.com/VeryMath/co-mathematician)
-
----
-
-## 3. The Skill repositories
-
-### AI4Math · SageMath — exact symbolic computation
-
-Verified SageMath computation for mathematical agents: the agent searches the bundled SageMath reference first, writes Sage code in ordinary Python form, executes it locally, and reports results backed by real runtime output. Covers algebra, number theory, combinatorics, graph theory, polynomial rings, matrices, calculus, finite fields, elliptic curves, Galois groups, coding theory, cryptography, manifolds, and modular forms. Windows users should install and run SageMath inside WSL.
-
-| Package | Use it for |
-| --- | --- |
-| `sagemath-skill` | Reference lookup, code execution, and reproducible results |
-
-Full documentation → [AI4Math-Sagemath-skill](https://github.com/VeryMath/AI4Math-Sagemath-skill)
-
----
-
-### AI4Math · Auto Research — problem discovery and research loops
-
-Turns broad mathematical intent into structured problems, bounded research runs, and reviewed proof plans. The largest repository by package count; it also includes helpers that install and drive external research systems (Rethlas, Archon, Danus).
-
-| Package | Use it for |
-| --- | --- |
-| `discover-math-problems` | Ranked problems, conjecture lattices, evidence ledgers, and work orders from fuzzy background |
-| `proof-blueprint-review` | Proof blueprints, verifier-style reviews, repair hints, strict proof-status reports |
-| `open-problem-research-pipeline` | Staged literature search, method analysis, proof framework, and report workflow |
-| `graph-theory-researcher` | Read graph theory papers, select questions through user gates, produce verified LaTeX/PDF |
-| `agent-laboratory-workflow` | Deploy, validate, and launch bounded Agent Laboratory runs |
-| `rethlas-helper` | Install Rethlas and run natural-language proof generation from any project |
-| `archon-helper` | Install Archon and run formalization workflows |
-| `danus-helper` / `danus-helper-dsh` | Install Danus (OpenCode / DeepSeek Harness variants) for multi-agent research, monitoring, summaries, and paper writing |
-
-Full documentation → [AI4Math-Auto-Research](https://github.com/VeryMath/AI4Math-Auto-Research)
-
----
-
-### AI4Math · Paper Reading — deep reading and extraction
-
-Structured reading of mathematical papers, theorem dependency extraction, and conversion of papers into reusable Skills.
-
-| Package | Use it for |
-| --- | --- |
-| `math-paper-reading` | Deep reading, theorem dependencies, proof pathways, local reference notes |
-| `paper-to-skill` | PDF preparation, paper triage, proof-pattern extraction, cross-paper synthesis |
-| `after-ocr` | Audit and repair formula-heavy OCR Markdown with coverage tracking, evidence logs, multi-pass reconciliation |
-| `graph-theory-paper-reading` | Deep-read graph theory papers into structured LaTeX reports with proof trees |
-
-Full documentation → [AI4Math-Paper-Reading](https://github.com/VeryMath/AI4Math-Paper-Reading)
-
----
-
-### AI4Math · Writing — papers and slides
-
-Writing from verified material. It does not replace source evidence, proof checking, or experiment validation; every claim should trace back to a source.
-
-| Package | Use it for |
-| --- | --- |
-| `paper-writing` | Draft, revise, structure, and audit papers, with claim-evidence review, proof-obligation checks, notation checks, formula readability, and LaTeX preflight |
-| `math-beamer` | Source-grounded Beamer decks: auditable templates, compilation, layout inspection, slide-to-source ledger |
-
-Full documentation → [AI4Math-Writing](https://github.com/VeryMath/AI4Math-Writing)
-
----
-
-### AI4Math · Lean Agents — Lean 4 formalization
-
-A structured way for agents to inspect Lean projects, set up reusable Lean/mathlib workspaces, formalize theorem statements, repair proofs, complete `sorry`s, and validate patches locally. Final patches must not introduce `sorry`, `admit`, new axioms, or silent theorem-statement drift.
-
-| Package | Use it for |
-| --- | --- |
-| `lean-setup` | Install or verify Lean 4, `elan`, `lake`, and mathlib workspace readiness |
-| `lean-formalization` | Formalize statements, repair proofs, complete `sorry`s, review patches, coordinate optional backends |
-
-`skills/lean-runtime/` is a shared support layer (scripts, schemas, prompts, tests) that you never invoke directly, but it must stay next to the two public packages. Numina, Archon, and other backends are optional adapters requiring your explicit approval.
-
-Full documentation → [AI4Math-Lean-Agents](https://github.com/VeryMath/AI4Math-Lean-Agents)
-
----
-
-### AI4Math · Optimization — modeling and solving
-
-Modeling mathematical programs, selecting and configuring solvers, and reporting evidence from runs.
-
-| Package | Use it for |
-| --- | --- |
-| `optskills` | 103 released OptSkills problem-archetype cards, usable on their own for modeling and solving |
-| `mixed-integer-programming` | MILP/MIP with binary, integer, and continuous decision variables |
-| `second-order-cone-programming` | SOCP modeling and cvxpy-based conic solver workflows |
-| `osqp-solver` | OSQP modeling, repeated solves, status gates, independent verification for continuous convex QPs |
-| `cdopt-optimization` | CDOpt and manifold-constrained optimization: modeling, validation, runner generation, evidence reports |
-| `or-solver` | Dependencies, installation, licenses, environment variables, and setup troubleshooting for a chosen solver |
-
-The division of labor: you or the modeling Skill choose the solver; `or-solver` configures that solver.
-
-Full documentation → [AI4Math-Optimization](https://github.com/VeryMath/AI4Math-Optimization)
-
----
-
-### AI4Math · Computational Mathematics
-
-Turning mathematical objects, equations, data, or paper excerpts into reviewed computational representations and reproducible evidence.
-
-| Package | Use it for |
-| --- | --- |
-| `invariant-computation` | Route and validate algebraic, topological, geometric, TDA, and certified numerical invariants |
-| `least-squares` | Linear, polynomial, nonlinear, regularized, constrained, and Bayesian least-squares fitting |
-| `scientific-computing-reproduction` | Reproduce, diagnose, tune, visualize, and report research code with human approval checkpoints |
-
-Full documentation → [AI4Math-Computational-Mathematics](https://github.com/VeryMath/AI4Math-Computational-Mathematics)
-
----
-
-### AI4Math · Evolving — iterative experiments
-
-Currently focused on bounded OpenEvolve experiment sessions.
-
-| Package | Use it for |
-| --- | --- |
-| `openevolve-experiment-workflow` | Inspect or create OpenEvolve projects, validate runtime config, run bounded probes, summarize metrics, guide iteration |
-
-Full documentation → [AI4Math-Evolving](https://github.com/VeryMath/AI4Math-Evolving)
-
----
-
-### AI4Math · MathTool — standalone tools
-
-Standalone mathematical tools and lightweight agent adapters. Each package keeps its own workflow, dependencies, provenance, and tests.
-
-| Package | Use it for |
-| --- | --- |
-| `math-glossary` | Build, review, back up, import, export, and maintain bilingual mathematical glossaries |
-| `math-formula-converter` | Convert LaTeX to SymPy and MathML and check the symbolic round trip |
-| `math-reference-manager` | Check BibTeX keys and DOIs and identify duplicate records or conflicting metadata |
-| `matlab-runner` | Route explicit MATLAB tasks through a configured MATLAB MCP server with execution, testing, and numerical-validation evidence |
-
-Full documentation → [AI4Math-MathTool](https://github.com/VeryMath/AI4Math-MathTool)
-
----
-
-## 4. Website
-
-The VeryMath project homepage: organization overview, repository navigation, and updates.
-
-- [VeryMath homepage](https://verymath.github.io/)
-- [中文使用手册](/handbook/HANDBOOK.zh-CN.html) · [English Handbook](/handbook/HANDBOOK.html)
-- [Site source](https://github.com/VeryMath/verymath.github.io)
+Import a PDF and select the service and model in workspace settings. Enter credentials yourself. Custom endpoints also need a base URL. Keep credentials in local configuration. See the [user guide](https://github.com/VeryMath/VeryMath-textbook-copilot/blob/main/docs/user-guide.md), [architecture](https://github.com/VeryMath/VeryMath-textbook-copilot/blob/main/docs/architecture.md) and [course Skill development](https://github.com/VeryMath/VeryMath-textbook-copilot/blob/main/docs/skill-development.md).

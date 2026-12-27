@@ -1,0 +1,18 @@
+{
+  "schema_version": 1, "repo": "AI4Math-Sagemath-skill", "id": "symbolic", "zh": "符号计算", "en": "Symbolic computation",
+  "skills": [
+    {
+      "id": "sagemath-skill", "zh": "SageMath 精确计算", "en": "Compute with SageMath",
+      "use_zh": "检索 SageMath 参考资料，运行精确计算，验证恒等式或枚举组合对象。",
+      "use_en": "Look up SageMath routines, verify symbolic identities and enumerate combinatorial objects.",
+      "aliases": ["SageMath", "精确符号计算", "symbolic computation"], "tasks": ["explore", "verify"], "directions": ["algebra", "number-theory", "combinatorics", "geometry", "computation"],
+      "keywords": "代数 组合枚举 符号验证 多项式 Galois Sage Python",
+      "input_zh": "表达式与系数域，或计数对象及等价关系。", "input_en": "An expression and base field, or objects to count and an equivalence rule.",
+      "prompt_zh": "在 SageMath 中枚举把 5 写成正整数之和的全部方案，分别计入和忽略顺序。用独立方法核对。",
+      "prompt_en": "Use SageMath to enumerate sums of positive integers totaling 5, with and without order. Verify each count independently.",
+      "check_zh": "用生成函数复核 7 个无序方案，用四个间隔的切法复核 16 个有序方案。", "check_en": "Use a generating function for 7 partitions and cuts in four gaps for 16 compositions.",
+      "exclude_zh": "在没有说明顺序和等价规则时报告一个总数。", "exclude_en": "Giving a count without defining order and equivalence.",
+      "runtime_zh": "需要 SageMath 的 Python 环境。", "runtime_en": "Requires the SageMath Python environment.", "example": "references/exact-checks.md"
+    }
+  ]
+}

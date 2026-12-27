@@ -1,0 +1,83 @@
+{
+  "schema_version": 1, "repo": "AI4Math-Writing", "id": "writing", "zh": "科研写作", "en": "Research writing",
+  "skills": [
+    {
+      "id": "paper-writing", "zh": "数学论文写作", "en": "Write a math paper",
+      "use_zh": "依据研究记录起草和修订论文，核查论断、证明、记号及 LaTeX 排版。",
+      "use_en": "Draft a paper from research notes and check claims, proofs, notation and LaTeX layout.",
+      "aliases": ["写论文", "撰写论文", "draft a manuscript"], "tasks": ["share"], "directions": ["general"],
+      "keywords": "投稿 撰写 证据 manuscript",
+      "input_zh": "研究笔记、证明、引文及目标读者。", "input_en": "Research notes, proofs, sources and intended audience.",
+      "prompt_zh": "以同仓库 rebuttal-writing/examples/revised.md 为依据，为终点误差界写一篇短札记，列出每条主张的依据。",
+      "prompt_en": "Use rebuttal-writing/examples/revised.md in this collection to draft a short note on endpoint error. Map each claim to its supporting evidence.",
+      "check_zh": "核对共同起点、绝对连续性、积分方式与时间常数，摘要和正文使用相同的条件。", "check_en": "Check common initial data, absolute continuity, normalization, time factors and consistency between abstract and text.",
+      "exclude_zh": "在摘要中加入材料没有支持的新颖性主张。", "exclude_en": "Introducing unsupported novelty claims in the abstract.",
+      "runtime_zh": "可先交付文本，排版核验需要 LaTeX。", "runtime_en": "A text draft can be prepared directly. Typesetting checks need LaTeX.", "example": "README@lang.md"
+    },
+    {
+      "id": "math-paper-review", "zh": "数学论文审稿", "en": "Review a manuscript",
+      "use_zh": "定位关键推导和论证缺口，给出带原文位置、证据和复审条件的意见。",
+      "use_en": "Check key inferences and write a referee report with evidence and criteria for revision.",
+      "aliases": ["审阅论文", "同行评审", "referee report"], "tasks": ["verify", "share"], "directions": ["general", "analysis"],
+      "keywords": "评审 审稿人 referee",
+      "input_zh": "稿件原文、版本和审稿范围。", "input_en": "Manuscript, revision and scope of review.",
+      "prompt_zh": "审阅 examples/note.md 的命题 1。取 X(t)=0、Y(t)=t，比较 T=1 与 T=4，并给出修正建议。",
+      "prompt_en": "Review Proposition 1 of examples/note.md. Test X(t)=0 and Y(t)=t at T=1 and T=4 and suggest a correction.",
+      "check_zh": "定位遗漏常数的步骤，说明 T=4 时终点差为 4、积分二范数为 2。", "check_en": "Locate the missing factor and explain the gap 4 versus integral L² norm 2 at T=4.",
+      "exclude_zh": "只给出审稿结论，没有原文位置和可查证的理由。", "exclude_en": "Issuing a verdict without locating or substantiating the error.",
+      "runtime_zh": "示例可直接阅读并手算。", "runtime_en": "The example can be reviewed by hand.", "example": "examples/report.md"
+    },
+    {
+      "id": "rebuttal-writing", "zh": "审稿意见回复", "en": "Respond to reviewers",
+      "use_zh": "逐条回应审稿意见，核对回复中的引文和修订稿位置。",
+      "use_en": "Prepare point-by-point replies and verify quoted passages against the revised manuscript.",
+      "aliases": ["回复审稿人", "返修信", "write a rebuttal"], "tasks": ["share"], "directions": ["general"],
+      "keywords": "返修 rebuttal response",
+      "input_zh": "审稿意见、原稿、修订稿和已完成的改动。", "input_en": "Reviews, original and revised drafts and completed changes.",
+      "prompt_zh": "根据 math-paper-review/examples/report.md 回复 R1、R2，逐条引用 examples/revised.md 中相应的修订。",
+      "prompt_en": "Respond to R1 and R2 from math-paper-review/examples/report.md. Quote the corresponding revisions in examples/revised.md.",
+      "check_zh": "每个编号出现一次，逐条引文能在修订稿唯一定位。用原稿复查应能发现不匹配。", "check_en": "Each ID should occur once. Locate each quote uniquely in the revision and detect the mismatch against the original.",
+      "exclude_zh": "将计划中的修改写成已经完成。", "exclude_en": "Reporting planned changes as completed.",
+      "runtime_zh": "示例需要 Python 3 和同仓库的审稿示例。", "runtime_en": "The example uses Python 3 and the review example in this repository.", "example": "README@lang.md"
+    },
+    {
+      "id": "math-beamer", "zh": "数学学术报告", "en": "Prepare Beamer slides",
+      "use_zh": "将论文或笔记整理成 Beamer 讲稿，编译并逐页检查来源与排版。",
+      "use_en": "Create a Beamer talk from a paper or notes and check the sources and layout of each slide.",
+      "aliases": ["制作幻灯片", "组会报告", "make slides"], "tasks": ["share"], "directions": ["general"],
+      "keywords": "PPT LaTeX 幻灯片 组会 课件",
+      "input_zh": "论文或笔记、听众、时长与语言。", "input_en": "Paper or notes, audience, duration and language.",
+      "prompt_zh": "根据同仓库 rebuttal-writing/examples/revised.md 制作三页 Beamer 讲稿，依次介绍命题、证明和 T=4 的例子。",
+      "prompt_en": "Use rebuttal-writing/examples/revised.md in this collection for three Beamer slides covering the claim, proof and T=4 example.",
+      "check_zh": "逐页核对出处、公式、时间常数和编译日志，检查内容是否超出页面。", "check_en": "Check sources, equations, time factors, compilation output and overflow on each slide.",
+      "exclude_zh": "只交付源文件就声称排版已核验。", "exclude_en": "Claiming layout verification after producing source alone.",
+      "runtime_zh": "编译需要 LaTeX、Beamer 和目标语言字体。", "runtime_en": "Compilation requires LaTeX, Beamer and fonts for the selected language.", "example": "README@lang.md"
+    },
+    {
+      "id": "research-poster", "zh": "学术海报", "en": "Build a research poster",
+      "use_zh": "将研究结论和图表排成一页 LaTeX 海报，核对来源和印刷尺寸。",
+      "use_en": "Build a one-page LaTeX poster and verify the source map and print dimensions.",
+      "aliases": ["制作海报", "论文海报", "conference poster"], "tasks": ["share"], "directions": ["general"],
+      "keywords": "会议 展板 A1 海报 PDF",
+      "input_zh": "研究结果、图表来源、方向和纸张尺寸。", "input_en": "Results, figure sources, orientation and paper size.",
+      "prompt_zh": "用同仓库 rebuttal-writing/examples/revised.md 制作一页横向 A1 海报，展示终点误差界及取等条件。",
+      "prompt_en": "Make a single landscape A1 poster from rebuttal-writing/examples/revised.md in this collection, showing the endpoint bound and equality case.",
+      "check_zh": "核对来源、T=4 的例子、单页尺寸 841 × 594 毫米及排版。", "check_en": "Check the source map, T=4 example and a single 841 × 594 mm page with no overflow.",
+      "exclude_zh": "页面超出印刷范围仍标记为可交付。", "exclude_en": "Accepting content outside the print area.",
+      "runtime_zh": "需要 pdfLaTeX、geometry、xcolor、AMS 数学包和 pypdf。", "runtime_en": "Requires pdfLaTeX, geometry, xcolor, AMS math packages and pypdf.", "example": "README@lang.md"
+    },
+    {
+      "id": "research-compendium", "zh": "研究成果复现包", "en": "Research compendium",
+      "use_zh": "整理可分发的输入、环境版本、复算命令、容差和证据索引，列明共享限制。",
+      "use_en": "Package shareable inputs, environment versions, commands, tolerances and claim-level evidence with redistribution limits.",
+      "aliases": ["制作复现包", "复现材料", "reproducibility package", "reproduction bundle"], "tasks": ["share", "verify"], "directions": ["general", "computation"],
+      "keywords": "复算指令 独立复现 材料归档 依赖 共享 复现包 reproducible research archive",
+      "input_zh": "已审阅结果、原始输入、程序、版本和共享权限。", "input_en": "Reviewed results, inputs, code, versions and sharing permissions.",
+      "prompt_zh": "仅使用 examples/euler 的可分发文件，在独立目录检查 n²+n+41 对 n=0,…,40 首次给出合数的位置。记录命令、输入和容差。",
+      "prompt_en": "Use only the distributable files from examples/euler in a fresh directory. Find the first composite value of n²+n+41 for n=0,…,40. Record command, inputs and tolerance.",
+      "check_zh": "核对 n=40 时得到 1681=41²，并验证此前各项均为素数。区分本地复算和第三方复现。", "check_en": "Verify 1681=41² at n=40 and confirm all earlier values are prime. Distinguish local replay from third-party replication.",
+      "exclude_zh": "依赖私人路径、凭据或缺失输入时宣称可公开复现。", "exclude_en": "Claiming public reproducibility with private paths, credentials or missing inputs.",
+      "runtime_zh": "本例需要 Python 3.10+ 标准库和独立的复算目录。", "runtime_en": "The example uses the Python 3.10+ standard library and a separate replay directory.", "example": "README@lang.md"
+    }
+  ]
+}

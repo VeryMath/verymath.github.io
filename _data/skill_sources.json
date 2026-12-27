@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-27",
+  "groups": [
+    {
+      "id":"reading", "base":"54aa032b4ce78f827e35153428a49b3bb54d3f2d", "revision":null,
+      "candidate":"b6014d16b8eba719550ce151e5216a998ccb13dd",
+      "unpublished":["research-primer","result-comparison"],
+      "packages":{
+        "research-primer":{"path":"skills/research-primer","version":"0.1.0-preview.1","channel":"preview","result_impact":"unknown","dependencies":[],"checks":["python skills/research-primer/scripts/powers.py --n 4 --a 1/2 --epsilon 1/8"]},
+        "result-comparison":{"path":"skills/result-comparison","version":"0.1.0-preview.1","channel":"preview","result_impact":"unknown","dependencies":[],"checks":["python skills/result-comparison/scripts/endpoints.py --segment 4 1/5"]},
+        "theorem-retrieval":{"path":"skills/theorem-retrieval","version":"0.2.0-preview.1","channel":"preview","result_impact":"implementation","dependencies":["skills/math-paper-reading/examples"],"checks":["python -m unittest discover -s tests -p test_theorem_lookup.py","python -m unittest discover -s tests -p test_source_map.py"]},
+        "graph-theory-paper-reading":{"path":"skills/graph-theory-paper-reading","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python -m unittest discover -s tests -p test_course_skills.py"]},
+        "after-ocr":{"path":"skills/after-ocr","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python -m unittest discover -s tests -p test_course_skills.py"]},
+        "math-paper-reading":{"path":"skills/math-paper-reading","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python -m unittest discover -s tests -p test_pfr_dependencies.py"]},
+        "paper-to-skill":{"path":"skills/paper-to-skill","version":"0.2.0-preview.1","channel":"preview","result_impact":"implementation","dependencies":["skills/theorem-retrieval/scripts/retrieve.py"],"checks":["python skills/paper-to-skill/examples/auto_research_trial/flow_stability_check.py"]}
+      }
+    },
+    {
+      "id":"optimization", "base":"be096f4235f3fdaba008d64e16b62dd92018cb1c", "revision":null,
+      "candidate":"0238cfe153bed4aa277b463d18ac128b06513da0",
+      "unpublished":[],
+      "packages":{
+        "optimization-derivation":{"path":"skills/optimization-derivation","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python skills/optimization-derivation/scripts/derive.py"]},
+        "convergence-analysis":{"path":"skills/convergence-analysis","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python skills/convergence-analysis/scripts/metric.py"]},
+        "cdopt-solver":{"path":"skills/cdopt-solver","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python -m unittest discover -s tests -p test_cdopt_skill_shape.py"]},
+        "mip-solver":{"path":"skills/mip-solver","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python -m unittest discover -s tests -p test_documented_model_examples.py -k mip"]},
+        "optskills":{"path":"skills/optskills","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python -m unittest discover -s tests -p test_skill_names.py"],"runtime":{"card_source":"fujiwaranoM0kou/OptSkills","card_commit":"d9e14300df4b499529c74ea1981e2c1aba0628b8"}},
+        "osqp-solver":{"path":"skills/osqp-solver","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python -m unittest discover -s tests -p test_osqp_solver_skill.py -k test_infeasibility_certificates_verify"]},
+        "socp-solver":{"path":"skills/socp-solver","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python -m unittest discover -s tests -p test_documented_model_examples.py -k test_group_lasso_cone"]},
+        "solver-setup":{"path":"skills/solver-setup","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python -m unittest discover -s tests -p test_skill_names.py"]}
+      }
+    },
+    {
+      "id":"computing", "base":"d7142d5c8b47c6305430f04023c503169c0db54c", "revision":null,
+      "candidate":"2b170384c37f5661ffa9176e3b14fc084919f170",
+      "unpublished":["example-lab","model-formulation","statistical-inference","certified-computation"],
+      "packages":{
+        "example-lab":{"path":"skills/example-lab","version":"0.1.0-preview.1","channel":"preview","result_impact":"unknown","dependencies":[],"checks":["python -m unittest discover -s tests -p test_research_methods.py"]},
+        "model-formulation":{"path":"skills/model-formulation","version":"0.1.0-preview.1","channel":"preview","result_impact":"unknown","dependencies":[],"checks":["python -m unittest discover -s tests -p test_research_methods.py"]},
+        "statistical-inference":{"path":"skills/statistical-inference","version":"0.1.0-preview.1","channel":"preview","result_impact":"unknown","dependencies":[],"checks":["python -m unittest discover -s tests -p test_research_methods.py"]},
+        "certified-computation":{"path":"skills/certified-computation","version":"0.1.0-preview.1","channel":"preview","result_impact":"unknown","dependencies":[],"checks":["python -m unittest discover -s tests -p test_research_methods.py"]},
+        "algorithm-to-code":{"path":"skills/algorithm-to-code","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python skills/algorithm-to-code/scripts/ista.py"]},
+        "numerical-linear-algebra":{"path":"skills/numerical-linear-algebra","version":"0.2.0-preview.1","channel":"preview","result_impact":"implementation","dependencies":[],"checks":["python skills/numerical-linear-algebra/scripts/diagnose.py","python skills/numerical-linear-algebra/scripts/perturbation.py"]},
+        "pde-solver":{"path":"skills/pde-solver","version":"0.2.0-preview.1","channel":"preview","result_impact":"implementation","dependencies":[],"checks":["python skills/pde-solver/scripts/poisson.py","python skills/pde-solver/scripts/heat_budget.py"]},
+        "invariant-computation":{"path":"skills/invariant-computation","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python -m unittest discover -s tests -p test_invariant_summary_schema.py"]},
+        "least-squares":{"path":"skills/least-squares","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":[]},
+        "scientific-computing-reproduction":{"path":"skills/scientific-computing-reproduction","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python -m unittest discover -s tests -p test_numerical_examples.py -k test_level_path"]}
+      }
+    },
+    {
+      "id":"proof", "base":"2e63ce9355a804d6f4f2f7bdf35ccfc9ae5929ef", "revision":null,
+      "candidate":"7afe028e40ad1025f82e7f614c295cc8536386cc",
+      "unpublished":[],
+      "packages":{
+        "lean-formalization":{"path":"skills/lean-formalization","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":["skills/lean-runtime"],"checks":["python -m unittest discover -s skills/lean-runtime/tests -p test_validate_patch.py"]},
+        "lean-setup":{"path":"skills/lean-setup","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":["skills/lean-runtime"],"checks":["python skills/lean-runtime/scripts/ai4m_lean.py --help"]}
+      }
+    },
+    {
+      "id":"research", "base":"5cb0a4a4cbf3b6746fea6a50bb7eb76b3869e543", "revision":null,
+      "candidate":"a3dcf42119ce35ca5716a96b68c5ea236801c42f",
+      "unpublished":[],
+      "packages":{
+        "experiment-design":{"path":"skills/experiment-design","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python skills/experiment-design/scripts/paired.py skills/experiment-design/examples/boyd.csv"]},
+        "research-evaluation":{"path":"skills/research-evaluation","version":"0.2.0-preview.1","channel":"preview","result_impact":"implementation","dependencies":[],"checks":["python -m unittest discover -s tests -p test_research_examples.py"]},
+        "agent-laboratory-workflow":{"path":"skills/agent-laboratory-workflow","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":[]},
+        "archon-helper":{"path":"skills/archon-helper","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":[]},
+        "danus-helper":{"path":"skills/danus-helper","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":[]},
+        "danus-helper-dsh":{"path":"skills/danus-helper-dsh","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":[]},
+        "discover-math-problems":{"path":"skills/discover-math-problems","version":"0.2.0-preview.1","channel":"preview","result_impact":"implementation","dependencies":[],"checks":["python -m unittest discover -s tests -p test_course_skills.py -k discovery"]},
+        "graph-theory-researcher":{"path":"skills/graph-theory-researcher","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python -m unittest discover -s tests -p test_course_skills.py"]},
+        "open-problem-research-pipeline":{"path":"skills/open-problem-research-pipeline","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python -m unittest discover -s tests -p test_course_skills.py"]},
+        "proof-blueprint-review":{"path":"skills/proof-blueprint-review","version":"0.2.0-preview.1","channel":"preview","result_impact":"implementation","dependencies":[],"checks":["python -m unittest discover -s tests -p test_research_examples.py -k test_g3"]},
+        "rethlas-helper":{"path":"skills/rethlas-helper","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":[]}
+      }
+    },
+    {
+      "id":"evolving", "base":"c0712dfe1197084c2ae3629a7cea0232308755f3", "revision":null,
+      "candidate":"28cd64b34d525d36d8e032ab9b6920227908c79c",
+      "unpublished":[],
+      "packages":{
+        "counterexample-search":{"path":"skills/counterexample-search","version":"0.3.0-preview.1","channel":"preview","result_impact":"implementation","dependencies":["skills/openevolve-experiment-workflow/examples/mathematical_evolution.py"],"checks":["python skills/counterexample-search/scripts/witnesses.py"]},
+        "skill-evolution":{"path":"skills/skill-evolution","version":"0.2.0-preview.1","channel":"preview","result_impact":"none","dependencies":["skills/counterexample-search","skills/openevolve-experiment-workflow/examples/mathematical_evolution.py"],"checks":["python skills/skill-evolution/scripts/evolve.py"]},
+        "openevolve-experiment-workflow":{"path":"skills/openevolve-experiment-workflow","version":"0.2.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python skills/openevolve-experiment-workflow/examples/mathematical_evolution.py --case all --rounds 10"]}
+      }
+    },
+    {
+      "id":"writing", "base":"8d18c48bd96fd00b5730f7664bda72cb0343b286", "revision":null,
+      "candidate":"37784c467cb8d108cfe8a7aa20669c79bbc17872",
+      "unpublished":["research-compendium"],
+      "packages":{
+        "math-beamer":{"path":"skills/math-beamer","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python -m unittest discover -s tests -p test_math_beamer_skill.py"]},
+        "math-paper-review":{"path":"skills/math-paper-review","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python skills/math-paper-review/scripts/scaling.py"]},
+        "paper-writing":{"path":"skills/paper-writing","version":"0.2.0-preview.1","channel":"preview","result_impact":"implementation","dependencies":["skills/research-compendium/examples/euler"],"checks":["python -m unittest discover -s tests -p test_evidence_records.py"]},
+        "rebuttal-writing":{"path":"skills/rebuttal-writing","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":["skills/math-paper-review/examples"],"checks":["python -m unittest discover -s tests -p test_revision.py"]},
+        "research-poster":{"path":"skills/research-poster","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":["skills/rebuttal-writing/examples","skills/math-paper-review/scripts"],"checks":[]},
+        "research-compendium":{"path":"skills/research-compendium","version":"0.1.0-preview.1","channel":"preview","result_impact":"unknown","dependencies":[],"checks":["python -m unittest discover -s tests -p test_research_compendium.py"]}
+      }
+    },
+    {
+      "id":"tools", "base":"1aad2bdb076c81229f8dff124e1eb6b3b5c6680b", "revision":null,
+      "candidate":"f77f5b099e5f7a89ae6882f97537e885390b829b",
+      "unpublished":[],
+      "packages":{
+        "math-formula-converter":{"path":"skills/math-formula-converter","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python -m unittest discover -s tests -p test_formula_and_references.py"]},
+        "math-glossary":{"path":"skills/math-glossary","version":"0.1.1-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":[]},
+        "math-reference-manager":{"path":"skills/math-reference-manager","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python -m unittest discover -s tests -p test_formula_and_references.py"]},
+        "matlab-runner":{"path":"skills/matlab-runner","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python -m unittest discover -s tests -p test_matlab_runner_integration.py"]}
+      }
+    },
+    {
+      "id":"symbolic", "base":"e9c71b9be073b62fe5dacf0a5a929934c83ca1b8", "revision":null,
+      "candidate":"1ce2c48bbf7431d72c36268e737c0a5b6a1bbad9",
+      "unpublished":[],
+      "packages":{
+        "sagemath-skill":{"path":"sagemath-skill","version":"0.1.0-preview.1","channel":"preview","result_impact":"none","dependencies":[],"checks":["python sagemath-skill/scripts/sagemath_runner.py sagemath-skill/scripts/exact_checks.py"]}
+      }
+    }
+  ]
+}

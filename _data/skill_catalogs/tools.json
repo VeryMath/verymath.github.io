@@ -1,0 +1,57 @@
+{
+  "schema_version": 1, "repo": "AI4Math-MathTool", "id": "tools", "zh": "数学工具", "en": "Math tools",
+  "skills": [
+    {
+      "id": "math-glossary", "zh": "数学术语管理", "en": "Manage a math glossary",
+      "use_zh": "从文献整理双语数学术语，审校译名并维护可导出的词表。",
+      "use_en": "Build a bilingual glossary, review translations and export the terminology.",
+      "aliases": ["整理术语", "数学词典", "translate math terms"], "tasks": ["understand", "share"], "directions": ["general", "algebra", "topology"],
+      "keywords": "词典 翻译 术语表 glossary",
+      "input_zh": "术语所在原文、已有词表及导出格式。", "input_en": "Source context, current glossary and export format.",
+      "prompt_zh": "为 open set、open problem 和 open map 建立中英词条，分别给出数学语境、译名和一句定义，保留原有条目。",
+      "prompt_en": "Create bilingual Chinese and English entries for open set, open problem and open map. Record the context, translation and definition and preserve existing entries.",
+      "check_zh": "分别核对开集、未解决的问题和开映射，确认导出文件保留旧词及语境。", "check_en": "Check 开集, 未解决的问题 and 开映射 in context. Verify that the export preserves old entries.",
+      "exclude_zh": "把不同语境中的 open 机械地译成同一个词。", "exclude_en": "Applying a single translation to every use of open.",
+      "runtime_zh": "写入前确认目标词表和备份位置。", "runtime_en": "Confirm glossary and backup locations before writing."
+    },
+    {
+      "id": "math-formula-converter", "zh": "数学公式转换", "en": "Convert math notation",
+      "use_zh": "将 LaTeX 公式转为 SymPy 表达式和 MathML，检查转换前后是否一致。",
+      "use_en": "Convert LaTeX to SymPy and MathML and check the symbolic round trip.",
+      "aliases": ["公式转换", "LaTeX 转 SymPy", "convert LaTeX"], "tasks": ["verify", "share"], "directions": ["general", "algebra", "computation"],
+      "keywords": "符号 转换 公式 LaTeX",
+      "input_zh": "原公式、定义域及目标格式。", "input_en": "Source expression, domain and target format.",
+      "prompt_zh": "把 (x+1)² 转为 LaTeX、SymPy 和 MathML。再检查约分 (x²−1)/(x−1) 后的定义域。",
+      "prompt_en": "Convert (x+1)² to LaTeX, SymPy and MathML. Then check the domain after cancelling (x²−1)/(x−1).",
+      "check_zh": "核对一次项系数 2、MathML 根元素 math，以及原式限制 x≠1。", "check_en": "Check linear coefficient 2, MathML root math and the original exclusion x≠1.",
+      "exclude_zh": "只检查显示效果或忽略原式分母的零点。", "exclude_en": "Checking appearance alone or dropping excluded denominator zeros.",
+      "runtime_zh": "需要 SymPy、ANTLR Python runtime 和 latex2mathml。", "runtime_en": "Requires SymPy, ANTLR Python runtime and latex2mathml.", "example": "README@lang.md"
+    },
+    {
+      "id": "math-reference-manager", "zh": "参考文献管理", "en": "Audit a bibliography",
+      "use_zh": "检查 BibTeX 引用键和 DOI，识别重复条目与元数据冲突。",
+      "use_en": "Check BibTeX keys and DOIs and identify duplicate records or conflicting metadata.",
+      "aliases": ["文献管理", "检查参考文献", "BibTeX audit"], "tasks": ["compare", "share"], "directions": ["general"],
+      "keywords": "文献去重 引文 bibliography",
+      "input_zh": "BibTeX 文件和需要核对的引用键。", "input_en": "BibTeX files and the citation keys to audit.",
+      "prompt_zh": "核对 examples/boyd.bib 中的 boyd2011admm。将同一文件传入两次，检查重复记录的处理。",
+      "prompt_en": "Audit boyd2011admm in examples/boyd.bib. Supply the file twice and check duplicate handling.",
+      "check_zh": "单份文件应只有一条匹配记录。重复输入应报告冲突并返回非零状态。", "check_en": "Expect one match for a single file. Repeated input should report a conflict and return a nonzero status.",
+      "exclude_zh": "仅凭引用键存在就认为文献支持正文结论。", "exclude_en": "Inferring support for a claim solely from a valid citation key.",
+      "runtime_zh": "示例需要 Pybtex，核对外部元数据还需原始来源。", "runtime_en": "The example uses Pybtex. External metadata checks need the original source.", "example": "README@lang.md"
+    },
+    {
+      "id": "matlab-runner", "zh": "MATLAB 任务执行", "en": "Run MATLAB tasks",
+      "use_zh": "通过已配置的 MATLAB MCP 服务运行脚本，检查测试和数值结果。",
+      "use_en": "Run scripts through a configured MATLAB MCP server and check test and numerical results.",
+      "aliases": ["运行 MATLAB", "执行 MATLAB 脚本", "run MATLAB"], "tasks": ["verify"], "directions": ["computation", "modeling"],
+      "keywords": "MATLAB MCP 单元测试",
+      "input_zh": "目标脚本、工作目录、输入和预期检查。", "input_en": "Script, working directory, inputs and expected checks.",
+      "prompt_zh": "在 MATLAB 中对示例矩阵 [[1,2,3],[0,1,4],[5,6,0]] 运行 matrix_report，并执行 test_vector_norm.m。",
+      "prompt_en": "In MATLAB run matrix_report on [[1,2,3],[0,1,4],[5,6,0]] and execute test_vector_norm.m.",
+      "check_zh": "核对矩阵秩 3、行列式 1，保留两个测试的原始输出。", "check_en": "Check rank 3 and determinant 1. Retain the outputs of both tests.",
+      "exclude_zh": "把预计输出当作 MATLAB 的运行记录。", "exclude_en": "Presenting expected values as a MATLAB execution record.",
+      "runtime_zh": "需要 MATLAB、有效许可和已配置的 MATLAB MCP 服务。", "runtime_en": "Requires MATLAB, a valid license and a configured MATLAB MCP server.", "example": "examples/README.md"
+    }
+  ]
+}
